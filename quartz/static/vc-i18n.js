@@ -891,7 +891,16 @@ const DICT={
     "Su luz salió hace unos 9.200 años, cuando en Oriente Próximo ya había aldeas de agricultores.":"Its light left about 9,200 years ago, when there were already farming villages in the Near East.",
     "NGC 281 - Nebulosa Pac-Man":"NGC 281 - Pac-Man Nebula",
     "Casiopea":"Cassiopeia",
-    "+7,4":"+7.4"
+    "+7,4":"+7.4",
+    "No disponible":"Not available",
+    "Más de 4 km":"More than 4 km",
+    "Lugar aislado: muy oscuro, pero planifica bien cómo llegar.":"An isolated spot: very dark, but plan carefully how to get there.",
+    "Quizá haga falta un coche alto o ir andando.":"You may need a high-clearance vehicle or to walk.",
+    "Se llega en coche, pero los faros pueden molestar: aléjate un poco de la carretera.":"You can drive there, but headlights may bother you: move a little away from the road.",
+    "Buen equilibrio: se llega fácil y los coches no molestan.":"A good balance: easy to reach, and cars won’t bother you.",
+    "Lugar apartado: más oscuro, pero planifica bien cómo llegar.":"A remote spot: darker, but plan carefully how to get there.",
+    "Cómo llegar":"Getting there",
+    "Abrir en el mapa":"Open in maps"
   },
   fr:{
     /* PAGINA PRINCIPAL */
@@ -1798,7 +1807,16 @@ const DICT={
     "Su luz salió hace unos 9.200 años, cuando en Oriente Próximo ya había aldeas de agricultores.":"Sa lumière est partie il y a environ 9 200 ans, alors qu’il existait déjà des villages d’agriculteurs au Proche-Orient.",
     "NGC 281 - Nebulosa Pac-Man":"NGC 281 - Nébuleuse Pac-Man",
     "Casiopea":"Cassiopée",
-    "+7,4":"+7,4"
+    "+7,4":"+7,4",
+    "No disponible":"Non disponible",
+    "Más de 4 km":"Plus de 4 km",
+    "Lugar aislado: muy oscuro, pero planifica bien cómo llegar.":"Lieu isolé : très sombre, mais prévoyez bien comment y accéder.",
+    "Quizá haga falta un coche alto o ir andando.":"Il faudra peut-être un véhicule haut ou y aller à pied.",
+    "Se llega en coche, pero los faros pueden molestar: aléjate un poco de la carretera.":"On y accède en voiture, mais les phares peuvent gêner : éloignez-vous un peu de la route.",
+    "Buen equilibrio: se llega fácil y los coches no molestan.":"Bon équilibre : facile d’accès, et les voitures ne gênent pas.",
+    "Lugar apartado: más oscuro, pero planifica bien cómo llegar.":"Lieu à l’écart : plus sombre, mais prévoyez bien comment y accéder.",
+    "Cómo llegar":"Comment y aller",
+    "Abrir en el mapa":"Ouvrir dans la carte"
   }
 };
 const DICTH={
