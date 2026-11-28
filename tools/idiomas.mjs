@@ -211,7 +211,8 @@ for (const [k, F] of Object.entries(FICHAS)) {
     let a = art.replace(/<svg[\s\S]*?<\/svg>/g, '')
     /* enlaces: a otras fichas -> su pagina en este idioma; relativos -> absolutos */
     a = a.replace(/\b(href|src)="([^"]+)"/g, (m0, at, u) => {
-      let full; try { full = new URL(u.replace(/&amp;/g, '&'), base + '/x').href } catch (e) { return m0 }
+      /* base es la propia pagina de la nota (k.html): los ../ cuentan desde su carpeta */
+      let full; try { full = new URL(u.replace(/&amp;/g, '&'), base).href } catch (e) { return m0 }
       const h = /^https:\/\/verocosmos\.com\/atlas-astrofotografico#(.+)$/.exec(full)
       if (h) { const kk = Object.keys(FICHAS).find(x => seg(x) === decodeURIComponent(h[1])); if (kk) return `${at}="${abs(fichaPath(kk, l))}"` }
       if (full.startsWith(SITE + '/')) {
