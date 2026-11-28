@@ -208,16 +208,40 @@
   }
   function airq(lat, lon, ymd, ymd2) { return cached('mlaq:' + (+lat).toFixed(2) + ',' + (+lon).toFixed(2) + ':' + ymd + ':' + ymd2, 3600000, function () { return airqOM(lat, lon, ymd, ymd2) }) }
   function airqOM(lat, lon, ymd, ymd2) { return jget('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon + '&hourly=aerosol_optical_depth,dust,pm10,pm2_5&timezone=auto&timeformat=unixtime&start_date=' + ymd + '&end_date=' + ymd2) }
-  /* caminos de OpenStreetMap (Overpass): servidor principal y uno de respaldo */
-  var OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-  function ovp(q, k) {
-    k = k || 0; if (k >= OVP.length) return Promise.reject(new Error('ovp'))
-    var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort() }, 25000)
-    return fetch(OVP[k], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac ? ac.signal : undefined })
-      .then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error('http ' + r.status); return r.json() })
-      .catch(function () { clearTimeout(tm); return ovp(q, k + 1) })
+  /* caminos de OpenStreetMap (Overpass). Los servidores van muy cargados (el principal tarda a veces casi un minuto), asi que se
+     preguntan escalonados, cada 6 s uno mas, y gana el primero que conteste; el resultado se guarda 30 dias en este navegador */
+  var MR = 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', OVP = [MR, 'https://overpass-api.de/api/interpreter', MR, 'https://overpass.private.coffee/api/interpreter']
+  function ovp(q) {
+    return new Promise(function (ok, ko) {
+      var fin = false, n = 0, falla = 0, acs = [], tms = []
+      var cierra = function () { fin = true; tms.forEach(clearTimeout); acs.forEach(function (a) { try { a.abort() } catch (e) {} }) }
+      var lanza = function () {   /* el siguiente servidor: a los 6 s, o en cuanto falle uno */
+        if (fin || n >= OVP.length) return
+        var u = OVP[n++], ac = window.AbortController ? new AbortController() : null; if (ac) acs.push(ac)
+        tms.push(setTimeout(function () { if (ac) ac.abort() }, 45000), setTimeout(lanza, 6000))
+        fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac ? ac.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
+          .then(function (o) { if (fin) return; if (!o || !o.elements) throw new Error('vacio'); cierra(); ok(o) })
+          .catch(function () { if (fin) return; if (++falla === OVP.length) { cierra(); ko(new Error('ovp')) } else lanza() })
+      }
+      lanza()
+    })
   }
-  function roads(lat, lon) { return ovp('[out:json][timeout:25];way(around:4000,' + lat + ',' + lon + ')[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|track|path)$"];out geom 600 qt;').then(function (o) { return o.elements || [] }) }
+  function roads(lat, lon) {
+    var key = (+lat).toFixed(3) + ',' + (+lon).toFixed(3), mem = {}
+    try { mem = JSON.parse(localStorage.getItem('ml-caminos') || '{}') || {} } catch (e) {}
+    var c = mem[key]; if (c && Date.now() - c.t < 30 * 864e5) return Promise.resolve(c.v)
+    return ovp('[out:json][timeout:40];way(around:4000,' + lat + ',' + lon + ')[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|track|path)$"];out geom 600 qt;').then(function (o) {
+      /* solo lo que se usa, con 5 decimales (1 m), para que quepa sin problema en el almacenamiento del navegador */
+      var v = o.elements.map(function (w) { return { tags: { highway: w.tags && w.tags.highway }, geometry: (w.geometry || []).map(function (p) { return { lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5) } }) } })
+      try {
+        mem[key] = { t: Date.now(), v: v }
+        var ks = Object.keys(mem).sort(function (a, b) { return mem[b].t - mem[a].t }).slice(0, 6), keep = {}
+        ks.forEach(function (k2) { keep[k2] = mem[k2] }); localStorage.setItem('ml-caminos', JSON.stringify(keep))
+      } catch (e) {}
+      return v
+    })
+  }
   /* luces nocturnas de la NASA (VIIRS Black Marble) leidas pixel a pixel */
   var BM = 'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_Black_Marble/default/2016-01-01/500m/', TILES = {}
   function bmTile(Lv, r, c) {
@@ -274,7 +298,8 @@
   }
   function slope(g) { var c = (GN - 1) / 2, dx = (g[c][c + 1] - g[c][c - 1]) / (2000 * GKM), dy = (g[c - 1][c] - g[c + 1][c]) / (2000 * GKM); return { pct: Math.hypot(dx, dy) * 100, aspect: (Math.atan2(-dx, -dy) / RAD + 360) % 360 } }
   var HWY = { motorway: 'Autovía', trunk: 'Autovía', primary: 'Carretera', secondary: 'Carretera', tertiary: 'Carretera', unclassified: 'Carretera local', track: 'Pista', path: 'Sendero' }
-  function nearestWay(ways, lat, lon) { var best = null; ways.forEach(function (w) { (w.geometry || []).forEach(function (p) { var d = kmBetween(lat, lon, p.lat, p.lon); if (!best || d < best.d) best = { d: d, type: HWY[w.tags.highway] || 'Camino' } }) }); return best }
+  /* el camino mas cercano; con soloCoche, solo los que admiten un coche normal (sin pistas ni senderos) */
+  function nearestWay(ways, lat, lon, soloCoche) { var best = null; ways.forEach(function (w) { var t = w.tags.highway; if (soloCoche && (t === 'track' || t === 'path')) return; (w.geometry || []).forEach(function (p) { var d = kmBetween(lat, lon, p.lat, p.lon); if (!best || d < best.d) best = { d: d, type: HWY[t] || 'Camino', coche: t !== 'track' && t !== 'path' } }) }); return best }
   function nightWeather(wx, n) {
     if (!wx || wx.tzOnly || !wx.hourly) return null
     var h = wx.hourly, idx = []
@@ -342,6 +367,7 @@
     '.ml-big{font-size:22px;line-height:1.15;color:#f5f7ff}.ml-big small{font-size:12px;color:#8f98c0;margin-left:5px}' +
     '.ml-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.55;color:#aab3d8}.ml-row span:last-child{color:#eef1ff;text-align:right}' +
     '.ml-note{font-size:11.5px;line-height:1.4;color:#8f98c0;margin-top:6px}' +
+    '.ml-ruta{text-decoration:none;color:inherit;border-radius:8px;cursor:pointer}.ml-ruta span:last-child{color:' + Y + '}.ml-ruta:hover span:last-child,.ml-ruta:focus-visible span:last-child{text-decoration:underline}.ml-ruta:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}' +
     '.ml-bar{display:flex;gap:2px;margin:6px 0 4px}.ml-bar i{flex:1;height:6px;border-radius:2px;background:#1a2350}.ml-bar i.on{background:' + Y + '}' +
     '.ml-hrs{display:flex;align-items:flex-end;gap:2px;height:30px;margin:6px 0 2px}.ml-hrs i{flex:1;border-radius:2px 2px 0 0;min-height:2px}' +
     '.ml-chk{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.35;color:#d6dcf7;padding:3px 0;cursor:pointer}.ml-chk input{accent-color:' + Y + ';margin-top:2px}.ml-chk em{display:block;font-style:normal;font-size:11px;color:#8f98c0}' +
@@ -591,11 +617,17 @@
           '<div class="ml-note">' + esc(worst > 3 ? T('El relieve tapa hasta') + ' ' + num(worst, 0) + '° ' + T('hacia el') + ' ' + dirName(wi * 15) + '.' : T('Horizonte libre de relieve en todas direcciones.')) + '</div>'
       })())
       var cEL = card(IC.pin, 'Elección del lugar', (function () {
-        var s = d.grid ? slope(d.grid) : null, w = d.ways ? nearestWay(d.ways, d.lat, d.lon) : null
+        var s = d.grid ? slope(d.grid) : null, w0 = d.ways ? nearestWay(d.ways, d.lat, d.lon) : null, wc = d.ways ? nearestWay(d.ways, d.lat, d.lon, true) : null
+        /* acceso: la carretera si esta a menos de 1 km; si no, lo mas cercano (pista o sendero) */
+        var w = wc && wc.d <= 1 ? wc : w0, dist = w ? (w.d < 1 ? Math.round(w.d * 1000) + ' m' : num(w.d, 1) + ' km') : ''
+        var acc = w ? esc(T(w.type)) + ({ en: ' ' + dist + ' away', fr: ' à ' + dist }[LANG()] || ' a ' + dist) : ''
+        var accNota = !d.ways ? '' : !w ? 'Lugar aislado: muy oscuro, pero planifica bien cómo llegar.' : !w.coche ? 'Quizá haga falta un coche alto o ir andando.' : w.d < .1 ? 'Se llega en coche, pero los faros pueden molestar: aléjate un poco de la carretera.' : w.d <= 1 ? 'Buen equilibrio: se llega fácil y los coches no molestan.' : 'Lugar apartado: más oscuro, pero planifica bien cómo llegar.'
         return (d.grid === null ? row(T('Pendiente del entorno'), '…') : s ? row(T('Pendiente del entorno'), num(s.pct, 0) + ' %') + (s.pct > 3 ? row(T('Ladera orientada al'), dirName(s.aspect)) : '') : '') +
           (nw ? row(T('Estado del suelo'), (function () { var wet = (nw.rain24 || 0) > 5 || (nw.soil != null && nw.soil > .32); return '<span style="color:' + (wet || nw.snow > .02 ? Y : 'inherit') + '">' + esc(T(nw.snow > .02 ? 'nieve' : wet ? 'blando o embarrado' : 'firme y seco')) + '</span>' })()) + row(T('Lluvia en las últimas 24 h'), num(nw.rain24 || 0, 1) + ' mm') + (nw.snow > .005 ? row(T('Nieve'), Math.round(nw.snow * 100) + ' cm') : '') : '') +
-          row(T('Camino más cercano'), d.ways === null ? esc(T('Calculando…')) : w ? (w.d < 1 ? Math.round(w.d * 1000) + ' m' : num(w.d, 1) + ' km') + ' · ' + esc(T(w.type)) : d.ways ? '> 4 km' : '—') +
-          '<div class="ml-note">' + esc(T(s && s.pct > 15 ? 'Terreno con pendiente: busca una zona llana y firme para el trípode.' : 'Terreno relativamente llano.')) + ' ' + esc(T('Comprueba que el acceso es libre y legal y evita zonas aisladas o conflictivas.')) + '</div>'
+          row(T('Acceso'), d.ways === null ? esc(T('Calculando…')) : (accNota ? '<span title="' + esc(T(accNota)) + '">' : '<span>') + (w ? acc : d.ways ? esc(T('Más de 4 km')) : esc(T('No disponible'))) + '</span>') +
+          /* Cómo llegar: abre la app de mapas del propio visitante con la ruta hasta el punto; la web no ve ni guarda su ubicación */
+          '<a class="ml-row ml-ruta" target="_blank" rel="noopener" href="' + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document ? 'https://maps.apple.com/?daddr=' : 'https://www.google.com/maps/dir/?api=1&destination=') + (+d.lat).toFixed(5) + ',' + (+d.lon).toFixed(5) + '"><span>' + esc(T('Cómo llegar')) + '</span><span>' + esc(T('Abrir en el mapa')) + ' ↗</span></a>' +
+          '<div class="ml-note">' + (accNota ? esc(T(accNota)) + ' ' : '') + esc(T(s && s.pct > 15 ? 'Terreno con pendiente: busca una zona llana y firme para el trípode.' : 'Terreno relativamente llano.')) + ' ' + esc(T('Comprueba que el acceso es libre y legal y evita zonas aisladas o conflictivas.')) + '</div>'
       })())
       var cWX = card(IC.cloud, 'Meteorología', d.wx === null ? loadingBody() : !d.inRange ? '<div class="ml-note">' + esc(T('El pronóstico solo llega a 16 días vista: vuelve a consultarlo más cerca de la fecha.')) + '</div>' : !nw ? fail() : (function () {
         var bars = nw.hours.map(function (h) { return '<i style="height:' + Math.max(2, h.c / 100 * 30) + 'px;background:' + (h.c > 60 ? '#5b6bb4' : h.c > 25 ? '#8ab4ff' : Y) + '"></i>' }).join('')

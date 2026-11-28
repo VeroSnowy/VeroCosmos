@@ -787,7 +787,7 @@ cv.addEventListener('click',ev=>{
   if(n.obj||(n===focus&&/seestar/i.test(n.s)))openPanel(n);else{closePanel();setView(n)}
 });
 let FICHAS=new Set(),FMAP={};
-const fichasReady=fetch('fichas.json?v=9').then(r=>r.json()).then(j=>{FMAP=j;FICHAS=new Set(Object.keys(j))}).catch(()=>{});
+const fichasReady=fetch('fichas.json?v=10').then(r=>r.json()).then(j=>{FMAP=j;FICHAS=new Set(Object.keys(j))}).catch(()=>{});
 function openFull(n){
   closeMini();
   if(FICHAS.has(n.s)){openFicha(n);return}
@@ -1956,7 +1956,7 @@ function openMiLugar(view){
   if(mlEl||mlBusy||secEl||secBusy||lugarEl!==view)return;mlBusy=true;
   const ls=view.querySelector('.ls'),star=view.querySelector('.ls-m'),others=[...ls.querySelectorAll('.ls-b,.ls-lines')],red=secReduce();
   const host=document.createElement('div');host.className='ml-host';
-  const def={src:'milugar.js?v=15',api:'vcMiLugar'};
+  const def={src:'milugar.js?v=16',api:'vcMiLugar'};
   const show=()=>{
     if(mlEl!==host){mlBusy=false;return}
     view.append(host);
@@ -2058,7 +2058,7 @@ function openLugar(card,fromUrl){
     try{bk.focus({preventScroll:true})}catch(e){}
     if(!fromUrl)lugarPushed=topGo('lugar',true);
     /* precarga de los dibujos de las secciones cuando el navegador esta libre: al pulsar un boton ya no hay que esperar a la red */
-    setTimeout(()=>{const go=()=>{if(lugarEl===view)Object.values(SEC_VIZ).concat([{src:'milugar.js?v=15',api:'vcMiLugar'}]).forEach(d=>secLoadViz(d,()=>{if(d.api==='vcMiLugar'&&window.vcMiLugar&&window.vcMiLugar.warm)window.vcMiLugar.warm();if(d.api==='vcBortle')secWarmBortle(view)}))};window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},1800);
+    setTimeout(()=>{const go=()=>{if(lugarEl===view)Object.values(SEC_VIZ).concat([{src:'milugar.js?v=16',api:'vcMiLugar'}]).forEach(d=>secLoadViz(d,()=>{if(d.api==='vcMiLugar'&&window.vcMiLugar&&window.vcMiLugar.warm)window.vcMiLugar.warm();if(d.api==='vcBortle')secWarmBortle(view)}))};window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},1800);
   };
   const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fromUrl||reduce||!card||!card.animate){
@@ -2183,7 +2183,7 @@ function fichaFromHash(){
 function openFicha(n,fromUrl,replace){
   if(fi)return;
   fi=document.createElement('iframe');fi.className='ficha-frame';fi.title=n.t;fiNode=n;
-  fi.src='ficha.html?v=29#'+encodeURIComponent(n.s);
+  fi.src='ficha.html?v=30#'+encodeURIComponent(n.s);
   fi.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#05060f;color-scheme:dark';
   document.body.append(fi);
   fi.addEventListener('load',()=>{try{fi.contentWindow.focus()}catch(e){}});
@@ -2362,7 +2362,7 @@ function vcSky(cv,active){
 }
 vcSky(document.getElementById("sky"),()=>document.body.classList.contains("principal-page")&&!document.body.classList.contains("lugar-cover"));
 </script>
-<script src="vc-i18n.js?v=69"></script>
+<script src="vc-i18n.js?v=73"></script>
 <script src="lluvias.js?v=1"></script>
 <script src="temporadas.js?v=1"></script>
 <script src="bitacora.js?v=15" data-src="bitacora.json?v=1"></script>
