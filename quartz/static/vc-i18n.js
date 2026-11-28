@@ -900,7 +900,26 @@ const DICT={
     "Buen equilibrio: se llega fácil y los coches no molestan.":"A good balance: easy to reach, and cars won’t bother you.",
     "Lugar apartado: más oscuro, pero planifica bien cómo llegar.":"A remote spot: darker, but plan carefully how to get there.",
     "Cómo llegar":"Getting there",
-    "Abrir en el mapa":"Open in maps"
+    "Abrir en el mapa":"Open in maps",
+    "Lugares destacados":"Featured places",
+    "Lugares destacados cerca de ti":"Featured places near you",
+    "Cerca de mí":"Near me",
+    "Ver más lugares":"See more places",
+    "Ver menos":"See less",
+    "Reserva Starlight":"Starlight Reserve",
+    "Destino Starlight":"Starlight Destination",
+    "El favorito de Vero":"Vero’s favourite",
+    "Parque de cielo oscuro":"Dark Sky Park",
+    "Reserva de cielo oscuro":"Dark Sky Reserve",
+    "Santuario de cielo oscuro":"Dark Sky Sanctuary",
+    "Cielos certificados por la Fundación Starlight y DarkSky International. Fotos: Wikimedia Commons.":"Skies certified by the Starlight Foundation and DarkSky International. Photos: Wikimedia Commons.",
+    "¿Qué significa que un cielo esté certificado?":"What does it mean for a sky to be certified?",
+    "La Fundación Starlight nació en Canarias, impulsada por el Instituto de Astrofísica de Canarias con el apoyo de la UNESCO. Sus Reservas Starlight tienen un cielo excelente y protegido; los Destinos Starlight, además, están preparados para visitarlos, con miradores, rutas y actividades de astroturismo.":"The Starlight Foundation was born in the Canary Islands, promoted by the Instituto de Astrofísica de Canarias with the support of UNESCO. Its Starlight Reserves have excellent, protected skies; Starlight Destinations are also ready for visitors, with viewpoints, trails and astrotourism activities.",
+    "DarkSky International, antes llamada International Dark-Sky Association, es una organización nacida en Estados Unidos que lucha contra la contaminación lumínica. Reconoce Parques de cielo oscuro, Reservas (un núcleo muy oscuro rodeado de una zona que lo protege) y Santuarios, que son los lugares más remotos y oscuros del planeta.":"DarkSky International, formerly the International Dark-Sky Association, is an organisation founded in the United States that fights light pollution. It recognises Dark Sky Parks, Reserves (a very dark core surrounded by a buffer zone that protects it) and Sanctuaries, the most remote and darkest places on the planet.",
+    "Que un lugar tenga uno de estos sellos quiere decir que se ha medido la calidad de su cielo y que hay un compromiso para cuidarlo: luces que no apuntan hacia arriba, de color más cálido y solo donde hacen falta.":"A place holding one of these labels means its sky quality has been measured and there is a commitment to protect it: lights that don’t point upwards, warmer in colour and only where they are needed.",
+    "Eso sí, el sello no garantiza que esa noche esté despejado. Para eso, mira la valoración de la noche cuando elijas el lugar.":"Even so, the label doesn’t guarantee a clear night. For that, check the night’s rating when you choose the place.",
+    "¿Qué es esto?":"What is this?",
+    "Vero te lo cuenta":"Vero explains"
   },
   fr:{
     /* PAGINA PRINCIPAL */
@@ -1816,7 +1835,26 @@ const DICT={
     "Buen equilibrio: se llega fácil y los coches no molestan.":"Bon équilibre : facile d’accès, et les voitures ne gênent pas.",
     "Lugar apartado: más oscuro, pero planifica bien cómo llegar.":"Lieu à l’écart : plus sombre, mais prévoyez bien comment y accéder.",
     "Cómo llegar":"Comment y aller",
-    "Abrir en el mapa":"Ouvrir dans la carte"
+    "Abrir en el mapa":"Ouvrir dans la carte",
+    "Lugares destacados":"Lieux remarquables",
+    "Lugares destacados cerca de ti":"Lieux remarquables près de chez vous",
+    "Cerca de mí":"Près de moi",
+    "Ver más lugares":"Voir plus de lieux",
+    "Ver menos":"Voir moins",
+    "Reserva Starlight":"Réserve Starlight",
+    "Destino Starlight":"Destination Starlight",
+    "El favorito de Vero":"Le préféré de Vero",
+    "Parque de cielo oscuro":"Parc de ciel étoilé",
+    "Reserva de cielo oscuro":"Réserve de ciel étoilé",
+    "Santuario de cielo oscuro":"Sanctuaire de ciel étoilé",
+    "Cielos certificados por la Fundación Starlight y DarkSky International. Fotos: Wikimedia Commons.":"Ciels certifiés par la Fondation Starlight et DarkSky International. Photos : Wikimedia Commons.",
+    "¿Qué significa que un cielo esté certificado?":"Que signifie qu’un ciel soit certifié ?",
+    "La Fundación Starlight nació en Canarias, impulsada por el Instituto de Astrofísica de Canarias con el apoyo de la UNESCO. Sus Reservas Starlight tienen un cielo excelente y protegido; los Destinos Starlight, además, están preparados para visitarlos, con miradores, rutas y actividades de astroturismo.":"La Fondation Starlight est née aux Canaries, à l’initiative de l’Institut d’astrophysique des Canaries et avec le soutien de l’UNESCO. Ses Réserves Starlight offrent un ciel excellent et protégé ; les Destinations Starlight sont en plus prêtes à accueillir les visiteurs, avec des belvédères, des itinéraires et des activités d’astrotourisme.",
+    "DarkSky International, antes llamada International Dark-Sky Association, es una organización nacida en Estados Unidos que lucha contra la contaminación lumínica. Reconoce Parques de cielo oscuro, Reservas (un núcleo muy oscuro rodeado de una zona que lo protege) y Santuarios, que son los lugares más remotos y oscuros del planeta.":"DarkSky International, autrefois International Dark-Sky Association, est une organisation née aux États-Unis qui lutte contre la pollution lumineuse. Elle distingue des Parcs de ciel étoilé, des Réserves (un cœur très sombre entouré d’une zone qui le protège) et des Sanctuaires, les lieux les plus isolés et les plus sombres de la planète.",
+    "Que un lugar tenga uno de estos sellos quiere decir que se ha medido la calidad de su cielo y que hay un compromiso para cuidarlo: luces que no apuntan hacia arriba, de color más cálido y solo donde hacen falta.":"Qu’un lieu porte l’un de ces labels signifie que la qualité de son ciel a été mesurée et qu’il existe un engagement à le préserver : des éclairages qui ne visent pas le ciel, de couleur plus chaude et seulement là où il le faut.",
+    "Eso sí, el sello no garantiza que esa noche esté despejado. Para eso, mira la valoración de la noche cuando elijas el lugar.":"Attention, le label ne garantit pas une nuit dégagée. Pour cela, consultez la note de la nuit quand vous choisissez le lieu.",
+    "¿Qué es esto?":"Qu’est-ce que c’est ?",
+    "Vero te lo cuenta":"Vero vous explique"
   }
 };
 const DICTH={
