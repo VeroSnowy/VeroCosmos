@@ -469,6 +469,8 @@
 
   /* sugerencias: ubicacion (solo si ya hay permiso), consulta a Photon y calentamiento previo */
   var POSC = null, WARMED = false, SGC = {}
+  /* al recargar la pagina con Mi Lugar abierto se vuelve a mostrar el ultimo sitio consultado (solo en esta pestaña) */
+  var RECARGA = (function () { var tipo = function (w) { try { var n = w.performance.getEntriesByType('navigation')[0]; return n && n.type } catch (e) { return null } }; return tipo(window) === 'reload' || tipo(window.top) === 'reload' })()   /* la web va dentro de un iframe: cuenta la recarga de la pagina de arriba */
   function posIfGranted() {
     if (POSC && Date.now() - POSC.t < 600000) return Promise.resolve(POSC.v)
     var done = function (v) { POSC = { v: v, t: Date.now() }; return v }
@@ -563,6 +565,10 @@
     })
     /* fotos verticales: el recorte se centra un poco mas arriba */
     dest.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.naturalHeight > im.naturalWidth) im.classList.add('vert') }, true)
+    if (RECARGA) {
+      RECARGA = false
+      try { var u = JSON.parse(sessionStorage.getItem('ml-ultimo') || 'null'); if (u && isFinite(u.lat) && isFinite(u.lon)) { input.value = u.q || u.name || ''; if (u.ymd) dateI.value = u.ymd; loc = { lat: u.lat, lon: u.lon, name: u.name }; setTimeout(function () { if (!dead) go() }, 0) } } catch (e) { }
+    }
     destinos().then(function (l) { if (dead) return; DEST = l; top.classList.add('con-dest'); destRender() }).catch(function () { })
     if (!window.vcAjustes || vcAjustes.get('geo')) posIfGranted().then(function (p) { if (p && !dead) { destPos = p; destRender() } })
     setTimeout(function () { try { input.focus({ preventScroll: true }) } catch (e) { } }, 50)
@@ -582,6 +588,7 @@
       var ymd = new Date(d0).toISOString().slice(0, 10), ymd0 = new Date(d0 - 86400000).toISOString().slice(0, 10), ymd2 = new Date(d0 + 86400000).toISOString().slice(0, 10), inRange = days >= -60 && days <= 14, aqRange = days >= -60 && days <= 4
       var data = { lat: lat, lon: lon, name: loc.name, ymd: ymd, night: n, moon: mo, grid: null, wx: null, glow: null, lights: null, ways: null, aq: null, inRange: inRange, aqRange: aqRange, sky: null }
       last = data; render(data)
+      try { sessionStorage.setItem('ml-ultimo', JSON.stringify({ lat: lat, lon: lon, name: loc.name, q: input.value, ymd: dateI.value })) } catch (e) { }
       var upd = function () { if (id === run && !dead) render(data) }
       if (!loc.name) reverse(lat, lon).then(function (nm) { if (nm) { loc.name = nm; data.name = nm; upd() } })
       elevGrid(lat, lon).then(function (g) { data.grid = g }).catch(function () { data.grid = false }).then(upd)
