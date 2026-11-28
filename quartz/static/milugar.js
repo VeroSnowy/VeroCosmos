@@ -367,6 +367,25 @@
     '.ml-big{font-size:22px;line-height:1.15;color:#f5f7ff}.ml-big small{font-size:12px;color:#8f98c0;margin-left:5px}' +
     '.ml-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.55;color:#aab3d8}.ml-row span:last-child{color:#eef1ff;text-align:right}' +
     '.ml-note{font-size:11.5px;line-height:1.4;color:#8f98c0;margin-top:6px}' +
+    '.ml:not(.has-res) .ml-top.con-dest{top:clamp(70px,13vh,140px);transform:translate(-50%,0)}' +
+    '.ml-dest{width:min(860px,calc(100vw - 28px));margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.ml.has-res .ml-dest{display:none}' +
+    '.ml-dh{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9c9ff}.ml-dcer{display:flex;align-items:center;gap:6px;border:1px solid #343d63;border-radius:999px;background:#0b1025cc;color:#b9c9ff;font:inherit;font-size:11px;letter-spacing:.08em;padding:5px 11px;cursor:pointer}.ml-dcer svg{width:14px;height:14px}.ml-dcer:hover,.ml-dcer:focus-visible{border-color:' + Y + ';color:' + Y + ';outline:none}' +
+    '.ml-dl2{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;max-height:calc(100dvh - clamp(70px,13vh,140px) - 300px);min-height:200px;overflow:auto;padding:2px}' +
+    '.ml-dc{display:flex;flex-direction:column;text-align:left;border:1px solid #343d63;border-radius:12px;background:#0b1025e6;color:#eef1ff;font:inherit;padding:0;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}.ml-dc:hover,.ml-dc:focus-visible{border-color:#8ab4ff;transform:translateY(-1px);outline:none}' +
+    '.ml-dimg{position:relative;display:block;width:100%;aspect-ratio:2/1;background:#121a3c;overflow:hidden}.ml-dimg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;filter:saturate(.85) brightness(.9)}.ml-dimg img.vert{object-position:50% 38%}.ml-dsin{display:flex;align-items:center;justify-content:center;color:#343d63}.ml-dsin svg{width:30px;height:30px}' +
+    '.ml-dcred{position:absolute;right:0;bottom:0;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1;padding:3px 6px;border-top-left-radius:6px;background:#05060fb3;color:#b9c9ff;text-decoration:none}.ml-dcred:hover{color:#fff;text-decoration:underline}' +
+    '.ml-dtx{display:flex;flex-direction:column;gap:2px;padding:8px 11px 9px}' +
+    '.ml-dn{font-size:14.5px;line-height:1.2}.ml-dc small{font-size:11.5px;color:#8f98c0;line-height:1.3}.ml-dt2{width:100%;display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.06em;color:#8ab4ff;margin-top:3px}.ml-dt2 b{font-weight:400;color:#eef1ff;white-space:nowrap}.ml-dc.tr .ml-dt2,.ml-dc.td .ml-dt2{color:' + Y + '}.ml-dc.tv .ml-dt2{color:#ff9ec4}' +
+    '.ml-dinfo{border:0;background:none;color:#8ab4ff;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}.ml-dinfo:hover,.ml-dinfo:focus-visible{color:' + Y + ';outline:none}' +
+    '.ml-info{position:fixed;inset:0;z-index:2147483000;font-family:' + SERIF + ';display:flex;align-items:center;justify-content:center;padding:16px;background:#05060fcc;animation:ml-ifade .3s ease}@keyframes ml-ifade{from{opacity:0}}' +
+    '.ml-ibox{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;border:1.5px solid #5b6bb4;border-radius:16px;background:#0b1025;box-shadow:0 18px 50px #05060f;padding:20px 22px 18px;color:#eef1ff}' +
+    '.ml-ivero{float:right;width:112px;height:auto;margin:30px -6px 4px 12px;shape-outside:margin-box}.ml-iquien{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ff9ec4;margin-bottom:4px}' +
+    '.ml-ibox h3{margin:0 34px 10px 0;font:400 21px/1.25 ' + SERIF + ';color:#fff}.ml-ibox p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#d6dcf5}.ml-ibox p.ml-inota{color:' + Y + ';margin-bottom:0}' +
+    '.ml-icer{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #343d63;background:#121a3c;color:#b9c9ff;font-size:20px;line-height:1;cursor:pointer}.ml-icer:hover,.ml-icer:focus-visible{border-color:' + Y + ';color:' + Y + ';outline:none}' +
+    '@media(max-width:520px){.ml-ivero{width:84px}.ml-ibox{padding:16px 16px 14px}.ml-ibox h3{font-size:18px}.ml-ibox p{font-size:13.5px}}' +
+    '.ml-dpie{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:11px;color:#6f789e;text-align:center}' +
+    '.ml-dmas{border:0;background:none;color:#8f98c0;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ml-dmas:hover{color:#eef1ff}' +
+    '@media(max-width:520px){.ml-dl2{grid-template-columns:1fr 1fr;max-height:calc(100dvh - clamp(70px,13vh,140px) - 330px);gap:8px}.ml-dtx{padding:7px 9px 8px}.ml-dn{font-size:13.5px}}' +
     '.ml-ruta{text-decoration:none;color:inherit;border-radius:8px;cursor:pointer}.ml-ruta span:last-child{color:' + Y + '}.ml-ruta:hover span:last-child,.ml-ruta:focus-visible span:last-child{text-decoration:underline}.ml-ruta:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}' +
     '.ml-bar{display:flex;gap:2px;margin:6px 0 4px}.ml-bar i{flex:1;height:6px;border-radius:2px;background:#1a2350}.ml-bar i.on{background:' + Y + '}' +
     '.ml-hrs{display:flex;align-items:flex-end;gap:2px;height:30px;margin:6px 0 2px}.ml-hrs i{flex:1;border-radius:2px 2px 0 0;min-height:2px}' +
@@ -441,6 +460,13 @@
     o_mo: '<svg viewBox="0 0 28 28" fill="none" stroke="' + Y + '" stroke-width="1.5"><path d="M20 17A8 8 0 1 1 11 7a6.5 6.5 0 0 0 9 10z"/></svg>'
   }
 
+  /* lugares destacados para observar: todos los cielos certificados por la Fundacion Starlight y por DarkSky International que tienen
+     coordenadas en Wikidata (quartz/static/lugares.json, generado con tools/data/lugares). Cada uno: n nombre [es, en, fr], z zona,
+     p pais [es, en, fr], t tipo, la/lo coordenadas, f foto [miniatura, autor, licencia, pagina en Wikimedia Commons] */
+  var DESTP = null
+  function destinos() { return DESTP || (DESTP = fetch('lugares.json?v=1').then(function (r) { return r.json() })) }
+  var DTIPO = { r: 'Reserva Starlight', d: 'Destino Starlight', v: 'El favorito de Vero', p: 'Parque de cielo oscuro', k: 'Reserva de cielo oscuro', s: 'Santuario de cielo oscuro' }
+
   /* sugerencias: ubicacion (solo si ya hay permiso), consulta a Photon y calentamiento previo */
   var POSC = null, WARMED = false, SGC = {}
   function posIfGranted() {
@@ -470,8 +496,9 @@
     root.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('input,textarea')) focusT = Date.now() })
     var today = new Date(), ymdOf = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) }
     root.innerHTML = '<div class="ml-top"><form class="ml-q" role="search"><input type="text" autocomplete="off" spellcheck="false"><button type="button" class="ml-loc">' + IC.locate + '</button><button type="submit" class="ml-go">' + IC.search + '</button></form>' +
-      '<label class="ml-dt"><span class="ml-dl"></span><input type="date" value="' + ymdOf(today) + '"></label><div class="ml-msg" aria-live="polite"></div></div><div class="ml-res"></div>'
+      '<label class="ml-dt"><span class="ml-dl"></span><input type="date" value="' + ymdOf(today) + '"></label><div class="ml-msg" aria-live="polite"></div><div class="ml-dest"></div></div><div class="ml-res"></div>'
     host.append(root)
+    var dest = root.querySelector('.ml-dest'), destPos = null
     var top = root.querySelector('.ml-top'), form = root.querySelector('form'), input = form.querySelector('input'), dateI = root.querySelector('.ml-dt input'), dl = root.querySelector('.ml-dl'), msg = root.querySelector('.ml-msg'), res = root.querySelector('.ml-res'), locB = root.querySelector('.ml-loc'), goB = root.querySelector('.ml-go')
     var dead = false, run = 0, last = null, mapCanvas = null, mapData = null, ro = null, loc = null, ox = 0, oy = 0, rafM = 0, tab = 0, scale = 1, view = null, tabFit = null, kb = null, focusT = 0, seen = null, kbLock = false, ro0 = null
     function isTyping() { var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && root.contains(a)) }
@@ -488,8 +515,56 @@
       locB.setAttribute('aria-label', T('Usar mi ubicación')); locB.title = T('Usar mi ubicación'); goB.setAttribute('aria-label', T('Buscar'))
       dl.textContent = T('Noche del'); dateI.setAttribute('aria-label', T('Noche del'))
       if (!root.classList.contains('has-res') && !msg.dataset.k) msg.textContent = T('Escribe una dirección o unas coordenadas (p. ej. 40.42, -3.70)')
+      destRender()
       if (last) render(last)
     }
+    /* lugares destacados: sin ubicacion, una seleccion; con ella (solo si ya habia permiso o se pide con el boton), los mas cercanos.
+       La distancia se calcula aqui, en el navegador: la ubicacion no se envia a ningun sitio */
+    var DEST = [], destN = 0
+    /* que son Starlight y DarkSky: lo cuenta Vero (si esta activada; si no, el mismo texto sin ella) */
+    function certInfo() {
+      var conVero = !window.vcAjustes || vcAjustes.get('vero'), o = document.createElement('div')
+      o.className = 'ml-info'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', T("¿Qué significa que un cielo esté certificado?"))
+      o.innerHTML = '<div class="ml-ibox">' + (conVero ? '<img class="ml-ivero" src="vero/g-senala.webp" alt="" decoding="async"><div class="ml-iquien">' + esc(T("Vero te lo cuenta")) + '</div>' : '') +
+        '<button type="button" class="ml-icer" aria-label="' + esc(T("Cerrar")) + '">×</button><h3>' + esc(T("¿Qué significa que un cielo esté certificado?")) + '</h3>' +
+        ["La Fundación Starlight nació en Canarias, impulsada por el Instituto de Astrofísica de Canarias con el apoyo de la UNESCO. Sus Reservas Starlight tienen un cielo excelente y protegido; los Destinos Starlight, además, están preparados para visitarlos, con miradores, rutas y actividades de astroturismo.", "DarkSky International, antes llamada International Dark-Sky Association, es una organización nacida en Estados Unidos que lucha contra la contaminación lumínica. Reconoce Parques de cielo oscuro, Reservas (un núcleo muy oscuro rodeado de una zona que lo protege) y Santuarios, que son los lugares más remotos y oscuros del planeta.", "Que un lugar tenga uno de estos sellos quiere decir que se ha medido la calidad de su cielo y que hay un compromiso para cuidarlo: luces que no apuntan hacia arriba, de color más cálido y solo donde hacen falta.", "Eso sí, el sello no garantiza que esa noche esté despejado. Para eso, mira la valoración de la noche cuando elijas el lugar."].map(function (t, k) { return '<p' + (k === 3 ? ' class="ml-inota"' : '') + '>' + esc(T(t)) + '</p>' }).join('') + '</div>'
+      var cierra = function () { o.remove(); document.removeEventListener('keydown', tecla, true); try { dest.querySelector('.ml-dinfo').focus({ preventScroll: true }) } catch (e) { } }
+      var tecla = function (e) { if (e.key === 'Escape') { e.stopPropagation(); cierra() } }
+      o.addEventListener('click', function (e) { if (e.target === o || (e.target.closest && e.target.closest('.ml-icer'))) cierra() })
+      document.addEventListener('keydown', tecla, true)
+      document.body.append(o); try { o.querySelector('.ml-icer').focus({ preventScroll: true }) } catch (e) { }
+    }
+    function destRender() {
+      if (!DEST.length) { dest.innerHTML = ''; return }
+      var geoOk = !window.vcAjustes || vcAjustes.get('geo'), li = { en: 1, fr: 2 }[LANG()] || 0
+      var L = DEST.map(function (x, i) { return { x: x, i: i, km: destPos ? kmBetween(destPos.lat, destPos.lon, x.la, x.lo) : null } })
+      if (destPos) L.sort(function (a, b) { return a.km - b.km })
+      var n = destN || (touchDev() ? 4 : 8)
+      dest.innerHTML = '<div class="ml-dh"><span>' + esc(T(destPos ? 'Lugares destacados cerca de ti' : 'Lugares destacados')) + '</span>' + (!destPos && geoOk && navigator.geolocation ? '<button type="button" class="ml-dcer">' + IC.locate + esc(T('Cerca de mí')) + '</button>' : '') + '<button type="button" class="ml-dinfo" aria-haspopup="dialog">' + esc(T('¿Qué es esto?')) + '</button></div>' +
+        '<div class="ml-dl2">' + L.slice(0, n).map(function (o) {
+          var x = o.x, f = x.f, cred = f ? [f[1], f[2]].filter(Boolean).join(' · ') : ''
+          return '<button type="button" class="ml-dc t' + x.t + '" data-i="' + o.i + '">' +
+            (f ? '<span class="ml-dimg"><img src="' + esc(f[0]) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer""><a class="ml-dcred" href="' + esc(f[3]) + '" target="_blank" rel="noopener" title="' + esc(T('Foto') + ': ' + cred + ' · Wikimedia Commons') + '">' + esc(cred || 'Wikimedia Commons') + '</a></span>' : '<span class="ml-dimg ml-dsin">' + IC.locate + '</span>') +
+            '<span class="ml-dtx"><span class="ml-dn">' + esc(x.n[li] || x.n[0]) + '</span><small>' + esc([x.z, x.p[li] || x.p[0]].filter(Boolean).join(' · ')) + '</small><span class="ml-dt2">' + esc(T(DTIPO[x.t])) + (o.km != null ? '<b>' + (o.km < 10 ? num(o.km, 1) : Math.round(o.km).toLocaleString({ es: 'es-ES', en: 'en-GB', fr: 'fr-FR' }[LANG()] || 'es-ES')) + ' km</b>' : '') + '</span></span></button>'
+        }).join('') + '</div>' +
+        '<div class="ml-dpie">' + (n < L.length ? '<button type="button" class="ml-dmas">' + esc(T('Ver más lugares')) + '</button>' : '') + (n > 8 ? '<button type="button" class="ml-dmenos">' + esc(T('Ver menos')) + '</button>' : '') + '<span>' + esc(T('Cielos certificados por la Fundación Starlight y DarkSky International. Fotos: Wikimedia Commons.')) + '</span></div>'
+    }
+    dest.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.ml-dc')
+      if (e.target.closest && e.target.closest('.ml-dcred')) { e.stopPropagation(); return }   /* el credito de la foto abre su pagina, no el lugar */
+      if (c) { var x = DEST[+c.getAttribute('data-i')], li = { en: 1, fr: 2 }[LANG()] || 0, nm = x.n[li] || x.n[0]; input.value = nm + ', ' + (x.p[li] || x.p[0]); sgHide(); var id = ++run; loc = { lat: x.la, lon: x.lo, name: [nm, x.z, x.p[li] || x.p[0]].filter(Boolean).join(', ') }; ox = oy = 0; go(id); return }
+      if (e.target.closest && e.target.closest('.ml-dmas')) { destN = (destN || (touchDev() ? 4 : 8)) + (touchDev() ? 8 : 16); destRender(); return }
+      if (e.target.closest && e.target.closest('.ml-dmenos')) { destN = 0; destRender(); return }
+      if (e.target.closest && e.target.closest('.ml-dinfo')) { certInfo(); return }
+      if (e.target.closest && e.target.closest('.ml-dcer')) {
+        msg.dataset.k = 'busy'; msg.textContent = T('Buscando tu ubicación…')
+        navigator.geolocation.getCurrentPosition(function (q) { destPos = { lat: q.coords.latitude, lon: q.coords.longitude }; POSC = { v: destPos, t: Date.now() }; msg.dataset.k = ''; msg.textContent = T('Escribe una dirección o unas coordenadas (p. ej. 40.42, -3.70)'); destRender() }, function () { msg.dataset.k = 'err'; msg.textContent = T('No se pudo obtener tu ubicación.') }, { timeout: 10000, maximumAge: 600000 })
+      }
+    })
+    /* fotos verticales: el recorte se centra un poco mas arriba */
+    dest.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.naturalHeight > im.naturalWidth) im.classList.add('vert') }, true)
+    destinos().then(function (l) { if (dead) return; DEST = l; top.classList.add('con-dest'); destRender() }).catch(function () { })
+    if (!window.vcAjustes || vcAjustes.get('geo')) posIfGranted().then(function (p) { if (p && !dead) { destPos = p; destRender() } })
     setTimeout(function () { try { input.focus({ preventScroll: true }) } catch (e) { } }, 50)
     function search(q) {
       var id = ++run
@@ -675,6 +750,8 @@
       res.querySelectorAll('.ml-tabs button').forEach(function (b) { b.addEventListener('click', function () { tab = +b.getAttribute('data-t'); setTab(); fit() }) })
       setTab()
       res.querySelectorAll('.ml-chk input').forEach(function (x, i) { if (checked[i]) x.checked = true })
+      /* Cómo llegar: siempre en una pestaña nueva del navegador (no dentro de la web) */
+      res.querySelectorAll('a.ml-ruta').forEach(function (l) { l.addEventListener('click', function (e) { var t = window.open(l.href, '_blank'); if (t) { e.preventDefault(); try { t.opener = null } catch (er) {} } }) })
       res.querySelectorAll('button.ml-o').forEach(function (b) { b.addEventListener('click', function () { if (window.vcAtlas) window.vcAtlas.open(b.getAttribute('data-k')) }) })
       res.style.top = (top.offsetHeight + 22) + 'px'; root.scrollTop = sc
       mapCanvas = res.querySelector('.ml-map canvas'); mapData = d
@@ -880,7 +957,7 @@
     texts()
     var onLang = function () { texts() }
     window.addEventListener('vc-lang', onLang)
-    return { destroy: function () { dead = true; run++; if (ro) ro.disconnect(); if (ro0) ro0.disconnect(); window.removeEventListener('vc-lang', onLang) } }
+    return { destroy: function () { dead = true; run++; [].forEach.call(document.querySelectorAll('.ml-info'), function (x) { x.remove() }); if (ro) ro.disconnect(); if (ro0) ro0.disconnect(); window.removeEventListener('vc-lang', onLang) } }
   }
   window.vcMiLugar = { mount: mount, warm: warm }
 })()
