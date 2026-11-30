@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Verdadero o falso? · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «¿Verdadero o falso?»: una frase sobre cada objeto; las verdaderas salen de las curiosidades de las fichas y las falsas son errores habituales */
+const { esc, mezcla, T, fichaUrl } = VJ
+const FALSO = {
+  m42: [['La Nebulosa de Orión solo se puede ver con telescopio.', 'Se ve a simple vista: es la «estrella» borrosa del centro de la espada de Orión, justo debajo del cinturón.']],
+  m2: [['Las estrellas del cúmulo M2 son muy jóvenes: acaban de nacer.', 'Es al revés: están entre las más antiguas de nuestra galaxia. Se formaron hace unos 13.000 millones de años.']],
+  ngc2024: [['La Nebulosa de la Flama brilla porque está ardiendo, como una hoguera.', 'En el espacio no hay fuego. Brilla porque la luz ultravioleta de la estrella Alnitak excita su hidrógeno, que emite luz roja. La forma de llamas se la da una franja de polvo oscuro que tiene delante.']],
+  ngc253: [['La Galaxia Moneda de Plata forma parte de nuestra Vía Láctea.', 'Es otra galaxia, a unos 12,9 millones de años luz. Es una de las galaxias brillantes más cercanas fuera del Grupo Local.']],
+  luna: [['La Luna tiene luz propia.', 'La Luna no produce luz: brilla porque refleja la del Sol. Por eso tiene fases: vemos más o menos parte iluminada según cómo estén colocados el Sol, la Tierra y la Luna.'],
+    ['Desde la Tierra, poco a poco, vamos viendo todas las caras de la Luna.', 'Siempre vemos la misma cara, porque la fuerza de marea de la Tierra sincronizó su giro con su órbita.'],
+    ['La Luna se acerca un poquito a la Tierra cada año.', 'Es al revés: se aleja de la Tierra unos 3,8 cm al año.']],
+  saturno: [['Saturno es el único planeta que tiene anillos.', 'Los suyos son los más espectaculares, pero Júpiter, Urano y Neptuno también tienen anillos, mucho más finos y oscuros.'],
+    ['Saturno es tan denso que se hundiría en el agua.', 'Es al revés: es menos denso que el agua, así que flotaría en un océano lo bastante grande.']],
+  sol: [['La luz del Sol llega a la Tierra en el mismo instante en que sale de él.', 'Tarda unos 8 minutos y 20 segundos: vemos el Sol tal como era hace 8 minutos.'],
+    ['El Sol está a punto de apagarse.', 'Tiene unos 4.600 millones de años y está más o menos en la mitad de su vida.']],
+  m31: [['La Galaxia de Andrómeda solo se puede ver con un gran telescopio.', 'En un cielo oscuro se ve a simple vista, como una pequeña mancha alargada y borrosa. Es uno de los objetos más lejanos que se pueden ver sin ayuda.'],
+    ['La Galaxia de Andrómeda es una nube de gas dentro de la Vía Láctea.', 'Eso se pensaba hasta hace un siglo. En los años veinte, Edwin Hubble demostró que es otra galaxia, mucho más lejos.']],
+  m45: [['Las Pléyades son un grupo de solo siete estrellas.', 'A simple vista se distinguen seis o siete, pero el cúmulo tiene más de mil.'],
+    ['Las Pléyades son estrellas viejísimas, de cuando se formó el universo.', 'Son muy jóvenes: nacieron hace unos 100 millones de años, cuando en la Tierra vivían los dinosaurios.']],
+  ngc281: [['La Nebulosa Pac-Man se llama así porque se va «comiendo» las estrellas de alrededor.', 'El apodo viene solo de su forma: una franja de polvo oscuro le dibuja la «boca» del personaje de los videojuegos.']]
+}
+const CONS = ['Orión', 'Tauro', 'Casiopea', 'Andrómeda', 'Acuario', 'Escultor', 'Osa Mayor', 'Cisne', 'Escorpio', 'Leo']
+const quien = o => { const n = T(o.n), p = n.split(' · '); return p[1] ? p[0] + ' (' + p[1] + ')' : n }
+
+function frase(o, verdad) {
+  const tr = mezcla(o.trivia)
+  if (verdad) {
+    if (o.con && Math.random() < .3) return { v: true, f: T('{0} está en la constelación de {1}.', quien(o), T(o.con)), e: T('Es verdad: {0} está en {1}. {2}', esc(T(o.corto)), esc(T(o.con)), esc(T(tr[0] || ''))) }
+    return { v: true, f: T(tr[0]), e: T('Es verdad.') + (tr[1] ? T(' Y otra curiosidad: {0}', esc(T(tr[1]))) : '') }
+  }
+  if (o.con && Math.random() < .3) { const c = mezcla(CONS.filter(x => x !== o.con))[0]; return { v: false, f: T('{0} está en la constelación de {1}.', quien(o), T(c)), e: T('Es falso: {0} está en {1}, no en {2}.', esc(T(o.corto)), esc(T(o.con)), esc(T(c))) } }
+  const m = mezcla(FALSO[o.id] || [])[0]
+  return m ? { v: false, f: T(m[0]), e: T('Es falso.') + ' ' + esc(T(m[1])) } : frase(o, true)
+}
+
+VJ.datos().then(OBJ => VJ.quiz({
+  id: 'verdadero', titulo: '¿Verdadero o falso?', clase: true,
+  intro: '<b class="t">¿Me pillas?</b>Te voy a contar cosas sobre los objetos del Atlas. Algunas son verdad y otras… me las invento. Tú decides.',
+  portada: () => VJ.mosaico(mezcla(OBJ).map(o => o.foto), `<span class="vf"><b>${T('Verdadero')}</b><b>${T('Falso')}</b></span>`),
+  pasos: ['Lee lo que digo sobre el objeto de la foto.', 'Decide si es verdad o me lo he inventado.', 'Te explico la respuesta: aprenderás datos curiosos de cada objeto.'],
+  ronda: () => {
+    const objs = mezcla(OBJ).slice(0, 10), v = mezcla(objs.map((o, i) => i < 5))
+    return objs.map((o, i) => {
+      const verdad = v[i], x = frase(o, verdad), es = x.v
+      return {
+        visual: `<img src="${esc(o.foto)}" alt="${esc(T(o.n))}">`,
+        enunciado: `<span class="sub">${T('Vero dice sobre {0}', esc(T(o.n)))}</span><span class="frase">${T('«{0}»', esc(x.f))}</span>`,
+        opciones: [{ v: 'v', t: T('Verdadero') }, { v: 'f', t: T('Falso') }],
+        ok: es ? 'v' : 'f', nombre: T(o.n), ficha: fichaUrl(o),
+        explica: () => `<p>${x.e}</p>` + (o.pag ? `<p><a href="${esc(fichaUrl(o))}" target="_blank" rel="noopener">${T('Ver su ficha completa →')}</a></p>` : '')
+      }
+    })
+  }
+})).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

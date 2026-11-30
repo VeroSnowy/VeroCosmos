@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satélites y órbitas · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+<style>
+.orb{width:100%;height:100%;display:block;background:radial-gradient(circle at 50% 50%,#101a3d 0%,#070b1d 55%,#03040b 100%)}
+.orb text{font:600 10.5px system-ui,sans-serif;fill:#c9d3f5;letter-spacing:.02em}
+.orb .peq{font:500 8.5px system-ui,sans-serif;fill:#8f98c0}
+.orb .eti rect{fill:#0b1025e6;stroke-width:1}
+.orb .banda{transition:opacity .4s}
+.orb .anillo{fill:none;transition:stroke-width .4s,filter .4s}
+.orb .anillo.luz{stroke-width:3.2;filter:drop-shadow(0 0 6px currentColor)}
+.orb .banda.luz{opacity:1}
+.orb .trafico circle{opacity:.75}
+.orb .halo{animation:vjLat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes vjLat{50%{transform:scale(1.5);opacity:.35}}
+.orb .ficha{transition:opacity .6s}
+.esf{position:absolute;pointer-events:none}
+/* el brillo del Sol se difumina hacia el borde (sin recortes cuadrados) */
+.esf.sol3d{-webkit-mask:radial-gradient(circle,#000 42%,#0000 70%);mask:radial-gradient(circle,#000 42%,#0000 70%)}
+.nota{position:absolute;right:10px;bottom:8px;font-size:11px;color:#8f98c0}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script src="tierra.js?v=2"></script>
+<script src="esferas.js?v=2"></script>
+<script>
+/* «Satélites y órbitas»: en qué órbita da vueltas cada satélite (dibujo animado, distancias no a escala) */
+const { esc, mezcla, T } = VJ
+const ORB = {
+  baja: ['Órbita baja · entre 200 y 2.000 km', 'La órbita baja está entre unos 200 y 2.000 km de altura. Allí los satélites van tan rápido que dan una vuelta a la Tierra en hora y media, más o menos.'],
+  media: ['Órbita media · unos 20.000 km', 'En la órbita media, a unos 20.000 km, están sobre todo los satélites de navegación. Desde ahí cada uno ve casi media Tierra.'],
+  geo: ['Órbita geoestacionaria · 35.786 km', 'En la órbita geoestacionaria, a 35.786 km sobre el ecuador, un satélite tarda justo un día en dar la vuelta, lo mismo que la Tierra en girar sobre sí misma. Por eso parece quieto en el cielo.'],
+  lejos: ['Mucho más lejos que la Luna', 'Algunas misiones van mucho más allá de la Luna, que está a 384.400 km de nosotros.']
+}
+const SAT = [
+  { c: 'EEI (ISS)', n: 'la Estación Espacial Internacional', o: 'baja', alt: 'a unos 400 km', per: 'da una vuelta cada 92 minutos', d: 'En ella viven astronautas de varios países. Da 15 o 16 vueltas a la Tierra al día y a veces se ve a simple vista: un punto muy brillante que cruza el cielo sin parpadear.' },
+  { c: 'Hubble', n: 'el telescopio espacial Hubble', o: 'baja', alt: 'a unos 500 km', per: 'da una vuelta cada 95 minutos', d: 'Lleva fotografiando el universo desde 1990. Está por encima de la atmósfera, que es la que hace titilar a las estrellas y emborrona las fotos hechas desde el suelo.' },
+  { c: 'Starlink', n: 'los satélites Starlink', o: 'baja', alt: 'a unos 550 km', per: 'dan una vuelta cada 95 minutos', d: 'Son miles de satélites pequeños que dan internet. Recién lanzados se ven en fila, como un «tren» de puntos de luz, y en astrofotografía a veces dejan rayas en las fotos.' },
+  { c: 'Sentinel-2', n: 'los satélites Sentinel-2 del programa Copernicus', o: 'baja', alt: 'a unos 790 km', per: 'dan una vuelta cada 100 minutos', d: 'Son satélites europeos que fotografían la Tierra para vigilar bosques, cultivos, incendios o inundaciones. Pasan por encima de los polos y, como la Tierra gira debajo, acaban viéndola entera.' },
+  { c: 'Tiangong', n: 'la estación espacial china Tiangong', o: 'baja', alt: 'a unos 400 km', per: 'da una vuelta cada 92 minutos', d: 'Es la estación espacial de China, con astronautas a bordo. También se puede ver a simple vista cuando la ilumina el Sol al anochecer o al amanecer.' },
+  { c: 'GPS', n: 'los satélites GPS', o: 'media', alt: 'a unos 20.200 km', per: 'dan una vuelta cada 12 horas', d: 'Son unos 30 satélites de Estados Unidos. Tu móvil recibe la señal de varios a la vez y, comparando lo que tarda en llegar cada una, calcula dónde estás.' },
+  { c: 'Galileo', n: 'los satélites Galileo', o: 'media', alt: 'a unos 23.200 km', per: 'dan una vuelta cada 14 horas', d: 'Es el sistema de navegación de la Unión Europea, parecido al GPS. Muchos móviles usan los dos a la vez para saber mejor dónde están.' },
+  { c: 'Meteosat', n: 'el satélite meteorológico Meteosat', o: 'geo', alt: 'a 35.786 km', per: 'da una vuelta cada día', d: 'Hace las imágenes del tiempo que ves en las noticias. Como parece quieto, siempre ve la misma parte de la Tierra: Europa y África enteras.' },
+  { c: 'Hispasat', n: 'los satélites Hispasat', o: 'geo', alt: 'a 35.786 km', per: 'dan una vuelta cada día', d: 'Son satélites españoles de televisión e internet. Las antenas parabólicas pueden apuntar siempre al mismo sitio porque el satélite parece no moverse en el cielo.' },
+  { c: 'James Webb', n: 'el telescopio espacial James Webb', o: 'lejos', alt: 'a 1,5 millones de km', per: 'da una vuelta al Sol cada año, a la vez que la Tierra', d: 'Está unas cuatro veces más lejos que la Luna, en un punto llamado L2, al otro lado de la Tierra mirando desde el Sol. Desde allí su parasol tapa a la vez el Sol, la Tierra y la Luna, y el telescopio se mantiene muy frío para ver en infrarrojo.' }
+]
+const R = { baja: 62, media: 112, geo: 158 }, VEL = { baja: 1 / 6, media: 1 / 18, geo: 1 / 36 }   /* vueltas por segundo (no a escala) */
+const may = s => s[0].toUpperCase() + s.slice(1)
+let colocados = [], tok = 0, nuevo = null
+
+const COL = { baja: '#5fd3c6', media: '#9a8cff', geo: '#f8d874', lejos: '#ff9ec4' }
+
+/* dibujos de cada satélite, parecidos a los reales (centrados en 0,0; unas 34 unidades de ancho) */
+const PANEL = (x, y, w, h, nx, ny, f, l) => { let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".4" fill="${f || '#26428a'}" stroke="${l || '#7d9cf0'}" stroke-width=".4"/>`
+  for (let i = 1; i < (nx || 1); i++) o += `<path d="M${(x + w * i / nx).toFixed(2)} ${y}v${h}" stroke="${l || '#7d9cf0'}" stroke-width=".3" opacity=".8"/>`
+  for (let j = 1; j < (ny || 1); j++) o += `<path d="M${x} ${(y + h * j / ny).toFixed(2)}h${w}" stroke="${l || '#7d9cf0'}" stroke-width=".3" opacity=".8"/>`
+  return o }
+const BLA = '#e6ecff', ORO = '#d8a63c', GRI = '#9aa3bd', OSC = '#4b5270', COBRE = ['#a8743a', '#e2b66c']
+const brazo = (x1, x2, y) => `<path d="M${x1} ${y || 0}H${x2}" stroke="${GRI}" stroke-width=".9"/>`
+const hexa = (cx, cy, r) => `<polygon points="${[0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 2 + k * Math.PI / 3; return (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2) }).join(' ')}" fill="#e9b54a" stroke="#8a6420" stroke-width=".3"/>`
+const DIB = {
+  /* Estación Espacial: armazón largo, ocho alas solares cobrizas y los módulos en el centro */
+  'EEI (ISS)': () => `<rect x="-17" y="-.7" width="34" height="1.4" fill="${GRI}"/>` +
+    [-15, -11, 8, 12].map(x => PANEL(x, -9, 3, 8, 1, 4, ...COBRE) + PANEL(x, 1, 3, 8, 1, 4, ...COBRE)).join('') +
+    `<rect x="-2" y="-6" width="4" height="13" rx="1.6" fill="${BLA}"/><rect x="-6" y="3" width="12" height="2.6" rx="1.2" fill="${BLA}"/><rect x="-5.5" y="-4.5" width="2.5" height="3" fill="#f6f8ff" opacity=".85"/>`,
+  /* Hubble: tubo plateado con la tapa abierta y dos alas solares */
+  'Hubble': () => `<path d="M0 -6.1V-3.2M0 3.2V6.1" stroke="${GRI}" stroke-width=".9"/>` + PANEL(-6, -9.6, 12, 3.4, 4, 1) + PANEL(-6, 6.2, 12, 3.4, 4, 1) +
+    `<rect x="-11" y="-3.4" width="21" height="6.8" rx="1.4" fill="#d5dbe8"/><rect x="3" y="-3.4" width="7" height="6.8" rx="1" fill="#aab3c7"/><path d="M-4 -3.4v6.8" stroke="#aab3c7" stroke-width=".5"/>` +
+    `<rect x="-13.6" y="-3.9" width="2.2" height="7.8" rx=".6" fill="#c3cad9" transform="rotate(-18 -12.5 -3.9)"/><ellipse cx="-11" cy="0" rx=".9" ry="3" fill="#2a3150"/>`,
+  /* Starlink: cuerpo plano y una sola placa solar larga */
+  'Starlink': () => `<rect x="-15" y="-3" width="10" height="6" rx=".6" fill="#8a91a8"/><rect x="-14" y="-2" width="8" height="4" rx=".4" fill="#6c738c"/>` + brazo(-5, -3) + PANEL(-3, -2.6, 19, 5.2, 6, 1),
+  /* Sentinel-2: cuerpo blanco con su cámara y un ala de tres paneles */
+  'Sentinel-2': () => brazo(2, 4.5) + PANEL(4.5, -3.5, 13, 7, 3, 1) +
+    `<rect x="-8" y="-4.5" width="10" height="9" rx=".8" fill="#e8ecf6"/><rect x="-6.8" y="-2.2" width="4.4" height="4.4" rx=".5" fill="${OSC}"/><circle cx="-4.6" cy="0" r="1.1" fill="#1b2140"/><rect x="-8" y="3" width="10" height="1.5" fill="${ORO}"/>`,
+  /* Tiangong: módulos en forma de T con grandes alas solares */
+  'Tiangong': () => PANEL(-9.5, -10.5, 10, 3, 4, 1) + PANEL(5.8, -10.5, 10, 3, 4, 1) + PANEL(-9.5, 7.5, 10, 3, 4, 1) + PANEL(5.8, 7.5, 10, 3, 4, 1) +
+    `<path d="M.5 -9H5.8M.5 9H5.8" stroke="${GRI}" stroke-width=".8"/><rect x="-14" y="-2.3" width="15" height="4.6" rx="2" fill="${BLA}"/><circle cx="3" cy="0" r="2.7" fill="${BLA}"/>` +
+    `<rect x="1.2" y="-11.4" width="3.6" height="9" rx="1.6" fill="${BLA}"/><rect x="1.2" y="2.4" width="3.6" height="9" rx="1.6" fill="${BLA}"/>`,
+  /* GPS: caja dorada con las antenas hacia la Tierra y dos alas */
+  'GPS': () => brazo(-6, -3.5) + brazo(3.5, 6) + PANEL(-17, -3.5, 11, 7, 2, 1) + PANEL(6, -3.5, 11, 7, 2, 1) +
+    `<rect x="-3.5" y="-4" width="7" height="8" rx=".5" fill="${ORO}"/><rect x="-2.4" y="-2.6" width="4.8" height="5.2" rx=".4" fill="#f1f3fa"/>` +
+    [[-1.2, -1.4], [1.2, -1.4], [-1.2, 1.4], [1.2, 1.4], [0, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".6" fill="${GRI}"/>`).join(''),
+  /* Galileo: cuerpo blanco y dorado, alas largas partidas en dos */
+  'Galileo': () => brazo(-11.5, -4) + brazo(4, 11.5) + PANEL(-18.5, -2.3, 6.5, 4.6, 2, 1) + PANEL(-11.5, -2.3, 6.5, 4.6, 2, 1) + PANEL(5, -2.3, 6.5, 4.6, 2, 1) + PANEL(12, -2.3, 6.5, 4.6, 2, 1) +
+    `<rect x="-4" y="-3.4" width="8" height="6.8" rx=".5" fill="#e3e6ef"/><rect x="-4" y="-3.4" width="8" height="1.5" fill="${ORO}"/><rect x="-2.4" y="-1" width="4.8" height="3.4" rx=".4" fill="#c7ccda" stroke="#8e95ad" stroke-width=".3"/>`,
+  /* Meteosat: un cilindro cubierto de células solares (gira sobre sí mismo) con su antena arriba */
+  'Meteosat': () => `<ellipse cx="0" cy="5" rx="7.5" ry="2" fill="#1c3270"/>` + PANEL(-7.5, -6, 15, 11, 6, 2) +
+    `<rect x="-7.5" y="-1.2" width="15" height="2.4" fill="${ORO}" opacity=".9"/><ellipse cx="0" cy="-6" rx="7.5" ry="2" fill="#c9cfdd"/>` +
+    `<rect x="-.9" y="-11" width="1.8" height="5" fill="#b7bdcf"/><ellipse cx="0" cy="-11" rx="2.8" ry=".9" fill="${BLA}"/>`,
+  /* Hispasat: caja dorada con antenas parabólicas a los lados y alas largas */
+  'Hispasat': () => brazo(-6.5, -4.5) + brazo(4.5, 6.5) + PANEL(-18, -3, 11.5, 6, 3, 1) + PANEL(6.5, -3, 11.5, 6, 3, 1) +
+    `<rect x="-4.5" y="-4.5" width="9" height="9" rx=".6" fill="${ORO}"/><ellipse cx="-5.4" cy="-.5" rx="1.6" ry="4.4" fill="${BLA}" stroke="#b8bfd2" stroke-width=".4"/><ellipse cx="5.4" cy="-.5" rx="1.6" ry="4.4" fill="${BLA}" stroke="#b8bfd2" stroke-width=".4"/>` +
+    `<rect x="-1" y="-7" width="2" height="2.5" fill="${BLA}"/><circle cx="0" cy="-7.4" r="1.1" fill="#e9edf8"/>`,
+  /* James Webb: el parasol en forma de rombo y el espejo de hexágonos dorados */
+  'James Webb': () => `<polygon points="-17,3 0,-2.5 17,3 0,8.5" fill="#cdb3e6" stroke="#efe3ff" stroke-width=".4"/><polygon points="-13.5,3.2 0,-1 13.5,3.2 0,7.3" fill="#b394d6" opacity=".8"/>` +
+    `<rect x="-.6" y="-4" width="1.2" height="4" fill="${GRI}"/>` + [[0, 0], [2.77, 0], [1.385, 2.4], [-1.385, 2.4], [-2.77, 0], [-1.385, -2.4], [1.385, -2.4]].map(([x, y]) => hexa(x, y - 7.5, 1.6)).join('') +
+    `<path d="M-2.4 -6L0 -12M2.4 -6L0 -12" stroke="${GRI}" stroke-width=".4"/><circle cx="0" cy="-12" r=".7" fill="${BLA}"/>`
+}
+/* icono de satélite: el dibujo del satélite si lo hay; si no, un cuerpo con dos paneles del color de su órbita */
+const icoSat = (col, k, c) => DIB[c] ? `<g transform="scale(${k || 1})">${DIB[c]()}</g>` : `<g transform="scale(${k || 1})"><rect x="-3.6" y="-3" width="7.2" height="6" rx="1.2" fill="#e6ecff"/><rect x="-14.5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><rect x="5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><path d="M-14.5 0h9.5M5 0h9.5" stroke="#0b1025" stroke-width=".5" opacity=".6"/><path d="M0 -3v-3.2" stroke="#e6ecff" stroke-width=".9"/><circle cy="-6.6" r="1" fill="#e6ecff"/></g>`
+/* etiqueta con fondo: nombre de la órbita y su altura */
+const eti = (x, y, t, sub, col) => { const w = Math.max(t.length * 5.9, sub.length * 4.7) + 16
+  return `<g class="eti" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-12" width="${w}" height="${sub ? 26 : 17}" rx="8" stroke="${col}" stroke-opacity=".55"/><text text-anchor="middle" y="0" fill="${col}" style="fill:${col}">${t}</text>${sub ? `<text class="peq" text-anchor="middle" y="10">${sub}</text>` : ''}</g>` }
+function svg(s) {
+  let est = ''; for (let i = 0; i < 90; i++) est += `<circle cx="${(Math.random() * 400).toFixed(1)}" cy="${(Math.random() * 400).toFixed(1)}" r="${(.25 + Math.random() * .8).toFixed(2)}" fill="#dfe8ff" opacity="${(.12 + Math.random() * .45).toFixed(2)}"/>`
+  /* tráfico de fondo: muchos satélites pequeños en la órbita baja, unos pocos en la media y los geoestacionarios */
+  let tr = ''
+  for (let i = 0; i < 34; i++) tr += `<circle data-o="baja" data-r="${(47 + Math.random() * 24).toFixed(1)}" data-a="${(Math.random() * 6.283).toFixed(3)}" data-v="${(.8 + Math.random() * .5).toFixed(2)}" r="${(.6 + Math.random() * .5).toFixed(2)}" fill="${COL.baja}"/>`
+  for (let i = 0; i < 8; i++) tr += `<circle data-o="media" data-r="${(109 + Math.random() * 7).toFixed(1)}" data-a="${(i / 8 * 6.283 + Math.random() * .3).toFixed(3)}" data-v="1" r=".9" fill="${COL.media}"/>`
+  for (let i = 0; i < 6; i++) tr += `<circle data-o="geo" data-r="158" data-a="${(i / 6 * 6.283 + .4).toFixed(3)}" data-v="1" r="1.1" fill="${COL.geo}"/>`
+  return `<svg class="orb" viewBox="0 0 400 400" role="img" aria-label="${T('La Tierra y las órbitas de los satélites')}">
+    <defs>
+      <radialGradient id="luzSol" cx="8%" cy="92%" r="75%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".22"/><stop offset=".45" stop-color="#ffcf7a" stop-opacity=".05"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bBaja"><stop offset=".6" stop-color="${COL.baja}" stop-opacity="0"/><stop offset=".78" stop-color="${COL.baja}" stop-opacity=".16"/><stop offset="1" stop-color="${COL.baja}" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bMedia"><stop offset=".88" stop-color="${COL.media}" stop-opacity="0"/><stop offset=".95" stop-color="${COL.media}" stop-opacity=".14"/><stop offset="1" stop-color="${COL.media}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#luzSol)"/>${est}
+    <g id="dib-sol"></g><text x="8" y="396" class="peq" style="font-size:9.5px">${T('Sol · 150 millones de km')}</text><text x="214" y="396" text-anchor="middle" class="peq" style="font-size:9px;opacity:.8">${T('Distancias no a escala')}</text>
+    <path d="M200 200 L386 26" stroke="#ff9ec4" stroke-opacity=".45" stroke-dasharray="2 5" fill="none"/>
+    <g id="dib-luna"></g>${eti(330, 66, T('Luna'), T('384.400 km'), '#c9ccd6')}
+    <g transform="translate(382 30) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="none" stroke="${COL.lejos}" stroke-width="1.4"/></g>${eti(316, 22, 'L2 · James Webb', '', COL.lejos)}
+    <circle class="banda" data-o="baja" cx="200" cy="200" r="78" fill="url(#bBaja)" opacity=".8"/>
+    <circle class="banda" data-o="media" cx="200" cy="200" r="124" fill="url(#bMedia)" opacity=".8"/>
+    <circle class="anillo" data-o="baja" cx="200" cy="200" r="${R.baja}" stroke="${COL.baja}" stroke-opacity=".7" stroke-width="1" stroke-dasharray="1 3" style="color:${COL.baja}"/>
+    <circle class="anillo" data-o="media" cx="200" cy="200" r="${R.media}" stroke="${COL.media}" stroke-opacity=".75" stroke-width="1.3" style="color:${COL.media}"/>
+    <circle class="anillo" data-o="geo" cx="200" cy="200" r="${R.geo}" stroke="${COL.geo}" stroke-opacity=".8" stroke-width="1.4" style="color:${COL.geo}"/>
+    <g class="trafico">${tr}</g>
+    <g id="tierra"></g>
+    ${eti(124, 128, T('Órbita baja'), T('200 – 2.000 km'), COL.baja)}${eti(96, 102 - 12, T('Órbita media'), T('≈ 20.000 km'), COL.media)}${eti(72, 52, T('Geoestacionaria'), T('35.786 km'), COL.geo)}
+    <g id="sats"></g>
+    <g class="ficha" id="ficha"><rect x="296" y="334" width="96" height="56" rx="10" fill="#0b1025e6" stroke="#f8d874" stroke-opacity=".6"/><text x="344" y="384" text-anchor="middle" style="fill:#f8d874">${T(s.c)}</text></g><g id="nv">
+      <circle class="halo" cx="344" cy="356" r="17" fill="#f8d87424"/><g transform="translate(344 357) rotate(-12)">${icoSat('#6fa8ff', 1.5, s.c)}</g></g>
+  </svg>`
+}
+function anima(root) {
+  const t0 = performance.now(), mio = ++tok, g = root.querySelector('#sats'), gira = VJTierra(root.querySelector('#tierra'), 200, 200, 34), nv = root.querySelector('#nv')
+  VJLuna(root.querySelector('#dib-luna'), 330, 92, 9); VJSol(root.querySelector('#dib-sol'), 46, 352, 9)
+  const tra = [...root.querySelectorAll('.trafico circle')].map(c => ({ c, o: c.dataset.o, r: +c.dataset.r, a: +c.dataset.a, v: +c.dataset.v }))
+  /* encima, los modelos 3D de la Luna y el Sol del Atlas (si el navegador puede); los dibujos planos quedan de respaldo */
+  const tres = []
+  if (window.VJEsfera) {
+    const pon = (sel, cx, cy, S, dib) => { const cv = document.createElement('canvas'); cv.className = 'esf'; cv.style.cssText = `left:${(cx - S / 2) / 4}%;top:${(cy - S / 2) / 4}%;width:${S / 4}%;height:${S / 4}%`; root.append(cv); tres.push([cv, dib, root.querySelector(sel)]) }
+    pon('#dib-luna', 330, 92, 40, VJEsfera('moon', [-.6, -.55, .58], true, .002))
+    pon('#dib-sol', 46, 352, 72, VJEsfera('sun', [0, 0, 1], false, .0016))
+    tres[tres.length - 1][0].classList.add('sol3d')
+  }
+  /* la Luna y el Sol giran muy despacio: basta con repintarlos unas 30 veces por segundo */
+  let ult3d = -1e9
+  const pinta3d = now => { if (now - ult3d < 33) return; ult3d = now; for (const [cv, dib, plano] of tres) { const k = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w) continue
+    if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k) }
+    const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'
+    try { dib(c, w, h); if (plano) plano.style.opacity = 0 } catch (e) { } } }
+  const lista = colocados.slice()
+  g.innerHTML = lista.map(c => `<g><circle r="9" fill="${COL[c.o]}" opacity=".18"/>${icoSat(COL[c.o], .7, c.c)}</g>`).join('')
+  const ps = [...g.children]
+  const paso = now => {
+    if (mio !== tok || !root.isConnected) return
+    pinta3d(now)
+    const t = VJ.reduce ? 0 : (now - t0) / 1000
+    lista.forEach((c, i) => { const a = c.a0 + t * VEL[c.o] * 2 * Math.PI; ps[i].setAttribute('transform', `translate(${(200 + R[c.o] * Math.cos(a)).toFixed(1)} ${(200 + R[c.o] * Math.sin(a)).toFixed(1)}) rotate(${(a * 180 / Math.PI + 90).toFixed(0)})`) })
+    /* tráfico de fondo: los de órbita baja van rápido y a distintas alturas; los geoestacionarios giran con la Tierra */
+    for (const q of tra) { const a = q.a + t * VEL[q.o] * q.v * 2 * Math.PI; q.c.setAttribute('cx', (200 + q.r * Math.cos(a)).toFixed(1)); q.c.setAttribute('cy', (200 + q.r * Math.sin(a)).toFixed(1)) }
+    /* la Tierra gira al mismo ritmo que la órbita geoestacionaria: esos satélites van siempre sobre el mismo punto */
+    gira(-t * VEL.geo * 2 * Math.PI)
+    if (nuevo) {
+      const u = Math.min(1, (now - nuevo.t) / 1200), e = 1 - Math.pow(1 - u, 3)
+      const fi = root.querySelector('#ficha'); if (fi) fi.style.opacity = 1 - e
+      if (nuevo.o === 'lejos') { nv.setAttribute('transform', `translate(${(e * 38).toFixed(1)} ${(-e * 326).toFixed(1)})`) }
+      else { const a = nuevo.a0 + t * VEL[nuevo.o] * 2 * Math.PI, x = 200 + R[nuevo.o] * Math.cos(a), y = 200 + R[nuevo.o] * Math.sin(a); nv.setAttribute('transform', `translate(${((x - 344) * e).toFixed(1)} ${((y - 356) * e).toFixed(1)})`) }
+    }
+    requestAnimationFrame(paso)
+  }
+  requestAnimationFrame(paso)
+}
+VJ.quiz({
+  id: 'orbitas', titulo: 'Satélites y órbitas', clase: true, cuantas: 8,
+  portada: () => `<div class="visual" style="position:absolute;inset:0;border:0;border-radius:0;box-shadow:none">${svg(SAT[0])}</div>`,
+  montarPortada: el => { const v = el.querySelector('.visual'); if (v) { colocados = [{ o: 'baja', a0: 0, c: 'EEI (ISS)' }, { o: 'media', a0: 2, c: 'GPS' }, { o: 'geo', a0: 4, c: 'Meteosat' }]; anima(v); colocados = []; for (const q of v.querySelectorAll('#nv,#ficha')) q.style.display = 'none' } },
+  pasos: ['Lee qué satélite es: su ficha sale en el dibujo.', 'Elige a qué altura da vueltas: baja, media, geoestacionaria o más allá.', 'Si aciertas, lo verás volar a su órbita y quedarse girando.'],
+  intro: '<b class="t">¡Hay mucho tráfico ahí arriba!</b>Alrededor de la Tierra dan vueltas miles de satélites, pero no todos a la misma altura. ¿Sabes en qué órbita va cada uno? Cuando aciertes, lo verás girar en su sitio.',
+  ronda: () => { colocados = []; return mezcla(SAT).slice(0, 8).map(s => ({
+    visual: svg(s),
+    enunciado: T(/^los /.test(s.n) ? '¿En qué órbita dan vueltas {0}?' : '¿En qué órbita da vueltas {0}?', esc(T(s.n))),
+    opciones: Object.keys(ORB).map(k => ({ v: k, t: T(ORB[k][0]) })),
+    ok: s.o, nombre: may(T(s.n)),
+    montar: root => { nuevo = null; anima(root) },
+    revelar: root => {
+      root.querySelectorAll('.anillo,.banda').forEach(a => a.classList.toggle('luz', a.dataset.o === s.o))
+      nuevo = { o: s.o, a0: -Math.PI / 2 - .6, t: performance.now() }
+      if (s.o !== 'lejos') colocados.push({ o: s.o, a0: -Math.PI / 2 - .6, c: s.c })
+    },
+    explica: () => `<p>${T(/^los /.test(s.n) ? (s.o === 'lejos' ? '{0} están {1} y {2}.' : '{0} van {1} y {2}.') : (s.o === 'lejos' ? '{0} está {1} y {2}.' : '{0} va {1} y {2}.'), esc(may(T(s.n))), esc(T(s.alt)), esc(T(s.per)))} ${esc(T(s.d))}</p><p class="mut" style="font-size:14px">${esc(T(ORB[s.o][1]))}</p>`
+  })) }
+})
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué objeto es? · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «¿Qué objeto es?»: una foto del Atlas y cuatro opciones (tipo de objeto o nombre) */
+const { esc, mezcla, nombre, T, fichaUrl } = VJ
+const CAT = {
+  galaxia: ['Galaxia', 'Una galaxia es una enorme «ciudad» de miles de millones de estrellas, gas y polvo unidos por la gravedad. En las fotos suele verse como una mancha alargada con el centro más brillante.'],
+  nebulosa: ['Nebulosa', 'Una nebulosa es una nube gigantesca de gas y polvo. Las rojizas brillan por el hidrógeno, y en muchas de ellas están naciendo estrellas.'],
+  cumulo: ['Cúmulo de estrellas', 'Un cúmulo es un grupo de estrellas que nacieron juntas. Se ve como un puñado de puntos brillantes, más o menos apretados.'],
+  estrella: ['Estrella', 'Una estrella es una enorme bola de gas muy caliente que produce su propia luz. El Sol es la estrella más cercana a nosotros: por eso la vemos tan grande, y no como un puntito.'],
+  planeta: ['Planeta', 'Un planeta gira alrededor de una estrella y no tiene luz propia: brilla porque refleja la luz del Sol.'],
+  satelite: ['Satélite', 'Un satélite natural, o luna, gira alrededor de un planeta. La nuestra no tiene luz propia: refleja la del Sol.']
+}
+VJ.datos().then(OBJ => VJ.quiz({
+  id: 'que-objeto', titulo: '¿Qué objeto es?', clase: true,
+  intro: '<b class="t">¿Estrella, planeta o galaxia?</b>Te enseño fotos reales del Atlas, hechas con mi telescopio, y tú adivinas qué son. Después de cada respuesta te cuento el porqué.',
+  niveles: {
+    explorador: { t: 'Explorador/a', d: 'Para quien empieza desde cero: ¿es una estrella, un planeta, una galaxia, una nebulosa…?' },
+    observador: { t: 'Observador/a', d: 'Para quien ya mira el cielo: ¿qué objeto concreto es? Cuatro opciones con nombre.' }
+  },
+  portada: () => VJ.mosaico(mezcla(OBJ).map(o => o.foto), '<span class="grande-vis">?</span>'),
+  pasos: ['Mira bien la foto: la hice yo con el telescopio.', 'Elige qué es: el tipo de objeto o su nombre, según el nivel.', 'Lee la explicación y sigue: 10 preguntas por ronda.'],
+  consejo: (n, p) => n === 'explorador' && p >= .7 ? 'Ya puedes probar el nivel Observador/a.' : '',
+  ronda: nivel => mezcla(OBJ).slice(0, 10).map(o => ({
+    visual: `<img src="${esc(o.foto)}" alt="${T('Foto de un objeto astronómico tomada por Vero Cosmos')}">`,
+    enunciado: T(nivel === 'explorador' ? '¿Qué tipo de objeto es?' : '¿Cuál de estos objetos es?'),
+    /* cuatro categorias o cuatro nombres: la buena y tres al azar */
+    opciones: nivel === 'explorador'
+      ? mezcla([o.cat].concat(mezcla(Object.keys(CAT).filter(k => k !== o.cat)).slice(0, 3))).map(k => ({ v: k, t: T(CAT[k][0]) }))
+      : mezcla([o].concat(mezcla(OBJ.filter(x => x !== o)).slice(0, 3))).map(x => ({ v: x.id, t: T(x.n) })),
+    ok: nivel === 'explorador' ? o.cat : o.id, nombre: T(o.n), ficha: fichaUrl(o),
+    explica: () => (nivel === 'explorador'
+      ? `<p>${T('Es <b>{0}</b>: {1}. {2}', esc(nombre(o)), esc(T(CAT[o.cat][0].toLowerCase())), esc(T(CAT[o.cat][1])))}</p>`
+      : `<p>${T('Es <b>{0}</b>{1}. {2}', esc(T(o.n)), o.con ? T(', en la constelación de {0}', esc(T(o.con))) : '', esc(T(mezcla(o.trivia)[0] || '')))}</p>`) +
+      (o.pag ? `<p><a href="${esc(fichaUrl(o))}" target="_blank" rel="noopener">${T('Ver su ficha completa →')}</a></p>` : '')
+  }))
+})).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿En qué constelación está? · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+<style>
+.visual.con-mapa{background:#03040b}
+.mapa{width:100%;height:100%;display:block;animation:vjMapa .6s ease}
+@keyframes vjMapa{from{opacity:0;transform:scale(.96)}}
+.mapa .ln{stroke-dasharray:400;stroke-dashoffset:400;animation:vjLinea 1.2s ease forwards .15s}
+@keyframes vjLinea{to{stroke-dashoffset:0}}
+.mapa .aro{transform-box:fill-box;transform-origin:center;animation:vjAro 1.6s ease-in-out infinite}
+@keyframes vjAro{50%{transform:scale(1.5);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.mapa,.mapa .ln,.mapa .aro{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «¿En qué constelación está?»: los objetos de cielo profundo del Atlas y la constelación en la que se encuentran */
+const { esc, mezcla, T, fichaUrl } = VJ
+const CONS = {
+  'Orión': 'Orión, el cazador, es una de las constelaciones más fáciles de reconocer: tres estrellas en fila forman su cinturón. Se ve en las noches de invierno.',
+  'Tauro': 'Tauro, el toro, está junto a Orión. Su ojo es Aldebarán, una estrella anaranjada muy brillante, y las Pléyades están sobre su lomo.',
+  'Casiopea': 'Casiopea, la reina, tiene cinco estrellas que forman una W (o una M, según la hora). Está cerca de la estrella Polar y desde España se ve durante todo el año.',
+  'Andrómeda': 'Andrómeda, la princesa, sale de una esquina del Gran Cuadrado de Pegaso. Se ve muy bien en las noches de otoño.',
+  'Acuario': 'Acuario, el aguador, es una constelación del zodiaco con estrellas bastante débiles. Se ve en las noches de finales de verano y de otoño.',
+  'Escultor': 'Escultor es una constelación pequeña y débil del cielo del sur, que bautizó el astrónomo Nicolas-Louis de Lacaille en el siglo XVIII. Desde España se ve baja, hacia el sur, en otoño.'
+}
+const OTRAS = ['Osa Mayor', 'Cisne', 'Escorpio', 'Leo', 'Géminis', 'Perseo', 'Pegaso', 'Sagitario', 'Lira']
+/* mapa de la constelación con el objeto marcado: el mismo dibujo que «Ubicación celeste» en las fichas */
+function mapa(o) {
+  const d = o.sky; if (!d) return ''
+  const wrapD = x => ((x + 540) % 360) - 180, cd = Math.cos(d.dec * Math.PI / 180), px = ra => -(wrapD(ra - d.ra) * cd), py = de => -(de - d.dec)
+  const pts = [].concat(...(d.segs || [])), xs = d.stars.map(s => px(s[1])).concat(pts.map(p => px(p[0])), 0), ys = d.stars.map(s => py(s[2])).concat(pts.map(p => py(p[1])), 0)
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
+  const SC = Math.min(230 / Math.max(1, x1 - x0), 210 / Math.max(1, y1 - y0)), ox = -(x0 + x1) / 2 * SC, oy = -(y0 + y1) / 2 * SC + 12
+  const X = ra => px(ra) * SC + ox, Y = de => py(de) * SC + oy
+  let e = ''; for (let i = 0; i < 90; i++) e += `<circle cx="${(Math.random() * 300 - 150).toFixed(1)}" cy="${(Math.random() * 300 - 150).toFixed(1)}" r="${(.3 + Math.random() * .8).toFixed(2)}" fill="#dfe8ff" opacity="${(.1 + Math.random() * .35).toFixed(2)}"/>`
+  let out = `<svg class="mapa" viewBox="-150 -150 300 300" role="img" aria-label="${esc(T('Mapa de la constelación de {0}', T(o.con)))}"><defs><radialGradient id="mg"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".9"/><stop offset="1" stop-color="#ff7aa8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mf" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#121a3e"/><stop offset="1" stop-color="#03040b"/></radialGradient></defs><rect x="-150" y="-150" width="300" height="300" fill="url(#mf)"/>${e}`
+  ;(d.segs || []).forEach(sg => { out += `<polyline class="ln" fill="none" stroke="#6f7fc8" stroke-width="1.3" stroke-linejoin="round" points="${sg.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`; sg.forEach(p => { out += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="1.9" fill="#9fb0ea"/>` }) })
+  d.stars.forEach(([nm0, ra, de, m]) => { const g = /^([α-ω]) (.+)$/.exec(nm0), nm = g ? g[1] + ' ' + T(g[2]) : T(nm0), x = X(ra), y = Y(de), r = Math.max(1.6, 4.6 - m * .9), izq = x + r + 4 + nm.length * 5.4 > 149
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#e6ecff"/><text x="${(izq ? x - r - 4 : x + r + 4).toFixed(1)}"${izq ? ' text-anchor="end"' : ''} y="${(y + 4).toFixed(1)}" fill="#8f98c0" font-size="10" font-family="system-ui">${esc(nm)}</text>` })
+  const mx = X(d.ra).toFixed(1), my = Y(d.dec).toFixed(1)
+  out += `<circle cx="${mx}" cy="${my}" r="22" fill="url(#mg)"/><circle class="aro" cx="${mx}" cy="${my}" r="7" fill="none" stroke="#ff7aa8" stroke-width="1.8"/><text x="${(+mx + 12).toFixed(1)}" y="${(+my - 10).toFixed(1)}" fill="#ffb3cc" font-size="11" font-weight="700" font-family="system-ui">${esc(o.corto)}</text>`
+  out += `<text x="0" y="-128" text-anchor="middle" fill="#fff" font-size="17" font-family="Iowan Old Style,Georgia,serif">${esc(T(o.con))}</text></svg>`
+  return out
+}
+
+/* dibujo pequeño de cada constelación, como los de la Bitácora del Cielo (generados con tools/juegos-constelaciones.mjs) */
+let DIB = {}
+const dibujo = c => { const k = DIB[c]; if (!k) return ''
+  return '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="' + k.d + '" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>' +
+    k.s.map(q => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (q[2] * 1.15).toFixed(1) + '" fill="#fff" opacity=".9"/>').join('') + '</svg>' }
+
+Promise.all([VJ.datos(), fetch('constelaciones.json?v=1').then(r => r.json()).catch(() => ({}))]).then(([D, C]) => { DIB = C
+  const OBJ = D.filter(o => o.con && CONS[o.con])
+  VJ.quiz({
+    id: 'donde-esta', titulo: '¿En qué constelación está?', clase: true, cuantas: OBJ.length,
+    portada: () => `<div class="cons-portada">${['Orión', 'Casiopea', 'Tauro', 'Andrómeda', 'Osa Mayor', 'Escorpio'].map(c => `<div><span>${dibujo(c)}</span><b>${T(c)}</b></div>`).join('')}</div>`,
+    pasos: ['Mira la foto y el nombre del objeto.', 'Elige su constelación: cada respuesta lleva su dibujo.', 'Al responder, la foto se convierte en el mapa con el objeto marcado.'],
+    intro: '<b class="t">Un mapa para el cielo</b>Las constelaciones son como los barrios del cielo: cada objeto del Atlas vive en uno. Si sabes en cuál está, sabrás hacia dónde mirar para encontrarlo.',
+    ronda: () => mezcla(OBJ).map(o => ({
+      visual: `<img src="${esc(o.foto)}" alt="${esc(T(o.n))}">`,
+      enunciado: T('¿En qué constelación está {0}?', `<b style="color:var(--y);font-weight:400">${esc(T(o.corto))}</b>`),
+      opciones: mezcla([o.con].concat(mezcla(Object.keys(CONS).concat(OTRAS).filter(c => c !== o.con)).slice(0, 3))).map(c => ({ v: c, t: T(c), icono: dibujo(c) })),
+      ok: o.con, nombre: T(o.n) + ' · ' + T(o.con), ficha: fichaUrl(o),
+      /* al responder, la foto se convierte en el mapa de su constelación */
+      revelar: root => { const m = mapa(o); if (m) { root.classList.add('con-mapa'); root.innerHTML = m } },
+      explica: () => `<p>${T('<b>{0}</b> está en <b>{1}</b>.', esc(T(o.n)), esc(T(o.con)))}</p><p>${esc(T(CONS[o.con]))}</p>` + (o.pag ? `<p><a href="${esc(fichaUrl(o))}" target="_blank" rel="noopener">${T('Ver su ficha completa →')}</a></p>` : '')
+    }))
+  })
+}).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

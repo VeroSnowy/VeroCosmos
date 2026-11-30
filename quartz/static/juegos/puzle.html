@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzle · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+<style>
+.pfotos{display:flex;flex-direction:column}
+.fotos{display:grid;grid-template-columns:repeat(var(--fc,4),var(--tf,96px));justify-content:center;gap:8px;align-content:start;grid-auto-rows:max-content;min-height:0}
+.fsel{position:relative;padding:0;overflow:hidden;border-radius:12px;flex-direction:column;align-items:stretch}
+.fsel img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.fsel span{padding:6px 8px 8px;font-size:12.5px;line-height:1.25;text-align:left}
+.fsel.on{border-color:var(--y);box-shadow:0 0 0 2px #f8d87455}
+.fsel.azar{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font:400 15px var(--serif);color:var(--soft);text-align:center;padding:4px}
+@media (max-height:760px),(max-width:640px){.fsel span{display:none}}
+@media (max-width:640px) and (max-height:760px){.pv{display:none}}
+.zona-p{display:flex;gap:clamp(12px,2vw,20px)}
+.tabw{flex:1 1 0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.tab{position:relative;width:var(--lado,300px);height:var(--lado,300px);flex:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;padding:2px;border-radius:14px;background:#141b38;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 14px 40px #0008}
+.pz{border:0;padding:0;border-radius:3px;background-image:var(--img);background-size:calc(var(--n) * 100%) calc(var(--n) * 100%);background-color:#000;cursor:grab;transition:transform .15s,box-shadow .15s,filter .15s}
+.pz:hover{filter:brightness(1.15)}
+.pz.sel{box-shadow:0 0 0 3px var(--y) inset,0 0 18px #f8d87466;transform:scale(.96);z-index:2}
+.pz.sobre{box-shadow:0 0 0 3px var(--acc) inset}
+.pz:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tab.hecho{gap:0;padding:0;transition:gap .5s,padding .5s}
+.tab.hecho .pz{border-radius:0;cursor:default;filter:none}
+.tab .ver{position:absolute;inset:0;border-radius:13px;background-image:var(--img);background-size:cover;opacity:0;pointer-events:none;transition:opacity .2s}
+.tab.mira .ver{opacity:1}
+.zona-p .lado{flex:0 0 clamp(260px,30vw,340px);justify-content:center}
+@media (max-width:820px){.zona-p{flex-direction:column}.zona-p .lado{flex:none}.zona-p .lado .pista{display:none}.zona-p .lado .modos{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «Puzle»: piezas cuadradas que se intercambian tocando dos (o arrastrando una sobre otra) */
+const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ
+const tamTxt = n => T(TAM[n].split(' · ')[0]) + ' · ' + TAM[n].split(' · ')[1]
+const TAM = { 3: 'Fácil · 3 × 3', 4: 'Normal · 4 × 4', 5: 'Difícil · 5 × 5' }
+const app = $('#app')
+let OBJ = [], n = 3, foto = null, st = null
+try { n = +sessionStorage.getItem('vj-puzle') || 3 } catch (e) { }
+VJ.cielo(); VJ.tema('puzle')
+
+function inicio() {
+  st = null
+  app.innerHTML = barra(T('Juegos · en pruebas'), T('Puzle'), '') +
+    `<div class="panel pv">${vero('saluda', T('<b class="t">¡Se me han desordenado las fotos!</b>Elige una foto del Atlas y recomponla. Toca dos piezas para cambiarlas de sitio, o arrastra una encima de otra.'))}</div>
+    <div class="niveles">${Object.keys(TAM).map(k => { const m = marca.get('puzle:' + k); return `<button class="btn nivel${+k === n ? ' on' : ''}" data-t="${k}"><b>${T(TAM[k].split(' · ')[0])}</b><span class="mut">${T('{0} piezas · {1} en total', TAM[k].split(' · ')[1], k * k)}</span>${m != null ? `<span class="marca">${T('Tu récord: {0} movimientos', m)}</span>` : ''}</button>` }).join('')}</div>
+    <div class="panel pfotos llena"><div class="etq" style="margin-bottom:8px">${T('Elige la foto')}</div><div class="fotos" id="fotos">
+      <button class="btn fsel azar${!foto ? ' on' : ''}" data-f="">${T('✦ Al azar')}</button>
+      ${OBJ.map(o => `<button class="btn fsel${foto === o.id ? ' on' : ''}" data-f="${o.id}"><img src="${esc(o.foto)}" alt="" loading="lazy"><span>${esc(T(o.n))}</span></button>`).join('')}</div></div>
+    <div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar el puzle')}</button></span><p class="aviso">${T('Juego en pruebas.')}</p></div>`
+  ajustaFotos()
+  $$('[data-t]', app).forEach(b => b.onclick = () => { n = +b.dataset.t; try { sessionStorage.setItem('vj-puzle', n) } catch (e) { } $$('[data-t]', app).forEach(x => x.classList.toggle('on', x === b)); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso') })
+  $$('[data-f]', app).forEach(b => b.onclick = () => { foto = b.dataset.f || null; $$('[data-f]', app).forEach(x => x.classList.toggle('on', x === b)) })
+  $('#empezar').onclick = empezar
+}
+
+function empezar() {
+  const o = foto ? OBJ.find(x => x.id === foto) : mezcla(OBJ)[0]
+  let orden; do { orden = mezcla([...Array(n * n).keys()]) } while (orden.every((v, i) => v === i))
+  st = { o, orden, mov: 0, t0: 0, sel: null, hecho: false, grupo: null }
+  iguales(o.foto, n).then(c => { if (st && st.o === o) { st.grupo = c; if (resuelto()) mezclaDeNuevo() } })
+  app.innerHTML = barra(tamTxt(n), T('Puzle'), `<span class="chip">${T('Movimientos')} <b id="mov">0</b></span><span class="chip">${T('Tiempo')} <b id="rel">0 s</b></span><button class="btn peq" id="salir">${T('Salir')}</button>`) +
+    `<div class="zona-p llena"><div class="tabw" id="tabw"><div class="tab" id="tab" style="--n:${n};--img:url('${esc(o.foto)}')"></div></div>
+    <div class="lado"><div class="panel pista" style="padding:14px">${vero('g-piensa', T('<p>Toca una pieza y luego otra para cambiarlas. Las piezas que ya están en su sitio se quedan como están.</p>'), false).replace('class="vero"', 'class="vero" style="--vh:96px"')}</div>
+    <div class="modos"><button class="btn" id="mira">${T('👁 Ver la foto entera')}</button><button class="btn" id="otra2">${T('Cambiar de foto')}</button></div><div id="expl"></div></div></div>`
+  pinta(); lado()
+  const tab = $('#tab')
+  /* tocar dos piezas, o arrastrar una sobre otra */
+  let arr = null
+  tab.addEventListener('pointerdown', e => { const p = e.target.closest('.pz'); if (!p || st.hecho) return; arr = { p, x: e.clientX, y: e.clientY, mov: false }; try { tab.setPointerCapture(e.pointerId) } catch (er) { } })
+  tab.addEventListener('pointermove', e => {
+    if (!arr) return
+    if (Math.hypot(e.clientX - arr.x, e.clientY - arr.y) > 8) arr.mov = true
+    if (arr.mov) { $$('.pz.sobre', tab).forEach(x => x.classList.remove('sobre')); const d = document.elementFromPoint(e.clientX, e.clientY); const q = d && d.closest && d.closest('.pz'); if (q && q !== arr.p) q.classList.add('sobre'); arr.p.classList.add('sel') }
+  })
+  tab.addEventListener('pointerup', e => {
+    if (!arr) return
+    const a = arr; arr = null; $$('.pz.sobre', tab).forEach(x => x.classList.remove('sobre'))
+    if (a.mov) { a.p.classList.remove('sel'); const d = document.elementFromPoint(e.clientX, e.clientY), q = d && d.closest && d.closest('.pz'); st.sel = null; if (q && q !== a.p) cambia(+a.p.dataset.i, +q.dataset.i); else pinta() }
+    else toca(+a.p.dataset.i)
+  })
+  tab.addEventListener('pointercancel', () => { arr = null; pinta() })
+  tab.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.pz')) { e.preventDefault(); toca(+e.target.dataset.i) } })
+  const mira = $('#mira'), on = () => tab.classList.add('mira'), off = () => tab.classList.remove('mira')
+  mira.addEventListener('pointerdown', on); mira.addEventListener('pointerup', off); mira.addEventListener('pointerleave', off); mira.addEventListener('click', () => { on(); setTimeout(off, 1400) })
+  $('#otra2').onclick = () => { clearInterval(st.reloj); inicio() }
+  $('#salir').onclick = () => { if (!st.mov || confirm(T('¿Salir del puzle?'))) { clearInterval(st.reloj); inicio() } }
+  window.scrollTo(0, 0)
+}
+
+/* el tablero, cuadrado y lo más grande posible en su hueco */
+function lado() { const w = $('#tabw'), t = $('#tab'); if (!w || !t) return; t.style.setProperty('--lado', Math.max(120, Math.floor(Math.min(w.clientWidth, w.clientHeight))) + 'px') }
+/* miniaturas de la elección de foto: del tamaño que quepan todas sin desplazar */
+function ajustaFotos() {
+  const f = $('#fotos'); if (!f) return
+  const P = f.parentNode, W = f.clientWidth, H = P.clientHeight - (f.getBoundingClientRect().top - P.getBoundingClientRect().top) - parseFloat(getComputedStyle(P).paddingBottom) - 2, k = f.children.length, g = 8
+  let mejor = { l: 0, c: 4 }; for (let c = 1; c <= k; c++) { const r = Math.ceil(k / c), l = Math.min((W - (c - 1) * g) / c - 4, (H - (r - 1) * g) / r - 6)   /* -4/-6: el borde de cada miniatura */; if (l > mejor.l) mejor = { l, c } }
+  f.style.setProperty('--fc', mejor.c); f.style.setProperty('--tf', Math.floor(Math.max(44, Math.min(mejor.l, 150))) + 'px')
+}
+addEventListener('resize', () => { if (st) lado(); else ajustaFotos() })
+
+function pinta() {
+  const tab = $('#tab')
+  tab.innerHTML = st.orden.map((v, i) => { const x = v % n, y = v / n | 0; return `<button class="pz${st.sel === i ? ' sel' : ''}" data-i="${i}" aria-label="${T('Pieza {0}', i + 1)}" style="background-position:${n > 1 ? x / (n - 1) * 100 : 0}% ${n > 1 ? y / (n - 1) * 100 : 0}%"></button>` }).join('') + '<span class="ver"></span>'
+}
+/* piezas iguales: cada pieza se mira en pequeño (16 × 16 colores, así una estrella cambiada sí se nota); si dos coinciden casi por completo (las dos negras,
+   las dos del mismo naranja liso del Sol...), da igual cuál vaya en cada uno de los dos huecos */
+function iguales(src, n) {
+  const nada = () => null
+  return new Promise(res => {
+    const im = new Image(); im.onerror = () => res(nada())
+    im.onload = () => {
+      try {
+        const Q = 16, S = Q * n, c = document.createElement('canvas'); c.width = c.height = S
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, S, S)
+        const d = x.getImageData(0, 0, S, S).data, T = n * n, M = []
+        const px = (t, xx, yy) => ((((t / n | 0) * Q + yy) * S + (t % n) * Q + xx) * 4)
+        /* color medio y "rugosidad" de cada pieza: las de un color casi plano y del mismo tono también se pueden cambiar entre sí */
+        const plano = [], media = []
+        for (let t = 0; t < T; t++) {
+          let r = 0, g = 0, bl = 0
+          for (let yy = 0; yy < Q; yy++) for (let xx = 0; xx < Q; xx++) { const k = px(t, xx, yy); r += d[k]; g += d[k + 1]; bl += d[k + 2] }
+          const N = Q * Q; r /= N; g /= N; bl /= N
+          let v = 0
+          for (let yy = 0; yy < Q; yy++) for (let xx = 0; xx < Q; xx++) { const k = px(t, xx, yy); v = Math.max(v, Math.abs(d[k] - r), Math.abs(d[k + 1] - g), Math.abs(d[k + 2] - bl)) }
+          media.push([r, g, bl]); plano.push(v < 26)
+        }
+        const tono = (a, b) => Math.max(Math.abs(media[a][0] - media[b][0]), Math.abs(media[a][1] - media[b][1]), Math.abs(media[a][2] - media[b][2])) < 14
+        for (let a = 0; a < T; a++) {
+          M.push([])
+          for (let b = 0; b < T; b++) {
+            if (a === b) { M[a].push(true); continue }
+            if (b < a) { M[a].push(M[b][a]); continue }
+            /* se ven iguales si ninguna zona cambia mucho (una estrella fuera de sitio sí cuenta)
+               y, de media, la diferencia es mínima (el halo casi invisible de Saturno o el ruido del cielo no cuentan) */
+            let mx = 0, sum = 0
+            for (let yy = 0; yy < Q && mx < 48; yy++) for (let xx = 0; xx < Q; xx++) {
+              const ka = px(a, xx, yy), kb = px(b, xx, yy)
+              const dd = Math.max(Math.abs(d[ka] - d[kb]), Math.abs(d[ka + 1] - d[kb + 1]), Math.abs(d[ka + 2] - d[kb + 2]))
+              if (dd > mx) mx = dd; sum += dd
+            }
+            M[a].push((mx < 48 && sum / (Q * Q) < 7) || (plano[a] && plano[b] && tono(a, b)))
+          }
+        }
+        /* grupos cerrados: una pieza entra en un grupo solo si se parece a todas las que ya hay; así cualquier pieza del grupo vale en cualquiera de sus huecos */
+        const grupos = [], cls = []
+        for (let t = 0; t < T; t++) { let g = grupos.findIndex(G => G.every(m => M[t][m])); if (g < 0) { g = grupos.length; grupos.push([]) } grupos[g].push(t); cls.push(g) }
+        res(cls)
+      } catch (e) { res(nada()) }
+    }
+    im.src = src
+  })
+}
+/* una pieza está bien si es la suya o si es del mismo grupo de piezas iguales que la de ese hueco */
+const bien = i => st.orden[i] === i || !!(st.grupo && st.grupo[i] === st.grupo[st.orden[i]])
+const resuelto = () => st.orden.every((v, i) => bien(i))
+function mezclaDeNuevo() { let k = 0; do { st.orden = mezcla(st.orden) } while (resuelto() && ++k < 50); pinta() }
+
+function toca(i) {
+  if (st.hecho) return
+  if (st.sel == null) { if (bien(i)) return; st.sel = i; pinta(); return }
+  if (st.sel === i) { st.sel = null; pinta(); return }
+  const a = st.sel; st.sel = null; cambia(a, i)
+}
+function cambia(a, b) {
+  if (!st.t0) { st.t0 = performance.now(); st.reloj = setInterval(() => { const r = $('#rel'); if (r) r.textContent = seg((performance.now() - st.t0) / 1000); else clearInterval(st.reloj) }, 1000) }
+  [st.orden[a], st.orden[b]] = [st.orden[b], st.orden[a]]; st.mov++; $('#mov').textContent = st.mov
+  pinta()
+  if (resuelto()) hecho()
+}
+function hecho() {
+  st.hecho = true; clearInterval(st.reloj)
+  /* las piezas casi iguales que estaban cambiadas vuelven a su sitio exacto: la foto final queda perfecta */
+  if (st.orden.some((v, i) => v !== i)) { st.orden = st.orden.map((v, i) => i); pinta() }
+  const s = (performance.now() - st.t0) / 1000, ant = marca.get('puzle:' + n), rec = marca.pon('puzle:' + n, st.mov, true), o = st.o
+  $('#tab').classList.add('hecho'); setTimeout(() => VJ.fiesta($('#tab'), true), 300)
+  $('.lado .panel').remove(); $('#mira').parentNode.remove()
+  $('#expl').innerHTML = `<div class="expl">${vero('a-feliz', `<b class="t">${T('¡Conseguido! 🎉')}</b><p>${T('Es <b>{0}</b>. {1}', esc(T(o.n)), esc(T(mezcla(o.trivia)[0] || '')))}</p>
+    <p class="mut" style="font-size:14px">${T('{0} movimientos en {1}.', st.mov, seg(s))} ${rec && ant != null ? T('¡Nuevo récord!') : ant != null ? T('Tu récord con este tamaño es de {0} movimientos.', ant) : ''}</p>
+    ${o.pag ? `<p><a href="${esc(fichaUrl(o))}" target="_blank" rel="noopener">${T('Ver su ficha completa →')}</a></p>` : ''}`)}
+    <div class="sigue"><button class="btn pri" id="otra">${T('Otro puzle')}</button><button class="btn" id="vol">${T('Cambiar de foto o de tamaño')}</button><a class="btn" href="index.html">${T('← Volver a Juegos')}</a></div></div>`
+  lado()
+  $('#otra').onclick = () => { foto = null; empezar() }; $('#vol').onclick = inicio
+}
+VJ.datos().then(d => { OBJ = d; inicio() }).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

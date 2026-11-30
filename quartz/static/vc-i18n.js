@@ -919,7 +919,19 @@ const DICT={
     "Que un lugar tenga uno de estos sellos quiere decir que se ha medido la calidad de su cielo y que hay un compromiso para cuidarlo: luces que no apuntan hacia arriba, de color más cálido y solo donde hacen falta.":"A place holding one of these labels means its sky quality has been measured and there is a commitment to protect it: lights that don’t point upwards, warmer in colour and only where they are needed.",
     "Eso sí, el sello no garantiza que esa noche esté despejado. Para eso, mira la valoración de la noche cuando elijas el lugar.":"Even so, the label doesn’t guarantee a clear night. For that, check the night’s rating when you choose the place.",
     "¿Qué es esto?":"What is this?",
-    "Vero te lo cuenta":"Vero explains"
+    "Vero te lo cuenta":"Vero explains",
+    "Juegos":"Games",
+    "En pruebas":"In testing",
+    "Si fallas una pregunta, lee mi explicación: así la próxima vez la aciertas seguro.":"If you get a question wrong, read my explanation: next time you’ll get it right for sure.",
+    "En «¿Qué objeto es?» empieza por Explorador/a y, cuando saques la medalla de oro, pasa a Observador/a.":"In “What object is it?”, start with Explorer and, once you get the gold medal, move on to Observer.",
+    "En el modo clase la letra se ve en grande: perfecto para el proyector o la pizarra digital.":"In class mode the text is large: perfect for a projector or an interactive whiteboard.",
+    "En el Puzle, empieza por las piezas con más detalle: las que son casi todo cielo negro puedes dejarlas para el final.":"In the Puzzle, start with the most detailed pieces: the ones that are almost all black sky can wait until the end.",
+    "Al terminar, toca las miniaturas del repaso para abrir la ficha completa de cada objeto.":"When you finish, tap the thumbnails in the review to open each object’s full page.",
+    "Las distancias engañan: la Luna está a unos 384.000 km, pero las Pléyades están a 444 años luz.":"Distances are tricky: the Moon is about 384,000 km away, but the Pleiades are 444 light-years away.",
+    "Educación":"Education",
+    "Juegos interestelares":"Interstellar games",
+    "Aprende el cielo jugando.":"Learn the sky by playing.",
+    "Abrir Juegos interestelares":"Open Interstellar games"
   },
   fr:{
     /* PAGINA PRINCIPAL */
@@ -1854,7 +1866,19 @@ const DICT={
     "Que un lugar tenga uno de estos sellos quiere decir que se ha medido la calidad de su cielo y que hay un compromiso para cuidarlo: luces que no apuntan hacia arriba, de color más cálido y solo donde hacen falta.":"Qu’un lieu porte l’un de ces labels signifie que la qualité de son ciel a été mesurée et qu’il existe un engagement à le préserver : des éclairages qui ne visent pas le ciel, de couleur plus chaude et seulement là où il le faut.",
     "Eso sí, el sello no garantiza que esa noche esté despejado. Para eso, mira la valoración de la noche cuando elijas el lugar.":"Attention, le label ne garantit pas une nuit dégagée. Pour cela, consultez la note de la nuit quand vous choisissez le lieu.",
     "¿Qué es esto?":"Qu’est-ce que c’est ?",
-    "Vero te lo cuenta":"Vero vous explique"
+    "Vero te lo cuenta":"Vero vous explique",
+    "Juegos":"Jeux",
+    "En pruebas":"En test",
+    "Si fallas una pregunta, lee mi explicación: así la próxima vez la aciertas seguro.":"Si vous vous trompez, lisez mon explication : la prochaine fois, vous trouverez à coup sûr.",
+    "En «¿Qué objeto es?» empieza por Explorador/a y, cuando saques la medalla de oro, pasa a Observador/a.":"Dans « Quel objet est-ce ? », commencez par Explorateur/trice et, avec la médaille d’or, passez à Observateur/trice.",
+    "En el modo clase la letra se ve en grande: perfecto para el proyector o la pizarra digital.":"En mode classe, le texte est en grand : parfait pour un projecteur ou un tableau interactif.",
+    "En el Puzle, empieza por las piezas con más detalle: las que son casi todo cielo negro puedes dejarlas para el final.":"Dans le Puzzle, commencez par les pièces les plus détaillées : celles presque entièrement noires peuvent attendre la fin.",
+    "Al terminar, toca las miniaturas del repaso para abrir la ficha completa de cada objeto.":"À la fin, touchez les miniatures du récapitulatif pour ouvrir la fiche complète de chaque objet.",
+    "Las distancias engañan: la Luna está a unos 384.000 km, pero las Pléyades están a 444 años luz.":"Les distances sont trompeuses : la Lune est à environ 384 000 km, mais les Pléiades sont à 444 années-lumière.",
+    "Educación":"Éducation",
+    "Juegos interestelares":"Jeux interstellaires",
+    "Aprende el cielo jugando.":"Apprenez le ciel en jouant.",
+    "Abrir Juegos interestelares":"Ouvrir Jeux interstellaires"
   }
 };
 const DICTH={

@@ -5,7 +5,8 @@
 (function () {
   'use strict'
   if (window.vcVero) return
-  var BASE = 'vero/', KEY = 'vc-vero', GLOW = 'vc-vero-glow', SEEN = 'vc-vero-seen', TIPDAY = 'vc-vero-tipday', IGN = 'vc-vero-ign', LAST = 'vc-vero-last', SHOWN = 'vc-vero-shown', VISITS = 'vc-vero-visits'
+  /* las imágenes de Vero están junto a este archivo (sirve también desde subcarpetas como /static/juegos/) */
+  var BASE = (function () { try { var c = document.currentScript; if (c && c.src) return c.src.replace(/[^/]*$/, '') + 'vero/' } catch (e) { } return 'vero/' })(), KEY = 'vc-vero', GLOW = 'vc-vero-glow', SEEN = 'vc-vero-seen', TIPDAY = 'vc-vero-tipday', IGN = 'vc-vero-ign', LAST = 'vc-vero-last', SHOWN = 'vc-vero-shown', VISITS = 'vc-vero-visits'
   var TIPS = [
     'Si no sabes por dónde empezar, prueba «Lugar para observar»: calcula lo oscuro que es tu cielo.',
     'Deja que tus ojos se acostumbren a la oscuridad unos 20 minutos antes de observar.',
@@ -19,10 +20,11 @@
     lugar: ['Busca un sitio y te calculo la contaminación lumínica, el relieve y el tiempo de esa noche.', 'La «Valoración de la noche» resume en una nota las nubes, la Luna, la oscuridad del cielo, el viento y la humedad.'],
     ficha: ['Mira «Mejores días y horas para observarlo»: te dice cuándo se ve mejor desde tu ubicación.', 'Cambia entre el modelo 3D y la foto con los botones de encima de la imagen.'],
     quien: ['Esta web la hace Vero Snowy, estudiante de Física. ¡Gracias por pasarte!'],
+    juegos: ['Si fallas una pregunta, lee mi explicación: así la próxima vez la aciertas seguro.', 'En «¿Qué objeto es?» empieza por Explorador/a y, cuando saques la medalla de oro, pasa a Observador/a.', 'En el modo clase la letra se ve en grande: perfecto para el proyector o la pizarra digital.', 'En el Puzle, empieza por las piezas con más detalle: las que son casi todo cielo negro puedes dejarlas para el final.', 'Al terminar, toca las miniaturas del repaso para abrir la ficha completa de cada objeto.', 'Las distancias engañan: la Luna está a unos 384.000 km, pero las Pléyades están a 444 años luz.'],
     bitacora: ['Pulsa cualquier evento para ver cuándo y cómo verlo desde tu casa.', 'Cuando se acerque un evento del cielo, te avisaré un par de días antes.']
   }
   /* poses de Vero que acompanan los consejos del modo completa, segun la seccion */
-  var PICS = { inicio: ['saluda', 'chibi'], atlas: ['senala', 'chibi'], guia: ['telescopio', 'piensa'], lugar: ['piensa', 'telescopio'], ficha: ['senala', 'piensa'], quien: ['saluda', 'chibi'], bitacora: ['telescopio', 'senala'] }
+  var PICS = { inicio: ['saluda', 'chibi'], atlas: ['senala', 'chibi'], guia: ['telescopio', 'piensa'], lugar: ['piensa', 'telescopio'], ficha: ['senala', 'piensa'], quien: ['saluda', 'chibi'], bitacora: ['telescopio', 'senala'], juegos: ['senala', 'chibi', 'piensa'] }
   /* bordes por los que se asoma en el modo completa (b = abajo, l = izquierda, r = derecha) */
   var SIDES = { inicio: ['b', 'l', 'r'], quien: ['b', 'l', 'r'], atlas: ['l', 'r'], guia: ['l', 'r'], lugar: ['l', 'r'], ficha: ['l', 'r'], bitacora: ['l', 'r'] }
   var FACTS = [
@@ -302,6 +304,7 @@
     /* ---------- consejos por su cuenta: a menudo en "completa"; en "discreta", uno al dia en la guia ---------- */
     function ctx() {
       var p = location.pathname, c = document.body.classList
+      if (/\/juegos\//.test(p)) return 'juegos'
       if (/ficha\.html/.test(p)) return 'ficha'
       if (/quienes-somos/.test(p)) return 'quien'
       if (c.contains('lugar-on')) return 'lugar'
@@ -452,8 +455,10 @@
     if (fine) setTimeout(function () { try { o.querySelector('.vb-ok').focus({ preventScroll: true }) } catch (e) { } }, reduced() ? 30 : 700)
     }
     function guideTip() {
-      if (ls(KEY) !== 'on' || ctx() !== 'guia' || ls(TIPDAY) === String(day)) return
-      clearTimeout(autoT); autoT = setTimeout(function () { if (ctx() === 'guia' && ls(TIPDAY) !== String(day)) { ls(TIPDAY, String(day)); auto() } }, 10000)
+      /* en «discreta», un consejo al día en la guía y otro en los juegos */
+      var c0 = ctx(), K = c0 === 'juegos' ? TIPDAY + '-juegos' : TIPDAY
+      if (ls(KEY) !== 'on' || (c0 !== 'guia' && c0 !== 'juegos') || ls(K) === String(day)) return
+      clearTimeout(autoT); autoT = setTimeout(function () { if (ctx() === c0 && ls(K) !== String(day)) { ls(K, String(day)); auto() } }, 10000)
     }
     function schedule() {
       clearTimeout(autoT); clearInterval(every)
