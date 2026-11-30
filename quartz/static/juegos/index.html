@@ -8,8 +8,8 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=1"></script>
-<script src="/static/vc-i18n.js?v=79"></script>
-<link rel="stylesheet" href="comun.css?v=40">
+<script src="/static/vc-i18n.js?v=80"></script>
+<link rel="stylesheet" href="comun.css?v=42">
 <style>
 .hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,2vh,20px) 22px 0;overflow:hidden}
 .hero>img{grid-row:1/span 2;height:clamp(96px,22vh,230px);width:auto;margin-bottom:-2px;filter:drop-shadow(0 10px 22px #000a)}
@@ -58,13 +58,12 @@
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/></svg></span>
     <div><h3 data-tr>Para profes: modo clase</h3><p><span class="corto" data-tr>En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.</span><span class="largo" data-tr>En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».</span></p></div>
   </section>
-  <p class="aviso" data-tr>Juegos en pruebas.</p>
 </div>
-<script src="i18n.js?v=1"></script>
-<script src="comun.js?v=36"></script>
+<script src="i18n.js?v=2"></script>
+<script src="comun.js?v=37"></script>
 <script>
 VJ.cielo(); VJ.tema('portada')
-VJ.barra(VJ.T('Aprende el cielo jugando · en pruebas'), VJ.T('Juegos interestelares'), '')
+VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
 /* textos fijos de la página, en el idioma de la web */
 VJ.$$('#app [data-tr]').forEach(e => { e.textContent = VJ.T(e.textContent) })
 VJ.$('#lista').innerHTML = VJ.JUEGOS.map(j => VJ.tarjeta(j)).join('')
@@ -77,6 +76,6 @@ function cabe() {
 cabe(); addEventListener('resize', cabe); addEventListener('load', cabe)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=29" defer></script>
+<script src="/static/vero.js?v=30" defer></script>
 </body>
 </html>

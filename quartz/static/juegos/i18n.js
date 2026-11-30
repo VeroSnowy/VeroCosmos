@@ -43,7 +43,6 @@
     'Para proyectar en clase: cada equipo tiene su zona de color y la letra se ve en grande. Cada equipo elige su respuesta y, al mostrar la solución, se ve quién ha acertado.': ['For projecting in class: each team has its own coloured area and the text is shown large. Each team chooses its answer and, when you show the solution, you see who got it right.', 'Pour projeter en classe : chaque équipe a sa zone de couleur et le texte s’affiche en grand. Chaque équipe choisit sa réponse et, quand vous affichez la solution, on voit qui a trouvé.'],
     'De 2 a 4 personas en la misma pantalla: cada una tiene su zona de color con las respuestas. Todas eligen y, al mostrar la solución, se ve quién ha acertado.': ['2 to 4 people on the same screen: each one has their own coloured area with the answers. Everyone chooses and, when you show the solution, you see who got it right.', 'De 2 à 4 personnes sur le même écran : chacune a sa zone de couleur avec les réponses. Tout le monde choisit et, quand vous affichez la solution, on voit qui a trouvé.'],
     'Respondes tú y te explico la respuesta al momento.': ['You answer and I explain the answer straight away.', 'Vous répondez et je vous explique la réponse tout de suite.'],
-    'Juegos · en pruebas': ['Games · in testing', 'Jeux · en test'],
     'Tu mejor marca: {0} de {1}': ['Your best score: {0} of {1}', 'Votre meilleur score : {0} sur {1}'],
     'Tu mejor marca:': ['Your best score:', 'Votre meilleur score :'],
     'Tu mejor marca': ['Your best score', 'Votre meilleur score'],
@@ -52,7 +51,6 @@
     'Un jugador': ['Single player', 'En solo'],
     'Equipos:': ['Teams:', 'Équipes :'], 'Jugadores:': ['Players:', 'Joueurs :'],
     'Empezar · {0} preguntas': ['Start · {0} questions', 'Commencer · {0} questions'],
-    'Juego en pruebas.': ['This game is still being tested.', 'Jeu en cours de test.'],
     'pregunta {0} de {1}': ['question {0} of {1}', 'question {0} sur {1}'],
     'Aciertos': ['Correct', 'Bonnes réponses'],
     'Salir': ['Exit', 'Quitter'],
@@ -305,15 +303,14 @@
     'Cambiar de foto o de tamaño': ['Change photo or size', 'Changer de photo ou de taille'],
 
     /* ---- portada de los juegos ---- */
-    'Aprende el cielo jugando · en pruebas': ['Learn the sky by playing · in testing', 'Apprenez le ciel en jouant · en test'],
+    'Aprende el cielo jugando': ['Learn the sky by playing', 'Apprenez le ciel en jouant'],
     'Juegos interestelares': ['Interstellar games', 'Jeux interstellaires'],
     '¿Quieres jugar conmigo?': ['Do you want to play with me?', 'Vous voulez jouer avec moi ?'],
     'Todos los juegos usan las fotos que hago con el telescopio para el Atlas. Puedes jugar a solas o en clase, por equipos y en una sola pantalla. Tus medallas se guardan en este navegador.': ['All the games use the photos I take with my telescope for the Atlas. You can play on your own or in class, in teams and on a single screen. Your medals are saved in this browser.', 'Tous les jeux utilisent les photos que je prends avec mon télescope pour l’Atlas. Vous pouvez jouer en solo ou en classe, par équipes et sur un seul écran. Vos médailles sont enregistrées dans ce navigateur.'],
     'Juegos con las fotos de mi telescopio, a solas o en clase. Tus medallas se guardan en este navegador.': ['Games with my telescope photos, on your own or in class. Your medals are saved in this browser.', 'Des jeux avec les photos de mon télescope, en solo ou en classe. Vos médailles sont enregistrées dans ce navigateur.'],
     'Para profes: modo clase': ['For teachers: classroom mode', 'Pour les profs : mode classe'],
     'En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.': ['In the question games: 2 to 4 teams, each with its own coloured area and large text for the projector.', 'Dans les jeux de questions : de 2 à 4 équipes, chacune avec sa zone de couleur et un texte en grand pour le projecteur.'],
-    'En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».': ['In the question games, choose “Classroom mode” and 2 to 4 teams. Each team has its own coloured area with the answers: with 2 teams, on the left and right; with 3 or 4, in the corners. The text is shown large for the projector. When everyone has chosen, you show the solution and see which teams got it right. To play at home with family or friends, use “Multiplayer”.', 'Dans les jeux de questions, choisissez « Mode classe » et de 2 à 4 équipes. Chaque équipe a sa zone de couleur avec les réponses : avec 2 équipes, à gauche et à droite ; avec 3 ou 4, dans les coins. Le texte s’affiche en grand pour le projecteur. Quand tout le monde a choisi, vous affichez la solution et on voit quelles équipes ont trouvé. Pour jouer à la maison en famille ou entre amis, utilisez « Multijoueur ».'],
-    'Juegos en pruebas.': ['Games still being tested.', 'Jeux en cours de test.']
+    'En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».': ['In the question games, choose “Classroom mode” and 2 to 4 teams. Each team has its own coloured area with the answers: with 2 teams, on the left and right; with 3 or 4, in the corners. The text is shown large for the projector. When everyone has chosen, you show the solution and see which teams got it right. To play at home with family or friends, use “Multiplayer”.', 'Dans les jeux de questions, choisissez « Mode classe » et de 2 à 4 équipes. Chaque équipe a sa zone de couleur avec les réponses : avec 2 équipes, à gauche et à droite ; avec 3 ou 4, dans les coins. Le texte s’affiche en grand pour le projecteur. Quand tout le monde a choisi, vous affichez la solution et on voit quelles équipes ont trouvé. Pour jouer à la maison en famille ou entre amis, utilisez « Multijoueur ».']
   }
   const en = {}, fr = {}
   for (const k in D) { en[k] = D[k][0]; fr[k] = D[k][1] }

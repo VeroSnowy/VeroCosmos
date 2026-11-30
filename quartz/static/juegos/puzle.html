@@ -7,10 +7,10 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=1"></script>
-<script src="/static/vc-i18n.js?v=79"></script>
-<link rel="stylesheet" href="comun.css?v=40">
+<script src="/static/vc-i18n.js?v=80"></script>
+<link rel="stylesheet" href="comun.css?v=42">
 <style>
-.pfotos{display:flex;flex-direction:column}
+.pfotos{display:flex;flex-direction:column;min-height:0;overflow:hidden}   /* ocupa el hueco que queda (no lo que pidan las fotos) */
 .fotos{display:grid;grid-template-columns:repeat(var(--fc,4),var(--tf,96px));justify-content:center;gap:8px;align-content:start;grid-auto-rows:max-content;min-height:0}
 .fsel{position:relative;padding:0;overflow:hidden;border-radius:12px;flex-direction:column;align-items:stretch}
 .fsel img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
@@ -18,6 +18,7 @@
 .fsel.on{border-color:var(--y);box-shadow:0 0 0 2px #f8d87455}
 .fsel.azar{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font:400 15px var(--serif);color:var(--soft);text-align:center;padding:4px}
 @media (max-height:760px),(max-width:640px){.fsel span{display:none}}
+.sin-nombre .fsel span{display:none}
 @media (max-width:640px) and (max-height:760px){.pv{display:none}}
 .zona-p{display:flex;gap:clamp(12px,2vw,20px)}
 .tabw{flex:1 1 0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
@@ -37,8 +38,8 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=1"></script>
-<script src="comun.js?v=36"></script>
+<script src="i18n.js?v=2"></script>
+<script src="comun.js?v=37"></script>
 <script>
 /* «Puzle»: piezas cuadradas que se intercambian tocando dos (o arrastrando una sobre otra) */
 const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ
@@ -51,14 +52,17 @@ VJ.cielo(); VJ.tema('puzle')
 
 function inicio() {
   st = null
-  app.innerHTML = barra(T('Juegos · en pruebas'), T('Puzle'), '') +
+  app.innerHTML = barra(T('Juegos interestelares'), T('Puzle'), '') +
     `<div class="panel pv">${vero('saluda', T('<b class="t">¡Se me han desordenado las fotos!</b>Elige una foto del Atlas y recomponla. Toca dos piezas para cambiarlas de sitio, o arrastra una encima de otra.'))}</div>
     <div class="niveles">${Object.keys(TAM).map(k => { const m = marca.get('puzle:' + k); return `<button class="btn nivel${+k === n ? ' on' : ''}" data-t="${k}"><b>${T(TAM[k].split(' · ')[0])}</b><span class="mut">${T('{0} piezas · {1} en total', TAM[k].split(' · ')[1], k * k)}</span>${m != null ? `<span class="marca">${T('Tu récord: {0} movimientos', m)}</span>` : ''}</button>` }).join('')}</div>
     <div class="panel pfotos llena"><div class="etq" style="margin-bottom:8px">${T('Elige la foto')}</div><div class="fotos" id="fotos">
       <button class="btn fsel azar${!foto ? ' on' : ''}" data-f="">${T('✦ Al azar')}</button>
       ${OBJ.map(o => `<button class="btn fsel${foto === o.id ? ' on' : ''}" data-f="${o.id}"><img src="${esc(o.foto)}" alt="" loading="lazy"><span>${esc(T(o.n))}</span></button>`).join('')}</div></div>
-    <div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar el puzle')}</button></span><p class="aviso">${T('Juego en pruebas.')}</p></div>`
+    <div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar el puzle')}</button></span></div>`
   ajustaFotos()
+  /* si el hueco cambia después (al cargar las letras, al girar el móvil…), se vuelven a medir las miniaturas */
+  if (window.ResizeObserver) { const P = $('.pfotos'); let w0 = 0, h0 = 0; new ResizeObserver(() => { if (!P.isConnected || (P.clientWidth === w0 && P.clientHeight === h0)) return; w0 = P.clientWidth; h0 = P.clientHeight; ajustaFotos() }).observe(P) }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!st) ajustaFotos() })
   $$('[data-t]', app).forEach(b => b.onclick = () => { n = +b.dataset.t; try { sessionStorage.setItem('vj-puzle', n) } catch (e) { } $$('[data-t]', app).forEach(x => x.classList.toggle('on', x === b)); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso') })
   $$('[data-f]', app).forEach(b => b.onclick = () => { foto = b.dataset.f || null; $$('[data-f]', app).forEach(x => x.classList.toggle('on', x === b)) })
   $('#empezar').onclick = empezar
@@ -103,9 +107,14 @@ function lado() { const w = $('#tabw'), t = $('#tab'); if (!w || !t) return; t.s
 /* miniaturas de la elección de foto: del tamaño que quepan todas sin desplazar */
 function ajustaFotos() {
   const f = $('#fotos'); if (!f) return
+  /* el tamaño se calcula con las fotos solas; los nombres debajo solo se enseñan si así también cabe todo */
+  f.classList.add('sin-nombre')
   const P = f.parentNode, W = f.clientWidth, H = P.clientHeight - (f.getBoundingClientRect().top - P.getBoundingClientRect().top) - parseFloat(getComputedStyle(P).paddingBottom) - 2, k = f.children.length, g = 8
   let mejor = { l: 0, c: 4 }; for (let c = 1; c <= k; c++) { const r = Math.ceil(k / c), l = Math.min((W - (c - 1) * g) / c - 4, (H - (r - 1) * g) / r - 6)   /* -4/-6: el borde de cada miniatura */; if (l > mejor.l) mejor = { l, c } }
   f.style.setProperty('--fc', mejor.c); f.style.setProperty('--tf', Math.floor(Math.max(44, Math.min(mejor.l, 150))) + 'px')
+  const fondo = P.getBoundingClientRect().bottom - parseFloat(getComputedStyle(P).paddingBottom)
+  f.classList.remove('sin-nombre')
+  if ([...f.children].some(b => b.getBoundingClientRect().bottom > fondo + 1)) f.classList.add('sin-nombre')
 }
 addEventListener('resize', () => { if (st) lado(); else ajustaFotos() })
 
@@ -195,6 +204,6 @@ function hecho() {
 VJ.datos().then(d => { OBJ = d; inicio() }).catch(VJ.fallo)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=29" defer></script>
+<script src="/static/vero.js?v=30" defer></script>
 </body>
 </html>

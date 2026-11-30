@@ -47,7 +47,7 @@
   }
   /* color de cada juego: tonos pastel que casan con el azul noche de la web */
   /* se sube con cada cambio de los juegos: los enlaces llevan ?v= para que el navegador no use una versión vieja */
-  const VERSION = 36
+  const VERSION = 37
   const COLOR = { 'que-objeto': ['#b48cff', '#ff9ec4'], 'verdadero': ['#5fd3c6', '#8ab4ff'], 'donde-esta': ['#f8d874', '#ff9a6b'], 'orbitas': ['#6fc3ff', '#9a8cff'],
     'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'] }
   const colores = id => { const c = COLOR[id] || COLOR.portada; return `--a:${c[0]};--b:${c[1]}` }
@@ -320,7 +320,7 @@
       st = null; proyector(false)
       const o = leer()
       const nmax = def.cuantas || 10
-      app.innerHTML = barra(T('Juegos · en pruebas'), T(def.titulo), '') + introPantalla({ vis: def.portada ? def.portada() : '', vero: vero('saluda', T(def.intro)), der:
+      app.innerHTML = barra(T('Juegos interestelares'), T(def.titulo), '') + introPantalla({ vis: def.portada ? def.portada() : '', vero: vero('saluda', T(def.intro)), der:
         (def.niveles ? `<div class="niveles">${niv.map(k => { const v = def.niveles[k], m = o[def.id + ':' + k + ':' + nmax]; return `<button class="btn nivel${cfg.nivel === k ? ' on' : ''}" data-n="${k}"><b>${T(v.t)}</b><span class="mut">${T(v.d)}</span>${m != null ? `<span class="marca">${T('Tu mejor marca: {0} de {1}', m, nmax)} ${(MEDALLA(m / nmax) || [, ''])[1]}</span>` : ''}</button>` }).join('')}</div>` :
           (o[def.id + ':unico:' + nmax] != null ? `<p class="mut" style="margin:0">${T('Tu mejor marca:')} <b style="color:var(--y)">${T('{0} de {1}', o[def.id + ':unico:' + nmax], nmax)}</b> ${(MEDALLA(o[def.id + ':unico:' + nmax] / nmax) || [, ''])[1]}</p>` : '')) +
         (def.clase ? `<div class="panel"><div class="etq" style="margin-bottom:8px">${T('¿Cómo jugáis?')}</div><div class="modos">
@@ -328,7 +328,7 @@
           <span class="modos plegable${cfg.clase ? ' abierto' : ''}" id="plegable"><span class="mut">${T(cfg.modo === 'clase' ? 'Equipos:' : 'Jugadores:')}</span>${[2, 3, 4].map(n => `<button class="btn peq${cfg.equipos === n ? ' on' : ''}" data-e="${n}">${n}</button>`).join('')}</span></div>
           <p class="mut modos-txt">${textoModo()}</p></div>` : '') +
         pasos(def.pasos) +
-        `<div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar · {0} preguntas', nmax)}</button></span><p class="aviso">${T('Juego en pruebas.')}</p></div>` })
+        `<div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar · {0} preguntas', nmax)}</button></span></div>` })
       if (def.montarPortada) def.montarPortada($('.intro-vis', app))
       /* elegir una opción solo cambia lo necesario: no se vuelve a montar la pantalla (así no saltan la portada ni las fotos) */
       const pulsa = b => { b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso') }

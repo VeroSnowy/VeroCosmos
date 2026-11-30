@@ -7,8 +7,8 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=1"></script>
-<script src="/static/vc-i18n.js?v=79"></script>
-<link rel="stylesheet" href="comun.css?v=40">
+<script src="/static/vc-i18n.js?v=80"></script>
+<link rel="stylesheet" href="comun.css?v=42">
 <style>
 .visual.con-mapa{background:#03040b}
 .mapa{width:100%;height:100%;display:block;animation:vjMapa .6s ease}
@@ -22,8 +22,8 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=1"></script>
-<script src="comun.js?v=36"></script>
+<script src="i18n.js?v=2"></script>
+<script src="comun.js?v=37"></script>
 <script>
 /* «¿En qué constelación está?»: los objetos de cielo profundo del Atlas y la constelación en la que se encuentran */
 const { esc, mezcla, T, fichaUrl } = VJ
@@ -82,6 +82,6 @@ Promise.all([VJ.datos(), fetch('constelaciones.json?v=1').then(r => r.json()).ca
 }).catch(VJ.fallo)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=29" defer></script>
+<script src="/static/vero.js?v=30" defer></script>
 </body>
 </html>

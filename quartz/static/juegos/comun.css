@@ -576,3 +576,6 @@ body.con-sonido #cab .tt{right:calc(224px + var(--derw,0px))}
 
 /* columna derecha apretada: sin «Cómo se juega» */
 .intro-der.apretado .pasos{display:none}
+
+/* la bandera de idioma (vc-i18n.js la pone fuera de la cabecera): por encima de ella, para que se pueda pulsar */
+body>.vc-lang{z-index:9}
