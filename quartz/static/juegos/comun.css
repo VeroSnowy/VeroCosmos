@@ -579,3 +579,9 @@ body.con-sonido #cab .tt{right:calc(224px + var(--derw,0px))}
 
 /* la bandera de idioma (vc-i18n.js la pone fuera de la cabecera): por encima de ella, para que se pueda pulsar */
 body>.vc-lang{z-index:9}
+
+/* pantalla de resultado: centrada si cabe; si no, empieza arriba (el centrado cortaba por arriba el marcador y la medalla) y se puede desplazar */
+.fin-res{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}
+.fin-res>:first-child{margin-top:auto}.fin-res>:last-child{margin-bottom:auto}
+.fin-res.apretado .otros,.fin-res.apretado .otros-etq{display:none}
+@media (max-width:860px){.fin2.apretado2{grid-template-rows:auto minmax(0,1fr)}.fin2.apretado2 .fin-esc{height:clamp(64px,10vh,96px)}.fin2.apretado2 .fin-res .med-g{height:clamp(44px,7vh,64px)}.fin2.apretado2 .fin-res .marcador-fin .grande{font-size:clamp(28px,5vh,44px)}}
