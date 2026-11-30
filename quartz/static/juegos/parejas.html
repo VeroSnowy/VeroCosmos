@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parejas · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+<style>
+.mesa-p{display:flex;align-items:center;justify-content:center}
+.tablero{display:grid;grid-template-columns:repeat(var(--cols,4),var(--lado,100px));grid-auto-rows:var(--lado,100px);gap:var(--g,10px)}
+.carta{position:relative;width:100%;height:100%;border:0;padding:0;background:none;perspective:900px;border-radius:14px}
+.carta .in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.carta.vuelta .in,.carta.hecha .in{transform:rotateY(180deg)}
+.carta .dorso,.carta .cara{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line)}
+.carta .dorso{display:flex;align-items:center;justify-content:center;background:url(img/dorso.webp) center/cover,
+  radial-gradient(circle at 30% 25%,#2a3470 0%,transparent 55%),radial-gradient(circle at 75% 80%,#3a2358 0%,transparent 55%),linear-gradient(140deg,#141d3d,#0b1025);color:#b9c9ff;transition:border-color .2s,transform .2s}
+.carta .dorso svg{display:none}
+.carta .dorso{border-color:#5e5a3a}
+.carta:hover:not(:disabled) .dorso{box-shadow:0 0 18px #f8d87433}
+.carta:hover:not(:disabled) .dorso,.carta:focus-visible .dorso{border-color:#8199d8}
+.carta:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.carta .cara{transform:rotateY(180deg);background:#000;display:flex;align-items:center;justify-content:center}
+.carta .cara img{width:100%;height:100%;object-fit:cover}
+.carta .cara.txt{background:linear-gradient(140deg,#16204a,#0f1633);padding:8px;text-align:center;font:400 clamp(12px,2.2vw,17px)/1.25 var(--serif);color:#fff;flex-direction:column;gap:4px}
+.carta .cara.txt small{font:11px system-ui;color:var(--mut);letter-spacing:.06em}
+.carta.hecha .cara{border-color:var(--ok);box-shadow:0 0 0 2px #7be0a655,0 0 18px #7be0a633}
+.carta:disabled{cursor:default}
+.estado{display:flex;gap:8px;flex-wrap:wrap}
+.aviso2{min-height:24px;text-align:center;color:var(--ok);font:400 18px var(--serif)}
+.aviso2:empty::before{content:"\a0"}
+.par-portada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--a) 12%,#0b1025),#03040b)}
+.abanico{position:relative;width:min(80%,420px);aspect-ratio:1.6}
+.pc{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;border-radius:12px;border:1px solid #5e5a3a;background:url(img/dorso.webp) center/cover;box-shadow:0 12px 30px #000c;
+  transform:translate(-50%,-50%) translateX(calc((var(--k) - 2) * 46%)) rotate(calc((var(--k) - 2) * 9deg)) translateY(calc(var(--k) * var(--k) * 1.5% - 6%));transition:transform .4s}
+.par-portada:hover .pc{transform:translate(-50%,-50%) translateX(calc((var(--k) - 2) * 54%)) rotate(calc((var(--k) - 2) * 11deg))}
+.pc.cara{background:#000;overflow:hidden;border-color:var(--ok);z-index:2}.pc.cara img{width:100%;height:100%;object-fit:cover}
+.pc.nom{background:linear-gradient(140deg,#16204a,#0f1633);display:flex;align-items:center;justify-content:center;border-color:var(--ok);z-index:2}.pc.nom b{font:400 18px var(--serif);color:#fff}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «Parejas»: memoria con las fotos del Atlas; cada foto se empareja con la carta de su nombre */
+const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ
+const tamTxt = n => T(TAM[n].split(' · ')[0]) + ' · ' + T('{0} parejas', n)
+const TAM = { 4: 'Fácil · 4 parejas', 6: 'Normal · 6 parejas', 8: 'Difícil · 8 parejas' }
+const ESTRELLA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.6 4.9 2.5 8.5 10.5 10.5-8 2-9.9 5.6-10.5 10.5C11.4 17.6 9.5 14 1.5 12 9.5 10 11.4 6.4 12 1.5z"/></svg>'
+const app = $('#app')
+let OBJ = [], tam = 6, st = null
+try { tam = +sessionStorage.getItem('vj-parejas') || 6 } catch (e) { }
+VJ.cielo(); VJ.tema('parejas')
+
+function inicio() {
+  st = null
+  /* portada: cartas en abanico, con una foto boca arriba */
+  const muestra = mezcla(OBJ).slice(0, 2)
+  const vis = `<div class="par-portada"><div class="abanico">${[0, 1, 2, 3, 4].map(k => k === 2 ? `<div class="pc cara" style="--k:${k}"><img src="${esc(muestra[0].foto)}" alt=""></div>` : k === 3 ? `<div class="pc nom" style="--k:${k}"><b>${esc(muestra[0].corto)}</b></div>` : `<div class="pc" style="--k:${k}"></div>`).join('')}</div></div>`
+  app.innerHTML = barra(T('Juegos · en pruebas'), T('Parejas'), '') + VJ.introPantalla({ vis, vero: vero('saluda', T('<b class="t">¡A ver qué memoria tienes!</b>Las cartas están boca abajo. Da la vuelta a dos: si una es la foto de un objeto y la otra es su nombre, te las quedas. Intenta hacerlo con los menos intentos posibles.')), der:
+    `<div class="niveles">${Object.keys(TAM).map(n => { const m = marca.get('parejas:' + n); return `<button class="btn nivel${+n === tam ? ' on' : ''}" data-t="${n}"><b>${T(TAM[n].split(' · ')[0])}</b><span class="mut">${T('{0} parejas', n)} · ${T('{0} cartas', n * 2)}</span>${m != null ? `<span class="marca">${T('Tu récord: {0} intentos', m)}</span>` : ''}</button>` }).join('')}</div>` +
+    VJ.pasos(['Da la vuelta a dos cartas.', 'Si una es la foto de un objeto y la otra su nombre, ¡pareja!', 'Intenta terminar con los menos intentos posibles.']) +
+    `<div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Repartir las cartas')}</button></span><p class="aviso">${T('Juego en pruebas.')}</p></div>` })
+  $$('[data-t]', app).forEach(b => b.onclick = () => { tam = +b.dataset.t; try { sessionStorage.setItem('vj-parejas', tam) } catch (e) { } $$('[data-t]', app).forEach(x => x.classList.toggle('on', x === b)); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso') })
+  $('#empezar').onclick = empezar
+}
+
+function empezar() {
+  const objs = mezcla(OBJ).slice(0, tam)
+  const cartas = mezcla(objs.flatMap(o => [{ o, f: 1 }, { o, f: 0 }]))
+  st = { cartas, abiertas: [], hechas: 0, intentos: 0, t0: 0, bloq: false }
+  app.innerHTML = barra(tamTxt(tam), T('Parejas'), `<span class="chip">${T('Intentos')} <b id="int">0</b></span><span class="chip">${T('Tiempo')} <b id="rel">0 s</b></span><button class="btn peq" id="salir">${T('Salir')}</button>`) +
+    `<div class="mesa-p llena" id="mesa"><div class="tablero" id="tab">${cartas.map((c, i) => `<button class="carta" data-i="${i}" aria-label="${T('Carta {0}, boca abajo', i + 1)}"><span class="in"><span class="dorso">${ESTRELLA}</span>
+      ${c.f ? `<span class="cara"><img src="${esc(c.o.foto)}" alt="" loading="eager"></span>` : `<span class="cara txt">${esc(T(c.o.corto))}${c.o.apodo ? `<small>${esc(T(c.o.apodo))}</small>` : ''}</span>`}</span></button>`).join('')}</div></div>
+    <div class="aviso2" id="av" aria-live="polite"></div>`
+  coloca()
+  $$('.carta', app).forEach(b => b.onclick = () => gira(+b.dataset.i, b))
+  $('#salir').onclick = () => { if (!st.intentos || confirm(T('¿Salir de la partida?'))) { clearInterval(st.reloj); inicio() } }
+  window.scrollTo(0, 0)
+}
+
+/* filas y columnas que dan las cartas más grandes en el hueco disponible */
+function coloca() {
+  const m = $('#mesa'), t = $('#tab'); if (!m || !t) return
+  const W = m.clientWidth, H = m.clientHeight, n = st.cartas.length, g = W < 500 ? 7 : 10
+  /* si dos repartos dan cartas casi igual de grandes (menos de un 12 % de diferencia), mejor el más cuadrado que una tira larga */
+  const ops = []
+  for (let c = 2; c <= n; c++) { if (n % c) continue; const r = n / c; ops.push({ c, r, l: Math.min(220, Math.floor(Math.min((W - (c - 1) * g) / c, (H - (r - 1) * g) / r))) }) }
+  const top = Math.max(...ops.map(o => o.l))
+  const mejor = ops.filter(o => o.l >= top * .88).sort((a, b) => Math.abs(a.c - a.r) - Math.abs(b.c - b.r) || b.l - a.l)[0]
+  t.style.setProperty('--cols', mejor.c); t.style.setProperty('--lado', Math.max(40, Math.min(mejor.l, 220)) + 'px'); t.style.setProperty('--g', g + 'px')
+}
+addEventListener('resize', () => { if (st) coloca() })
+
+function gira(i, b) {
+  if (st.bloq || b.classList.contains('vuelta') || b.classList.contains('hecha')) return
+  if (!st.t0) { st.t0 = performance.now(); st.reloj = setInterval(() => { const r = $('#rel'); if (r) r.textContent = seg((performance.now() - st.t0) / 1000); else clearInterval(st.reloj) }, 1000) }
+  b.classList.add('vuelta'); const c = st.cartas[i]; b.setAttribute('aria-label', c.f ? T('Foto de {0}', T(c.o.n)) : T(c.o.n))
+  st.abiertas.push([i, b])
+  if (st.abiertas.length < 2) return
+  st.intentos++; $('#int').textContent = st.intentos
+  const [[i1, b1], [i2, b2]] = st.abiertas; st.abiertas = []
+  const a = st.cartas[i1], z = st.cartas[i2]
+  if (a.o.id === z.o.id && a.f !== z.f) {
+    setTimeout(() => { b1.classList.add('hecha'); b2.classList.add('hecha'); b1.disabled = b2.disabled = true }, 350)
+    st.hechas++; $('#av').textContent = T('¡Pareja! {0}', T(a.o.n)); VJ.fiesta(b2)
+    if (st.hechas === tam) setTimeout(fin, 1100)
+  } else {
+    st.bloq = true; $('#av').textContent = ''
+    setTimeout(() => VJ.falla([b1, b2]), 380)
+    setTimeout(() => { b1.classList.remove('vuelta'); b2.classList.remove('vuelta'); b1.setAttribute('aria-label', T('Carta boca abajo')); b2.setAttribute('aria-label', T('Carta boca abajo')); st.bloq = false }, 950)
+  }
+}
+
+function fin() {
+  clearInterval(st.reloj)
+  const s = (performance.now() - st.t0) / 1000, ant = marca.get('parejas:' + tam), rec = marca.pon('parejas:' + tam, st.intentos, true)
+  const perfecto = st.intentos === tam
+  const vistos = []; st.cartas.forEach(c => { if (!vistos.includes(c.o)) vistos.push(c.o) })
+  app.innerHTML = barra(tamTxt(tam), T('Parejas'), '') + VJ.pantallaFin({
+    id: 'parejas', img: VJ.CELEBRA, etq: tamTxt(tam),
+    med: perfecto ? VJ.medImg('oro', 'med-g') : '', grande: T('{0} intentos', st.intentos),
+    msg: `${T('Has emparejado las {0} parejas en {1}.', tam, seg(s))} ${perfecto ? T('¡Sin un solo fallo!') : T('Lo mínimo posible serían {0} intentos.', tam)} ${rec && ant != null ? T('¡Nuevo récord!') : ant != null ? T('Tu récord es de {0} intentos.', ant) : ''}`,
+    repaso: vistos.map(o => ({ img: o.foto, t: T(o.n), href: fichaUrl(o) })),
+    botones: '<button class="btn pri" id="otra">' + T('Otra partida') + '</button><button class="btn" id="vol">' + T('Cambiar de tamaño') + '</button>' })
+  $('#otra').onclick = empezar; $('#vol').onclick = inicio
+  window.scrollTo(0, 0)
+  setTimeout(() => VJ.fiesta($('.fin .grande'), true), 250)
+}
+VJ.datos().then(d => { OBJ = d; inicio() }).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>

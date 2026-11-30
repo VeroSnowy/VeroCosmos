@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del más cercano al más lejano · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=79"></script>
+<link rel="stylesheet" href="comun.css?v=40">
+<style>
+.mesa{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;justify-content:center;align-content:center}
+.ob{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,var(--a) 30%,#343d63);background:linear-gradient(160deg,#121a3a,#0b1025);
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s,border-color .2s,scale .2s}
+.ob:hover,.ob:focus-visible{border-color:var(--a);outline:none}
+.ob img{width:100%;aspect-ratio:1;height:auto;flex:none;object-fit:cover;display:block;background:#000;pointer-events:none}
+.ob .nm{flex:none;padding:7px 10px 8px;font:400 clamp(14px,2.2vh,16px)/1.25 var(--serif);color:#f5f7ff;text-align:center}
+.ob .num{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#14152b;font:700 17px system-ui;box-shadow:0 4px 12px #000a}
+.ob .asa{position:absolute;top:10px;right:10px;color:#ffffffaa;font-size:16px;letter-spacing:-2px;text-shadow:0 1px 4px #000}
+.ob.arrastra{z-index:5;cursor:grabbing;scale:1.05;box-shadow:0 22px 44px #000d,0 0 0 2px var(--a);transition:box-shadow .2s,scale .2s}
+.ob .dist{display:none;flex:none;padding:0 10px 8px;font-size:13px;line-height:1.3;color:var(--soft);text-align:center}
+.hecho .ob{cursor:default}.hecho .ob .asa{display:none}
+.hecho .ob .dist{display:block}
+.hecho .ob.bien{border-color:var(--ok)}.hecho .ob.bien .num{background:var(--ok)}
+.hecho .ob.mal{border-color:var(--ko)}.hecho .ob.mal .num{background:var(--ko)}
+.ob .era{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:999px;background:#05060fd0;font-size:12px;color:#fff}
+.regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+.regla i{flex:1;height:2px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--b) 0%,transparent))}
+@media (max-width:720px){.ob .nm{font-size:14px;padding:5px 8px 6px}.ob .dist{font-size:12px;padding:0 8px 6px}.regla{display:none}}
+@media (max-width:720px) and (max-height:760px){.hecho .ob .nm{display:none}}
+.dist-portada{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:18px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
+.dist-fila{display:flex;align-items:center;justify-content:center;gap:6px}
+.dist-fila i{color:var(--a);font-style:normal;font-size:20px}
+.dp{position:relative;flex:1 1 0;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.dp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid color-mix(in srgb,var(--a) 35%,#343d63)}
+.dp span{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:#14152b;background:linear-gradient(135deg,var(--a),var(--b))}
+.dp b{font:400 14px var(--serif);color:#fff}.dp small{font-size:11px;color:var(--soft);line-height:1.2}
+.dist-regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px}.dist-regla em{flex:1;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=1"></script>
+<script src="comun.js?v=36"></script>
+<script>
+/* «Del más cercano al más lejano»: ordenar cuatro objetos por su distancia a la Tierra, arrastrándolos */
+const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, MEDALLA, marca, T, fichaUrl } = VJ
+const N = 5, app = $('#app')
+let OBJ = [], st = null
+VJ.cielo(); VJ.tema('distancias')
+
+/* cuatro objetos cuyas distancias se distingan bien: incluso en el peor caso (el más cercano en su punto más lejano
+   y el siguiente en su punto más cercano), cada uno está al menos 1,5 veces más lejos que el anterior. Así los rangos nunca se cruzan */
+function grupo() {
+  const mn = o => o.kmMin || o.km, mx = o => o.kmMax || o.km
+  for (let k = 0; k < 2000; k++) {
+    const g = mezcla(OBJ).slice(0, 4).sort((a, b) => a.km - b.km)
+    if (g.every((o, i) => !i || mn(o) / mx(g[i - 1]) >= 1.5)) return g
+  }
+  return mezcla(OBJ).slice(0, 4).sort((a, b) => a.km - b.km)
+}
+
+function inicio() {
+  st = null
+  const m = marca.get('distancias:unico:' + N)
+  /* portada: cuatro objetos ordenados de cerca a lejos, con su distancia */
+  const ej = grupo()
+  const vis = `<div class="dist-portada"><div class="dist-fila">${ej.map((o, i) => `<div class="dp"><img src="${esc(o.foto)}" alt=""><span>${i + 1}</span><b>${esc(T(o.corto))}</b><small>${esc(T(o.dist))}</small></div>`).join('<i>→</i>')}</div><div class="dist-regla"><span>${T('Más cerca')}</span><em></em><span>${T('Más lejos')}</span></div></div>`
+  app.innerHTML = barra(T('Juegos · en pruebas'), T('Del más cercano al más lejano'), '') + VJ.introPantalla({ vis, vero: vero('saluda', T('<b class="t">¿Cuál está más lejos?</b>Te enseño cuatro objetos del Atlas y tú los ordenas arrastrándolos, del más cercano al más lejano. Ojo: algunos que parecen pequeños están muchísimo más cerca de lo que crees… y al revés.')), der:
+    (m != null ? `<div class="panel"><div class="etq">${T('Tu mejor marca')}</div><p style="margin:6px 0 0;font:400 26px var(--serif);color:#fff">${T('{0} de {1}', m, N)} ${(MEDALLA(m / N) || [, ''])[1]}</p></div>` : '') +
+    VJ.pasos(['Te enseño cuatro objetos del Atlas desordenados.', 'Arrástralos (o usa las flechas del teclado) del más cercano al más lejano.', 'Pulsa «Comprobar» y descubre a qué distancia está cada uno.']) +
+    `<div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar · {0} rondas', N)}</button></span><p class="aviso">${T('Juego en pruebas.')}</p></div>` })
+  $('#empezar').onclick = empezar
+}
+function empezar() { st = { i: 0, ok: 0, hist: [] }; ronda() }
+
+function ronda() {
+  const g = grupo()
+  let orden = mezcla(g).map(o => o.id)
+  app.innerHTML = barra(T('Ronda {0} de {1}', st.i + 1, N), T('Del más cercano al más lejano'), `<span class="chip">${T('Aciertos')} <b>${st.ok}</b></span><button class="btn peq" id="salir">${T('Salir')}</button>`) +
+    `<div class="bar"><i style="width:${st.i / N * 100}%"></i></div>
+    <p class="preg">${T('Arrastra los objetos para ordenarlos {0}.', '<b style="color:var(--a);font-weight:400">' + T('del más cercano al más lejano') + '</b>')}</p>
+    <div class="regla"><span>${T('Más cerca')}</span><i></i><span>${T('Más lejos')}</span></div>
+    <div class="mesa llena" id="mesa" role="list" aria-label="${T('Objetos para ordenar')}">${orden.map(id => { const o = g.find(x => x.id === id); return `<div class="ob" role="listitem" tabindex="0" data-id="${o.id}" aria-label="${esc(T('{0}. Usa las flechas para moverlo.', T(o.n)))}"><img src="${esc(o.foto)}" alt="" draggable="false"><span class="nm">${esc(T(o.n))}</span><span class="dist">${esc(T(o.dist))}</span><span class="num"></span><span class="asa" aria-hidden="true">⠿</span></div>` }).join('')}</div>
+    <div class="sigue"><button class="btn pri" id="comp">${T('Comprobar')}</button></div><div id="expl"></div>`
+  const mesa = $('#mesa'), carta = id => mesa.querySelector(`[data-id="${id}"]`)
+  const numera = () => orden.forEach((id, i) => { carta(id).querySelector('.num').textContent = i + 1 })
+  /* cambia el orden con animación: cada tarjeta se desliza desde donde estaba (técnica FLIP) */
+  const mueve = (nuevo, quieta) => {
+    const cs = [...mesa.children], antes = new Map(cs.map(c => [c, c.getBoundingClientRect()]))
+    /* solo cambia la posición visual (order de CSS): la tarjeta no se mueve en la página y el arrastre no se pierde */
+    orden = nuevo; orden.forEach((id, i) => { carta(id).style.order = i }); numera()
+    cs.forEach(c => {
+      if (c === quieta) return
+      const a = antes.get(c), b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top
+      if (dx || dy) c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: VJ.reduce ? 0 : 280, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    })
+  }
+  orden.forEach((id, i) => { carta(id).style.order = i }); numera()
+  /* tamaño de las tarjetas: 4 en fila o 2 × 2, lo que deje la foto (cuadrada) más grande en el hueco que hay */
+  const tam = () => {
+    if (!mesa.isConnected) return
+    const W = mesa.clientWidth, H = mesa.clientHeight, gp = W < 500 ? 8 : 12, c0 = carta(orden[0])
+    const pie = c0 ? c0.offsetHeight - c0.querySelector('img').offsetHeight : 40
+    let mejor = { c: 4, l: 0 }
+    for (const c of [4, 2]) { const r = 4 / c, l = Math.floor(Math.min((W - (c - 1) * gp) / c, (H - (r - 1) * gp) / r - pie)); if (l > mejor.l) mejor = { c, l } }
+    mesa.style.gap = gp + 'px'; mesa.style.gridTemplateColumns = `repeat(${mejor.c}, ${Math.max(60, mejor.l)}px)`
+  }
+  tam(); requestAnimationFrame(tam); addEventListener('resize', tam)
+  /* arrastrar: la tarjeta sigue al dedo o al ratón y, al pasar por otro hueco, las demás se apartan */
+  let ar = null
+  const sitio = c => { const m = mesa.getBoundingClientRect(); return [m.left + c.offsetLeft, m.top + c.offsetTop] }
+  mesa.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.ob'); if (!c || st.hecho || e.button > 0) return
+    const [x, y] = sitio(c); ar = { c, gx: e.clientX - x, gy: e.clientY - y, x0: e.clientX, y0: e.clientY, mov: false }
+    try { c.setPointerCapture(e.pointerId) } catch (er) { }
+  })
+  mesa.addEventListener('pointermove', e => {
+    if (!ar) return
+    if (!ar.mov && Math.hypot(e.clientX - ar.x0, e.clientY - ar.y0) < 6) return
+    if (!ar.mov) { ar.mov = true; ar.c.classList.add('arrastra') }
+    /* hueco más cercano al puntero */
+    let k = 0, d = 1e9
+    orden.forEach((id, i) => { const c = carta(id), [x, y] = sitio(c), cx = x + c.offsetWidth / 2, cy = y + c.offsetHeight / 2, dd = Math.hypot(e.clientX - cx, e.clientY - cy); if (dd < d) { d = dd; k = i } })
+    const i = orden.indexOf(ar.c.dataset.id)
+    if (k !== i) { const n = orden.slice(); n.splice(i, 1); n.splice(k, 0, ar.c.dataset.id); mueve(n, ar.c) }
+    const [x, y] = sitio(ar.c)
+    ar.c.style.transform = `translate(${e.clientX - ar.gx - x}px,${e.clientY - ar.gy - y}px)`
+  })
+  const suelta = () => {
+    if (!ar) return
+    const c = ar.c, mov = ar.mov; ar = null
+    if (!mov) return
+    c.classList.remove('arrastra')
+    const t = c.style.transform; c.style.transform = ''
+    if (t && !VJ.reduce) c.animate([{ transform: t }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
+  }
+  mesa.addEventListener('pointerup', suelta); mesa.addEventListener('pointercancel', suelta)
+  /* con el teclado: flechas para mover la tarjeta enfocada */
+  mesa.addEventListener('keydown', e => {
+    const c = e.target.closest('.ob'); if (!c || st.hecho) return
+    const dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!dir) return
+    e.preventDefault()
+    const i = orden.indexOf(c.dataset.id), k = Math.max(0, Math.min(3, i + dir)); if (k === i) return
+    const n = orden.slice(); n.splice(i, 1); n.splice(k, 0, c.dataset.id); mueve(n); c.focus()
+  })
+  $('#salir').onclick = () => { if (confirm(T('¿Salir de la partida?'))) inicio() }
+  $('#comp').onclick = () => {
+    st.hecho = true
+    let bien = 0
+    orden.forEach((id, i) => { const c = carta(id), r = g.findIndex(o => o.id === id); c.classList.add(i === r ? 'bien' : 'mal'); c.removeAttribute('tabindex'); if (i === r) bien++; else c.insertAdjacentHTML('beforeend', `<span class="era">${T('Era el {0}.º', r + 1)}</span>`) })
+    mesa.classList.add('hecho'); requestAnimationFrame(tam)
+    const todo = bien === 4; if (todo) { st.ok++; VJ.fiesta($('#comp')) } else { const malas = [...mesa.querySelectorAll('.mal')]; VJ.falla(malas.length ? malas : $('#comp')) }
+    g.forEach(o => { const i = orden.indexOf(o.id), r = g.indexOf(o); st.hist.push({ img: o.foto, t: T(o.n) + ' · ' + T(o.dist), href: fichaUrl(o), ok: i === r }) })
+    $('#cab .chip b').textContent = st.ok
+    const al = g.some(o => /años luz/.test(o.dist))
+    $('#comp').parentNode.remove()
+    $('#expl').innerHTML = `<div class="expl">${vero(todo ? 'a-feliz' : 'a-triste', `<b class="t">${todo ? T('¡Perfecto! 🎉') : bien ? T('Has colocado bien {0} de 4', bien) : T('¡Uy! Esta vez no')}</b>
+      <p>${T('El orden era: {0}.', g.map(o => `<b>${esc(T(o.corto))}</b> (${esc(T(o.dist))})`).join(' → '))}</p>
+      ${al ? '<p class="mut" style="font-size:14px">' + T('Un año luz es la distancia que recorre la luz en un año: unos 9,5 billones de kilómetros. La luz del Sol, que está a 150 millones de km, tarda solo 8 minutos en llegar.') + '</p>' : ''}`)}
+      <div class="sigue"><button class="btn pri" id="sig">${T(st.i + 1 < N ? 'Siguiente' : 'Ver el resultado')}</button></div></div>`
+    $('#sig').onclick = () => { st.i++; st.hecho = false; st.i < N ? ronda() : fin() }
+    try { $('#sig').focus({ preventScroll: true }) } catch (e) { }
+    requestAnimationFrame(tam)
+  }
+  window.scrollTo(0, 0)
+}
+
+function fin() {
+  const p = st.ok / N, m = MEDALLA(p); marca.pon('distancias:unico:' + N, st.ok)
+  app.innerHTML = barra(T('Resultado'), T('Del más cercano al más lejano'), '') + VJ.pantallaFin({
+    id: 'distancias', img: m ? VJ.CELEBRA : VJ.VERO(p >= .5 ? 'saluda' : 'g-piensa'), etq: T('Rondas perfectas'),
+    med: m ? VJ.medImg(m[0], 'med-g') : '', grande: T('{0} de {1}', st.ok, N),
+    msg: m ? T('¡{0}!', T('Medalla de ' + m[0])) : T('Las distancias del cielo engañan muchísimo. ¡Prueba otra vez!'),
+    repaso: st.hist, botones: '<button class="btn pri" id="otra">' + T('Otra partida') + '</button>' })
+  $('#otra').onclick = empezar
+  if (m) setTimeout(() => VJ.fiesta($('.fin .grande'), true), 250)
+}
+VJ.datos().then(d => { OBJ = d.filter(o => o.km); inicio() }).catch(VJ.fallo)
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=29" defer></script>
+</body>
+</html>
