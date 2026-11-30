@@ -47,7 +47,7 @@
   }
   /* color de cada juego: tonos pastel que casan con el azul noche de la web */
   /* se sube con cada cambio de los juegos: los enlaces llevan ?v= para que el navegador no use una versión vieja */
-  const VERSION = 37
+  const VERSION = 39
   const COLOR = { 'que-objeto': ['#b48cff', '#ff9ec4'], 'verdadero': ['#5fd3c6', '#8ab4ff'], 'donde-esta': ['#f8d874', '#ff9a6b'], 'orbitas': ['#6fc3ff', '#9a8cff'],
     'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'] }
   const colores = id => { const c = COLOR[id] || COLOR.portada; return `--a:${c[0]};--b:${c[1]}` }
@@ -250,6 +250,14 @@
   addEventListener('pageshow', ev => { if (ev.persisted) document.body.classList.remove('saliendo') })
   /* pantalla de inicio: si la columna derecha no cabe, se quita «Cómo se juega» (el bocadillo de Vero ya lo cuenta) */
   const ajustaIntro = () => {
+    /* pantalla de resultado: si la tarjeta no cabe, primero se quita «Otros juegos»; si aún no cabe, la tarjeta se desplaza (nunca se corta) */
+    const fr = document.querySelector('.fin-res')
+    if (fr) {
+      const f2 = fr.closest('.fin2'); fr.classList.remove('apretado'); if (f2) f2.classList.remove('apretado2')
+      if (fr.scrollHeight > fr.clientHeight + 1) fr.classList.add('apretado')
+      /* en el móvil, si sigue sin caber, Vero celebrando se hace más pequeña para dejar sitio */
+      if (f2 && fr.scrollHeight > fr.clientHeight + 1) f2.classList.add('apretado2')
+    }
     const d = document.querySelector('.intro-der'); if (!d) return
     d.classList.remove('apretado')
     const hijos = [...d.children].filter(e => e.offsetParent), gap = parseFloat(getComputedStyle(d).rowGap) || 0
@@ -257,7 +265,7 @@
     if (alto > d.clientHeight + 1) d.classList.add('apretado')
   }
   addEventListener('resize', () => { clearTimeout(ajustaIntro.t); ajustaIntro.t = setTimeout(ajustaIntro, 120) })
-  const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
+  const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); setTimeout(ajustaIntro, 400); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
   /* al cambiar de idioma con la bandera, la página se vuelve a cargar ya en el idioma nuevo */
   addEventListener('vc-lang', () => location.reload())
   const volverJuegos = '<a class="btn peq volver" href="index.html">' + T('← Juegos') + '</a>'
@@ -283,7 +291,7 @@
         }).join('')}</div></div>` : ''}
         <div class="modos" style="justify-content:center">${o.botones}<a class="btn" href="index.html?v=${VERSION}">${T('← Volver a Juegos')}</a></div>${o.sinOtros ? '' : otros(o.id)}</div></div>`
   }
-  const otros = id => `<div class="etq" style="margin-top:10px">${T('Otros juegos')}</div><div class="otros">${mezcla(JUEGOS.filter(j => j[0] !== id)).slice(0, 3).map(j => tarjeta(j, true)).join('')}</div>`
+  const otros = id => `<div class="etq otros-etq" style="margin-top:10px">${T('Otros juegos')}</div><div class="otros">${mezcla(JUEGOS.filter(j => j[0] !== id)).slice(0, 3).map(j => tarjeta(j, true)).join('')}</div>`
   /* pantalla de inicio de un juego: portada visual + Vero a la izquierda; opciones, pasos y botón a la derecha */
   const pasos = l => l && l.length ? `<div class="panel pasos"><div class="etq">${T('Cómo se juega')}</div><ol>${l.map(t => `<li>${T(t)}</li>`).join('')}</ol></div>` : ''
   /* con portada: la portada ocupa toda la izquierda y Vero, más grande, saluda arriba a la derecha; sin portada, Vero va a la izquierda */
