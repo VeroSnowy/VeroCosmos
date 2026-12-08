@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Línea del tiempo espacial · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
+<link rel="stylesheet" href="ordenar.css?v=3">
+<style>.dist-regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px}.dist-regla em{flex:1;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
+<script src="dibujos.js?v=2"></script>
+<script src="ordenar.js?v=4"></script>
+<script>
+/* «Línea del tiempo espacial»: ordenar grandes momentos de la exploración del espacio */
+const { T, esc, mezcla } = VJ
+/* icono, año, título, dato */
+const EV = [
+  ['sputnik', 1957, 'Sputnik 1', 'El primer satélite artificial: daba una vuelta a la Tierra cada 96 minutos y emitía un pitido por radio.'],
+  ['gagarin', 1961, 'Yuri Gagarin', 'El primer ser humano en el espacio: dio una vuelta a la Tierra en su nave, la Vostok 1.'],
+  ['tereshkova', 1963, 'Valentina Tereshkova', 'La primera mujer en el espacio: pasó casi tres días en órbita.'],
+  ['leonov', 1965, 'Primer paseo espacial', 'Alexéi Leonov salió de su nave y flotó en el espacio, sujeto con un cable, unos 12 minutos.'],
+  ['apolo', 1969, 'Apolo 11', 'Neil Armstrong y Buzz Aldrin pisaron la Luna; Michael Collins los esperaba en órbita.'],
+  ['voyager', 1977, 'Sondas Voyager', 'Entre las dos visitaron Júpiter, Saturno, Urano y Neptuno, y siguen viajando más allá del sistema solar.'],
+  ['transbordador', 1981, 'Primer transbordador espacial', 'El Columbia fue la primera nave que se podía reutilizar: despegaba como un cohete y aterrizaba como un avión.'],
+  ['hubble', 1990, 'Telescopio espacial Hubble', 'Un telescopio por encima de la atmósfera: sus fotos del universo son más nítidas que nunca.'],
+  ['pathfinder', 1997, 'Mars Pathfinder', 'Llevó a Marte el primer robot con ruedas que recorrió su superficie, el pequeño Sojourner.'],
+  ['duque', 1998, 'Pedro Duque', 'El primer astronauta español viajó al espacio en el transbordador Discovery.'],
+  ['eei', 1998, 'Estación Espacial Internacional', 'Se lanzó su primer módulo. Desde el año 2000 siempre hay astronautas viviendo en ella.'],
+  ['curiosity', 2012, 'Curiosity', 'Un robot del tamaño de un coche que llegó a Marte para estudiar si allí pudo haber vida.'],
+  ['perseverance', 2021, 'Perseverance', 'Llegó a Marte con Ingenuity, el primer helicóptero que ha volado en otro planeta.'],
+  ['webb', 2021, 'Telescopio espacial James Webb', 'Despegó en Navidad hacia un punto a 1,5 millones de km para ver las primeras galaxias.'],
+  ['turistas', 2021, 'Primer vuelo solo de turistas', 'Por primera vez, una nave dio vueltas a la Tierra sin ningún astronauta profesional a bordo.']
+]
+/* cada ronda, hitos de años distintos (así el orden nunca es dudoso) */
+function grupo(n) {
+  for (let k = 0; k < 500; k++) { const g = mezcla(EV).slice(0, n); if (new Set(g.map(e => e[1])).size === n) return g.sort((a, b) => a[1] - b[1]) }
+  return mezcla(EV).slice(0, n).sort((a, b) => a[1] - b[1])
+}
+VJ.ordenar({
+  id: 'linea-tiempo', titulo: 'Línea del tiempo espacial', n: 4,
+  intro: '<b class="t">¡Viaje en el tiempo!</b>Del primer satélite a los robots que hoy recorren Marte: ordena los grandes momentos de la exploración del espacio.',
+  niveles: {
+    facil: { t: 'Fácil', d: 'Cuatro momentos en cada ronda.' },
+    dificil: { t: 'Difícil', d: 'Seis momentos en cada ronda.' }
+  },
+  pasos: ['Te enseño varios momentos de la exploración del espacio.', 'Arrástralos del más antiguo al más reciente.', 'Pulsa «Comprobar» y descubre en qué año pasó cada uno.'],
+  portada: () => { const g = grupo(5); return `<div class="ord-portada"><div class="ord-fila">${g.map(e => `<div class="op1">${VJD.icono(e[0])}<b>${e[1]}</b></div>`).join('<i>→</i>')}</div><div class="dist-regla" style="width:100%"><span>${esc(T('Más antiguo'))}</span><em></em><span>${esc(T('Más reciente'))}</span></div></div>` },
+  ronda: nivel => {
+    const g = grupo(nivel === 'dificil' ? 6 : 4)
+    return {
+      preg: T('Ordena estos momentos de la exploración espacial del más antiguo al más reciente.'),
+      izq: T('Más antiguo'), der: T('Más reciente'),
+      items: g.map(e => ({ id: e[0], cara: VJD.icono(e[0]), nombre: T(e[2]), dato: `<b style="font:400 18px var(--serif);color:var(--y)">${e[1]}</b>` })),
+      /* todos con su año; la historia completa, de los que no estaban en su sitio (o de uno al azar si estaban todos bien) */
+      explica: (todo, bien, malos) => { const cuenta = malos.length ? g.filter(e => malos.includes(e[0])).slice(0, 2) : [mezcla(g)[0]]
+        return `<p class="mut" style="font-size:14px;margin:0">${g.map(e => `<b style="color:var(--y)">${e[1]}</b> ${esc(T(e[2]))}`).join(' · ')}</p>${cuenta.map(e => `<p style="font-size:14.5px;margin:6px 0 0"><b>${esc(T(e[2]))}</b> (${e[1]}): ${esc(T(e[3]))}</p>`).join('')}` }
+    }
+  }
+})
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=31" defer></script>
+</body>
+</html>

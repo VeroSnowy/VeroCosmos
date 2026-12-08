@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las fases de la Luna · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
+<link rel="stylesheet" href="ordenar.css?v=3">
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
+<script src="dibujos.js?v=2"></script>
+<script src="ordenar.js?v=4"></script>
+<script>
+/* «Las fases de la Luna»: ordenar las fases, noche tras noche, empezando por una dada */
+const { T, esc, mezcla } = VJ
+/* f: 0 nueva · 0,25 cuarto creciente · 0,5 llena · 0,75 cuarto menguante (como se ve desde el hemisferio norte) */
+const F8 = [
+  [0, 'Luna nueva', 'Está entre el Sol y la Tierra: la cara que vemos no recibe luz y casi no se ve.'],
+  [.125, 'Luna creciente', 'Un arco fino iluminado a la derecha, que cada noche se hace más grande.'],
+  [.25, 'Cuarto creciente', 'Vemos iluminada la mitad derecha de la Luna, como una D.'],
+  [.375, 'Gibosa creciente', 'Ya está iluminada más de la mitad: le falta poco para estar llena.'],
+  [.5, 'Luna llena', 'La Tierra está entre el Sol y la Luna: vemos toda su cara iluminada.'],
+  [.625, 'Gibosa menguante', 'Empieza a menguar: cada noche se ve un poco menos por la derecha.'],
+  [.75, 'Cuarto menguante', 'Vemos iluminada la mitad izquierda, como una C.'],
+  [.875, 'Luna menguante', 'Un arco fino a la izquierda, justo antes de volver a la luna nueva.']
+]
+const F4 = F8.filter((x, i) => i % 2 === 0)
+VJ.ordenar({
+  id: 'fases-luna', titulo: 'Las fases de la Luna', n: 4,
+  intro: '<b class="t">¿Qué cara pondrá hoy la Luna?</b>La Luna no tiene luz propia: según dónde esté, vemos iluminada una parte mayor o menor de su cara. Ordena sus fases, noche tras noche.',
+  niveles: {
+    cuatro: { t: 'Las 4 fases', d: 'Luna nueva, cuarto creciente, luna llena y cuarto menguante.' },
+    ocho: { t: 'Las 8 fases', d: 'Con las intermedias: creciente, gibosa creciente, gibosa menguante y menguante.' }
+  },
+  pasos: ['La primera fase ya está puesta: es la de esta noche.', 'Coloca las demás en el orden en que se ven, noche tras noche.', 'Pulsa «Comprobar» y te cuento qué pasa en cada fase.'],
+  portada: () => `<div class="ord-portada"><div class="ord-fila">${F8.map(f => `<div class="op1">${VJD.luna(f[0])}<b>${esc(T(f[1]))}</b></div>`).join('')}</div></div>`,
+  ronda: (nivel, i) => {
+    const L = nivel === 'ocho' ? F8 : F4
+    /* cada ronda empieza por una fase distinta */
+    const ini = (i * (nivel === 'ocho' ? 3 : 1) + (VJ.__faseIni || (VJ.__faseIni = Math.floor(Math.random() * L.length)))) % L.length
+    const g = L.slice(ini).concat(L.slice(0, ini))
+    return {
+      preg: T('Empieza por {0}: ¿cómo sigue la Luna, noche tras noche?', `<b style="color:var(--a);font-weight:400">${esc(T(g[0][1]))}</b>`),
+      izq: T('Primero'), der: T('Después'), fijo: 'f' + g[0][0],
+      items: g.map(f => ({ id: 'f' + f[0], cara: VJD.luna(f[0]), nombre: T(f[1]) })),
+      /* lo que pasa en cada fase: de las mal colocadas (o de una al azar si estaban todas bien) */
+      explica: (todo, bien, malos) => { const cuenta = malos.length ? g.filter(f => malos.includes('f' + f[0])).slice(0, 2) : [mezcla(g.slice(1))[0]]
+        return cuenta.map(f => `<p style="font-size:14.5px;margin:4px 0 0"><b>${esc(T(f[1]))}</b>: ${esc(T(f[2]))}</p>`).join('') + `<p class="mut" style="font-size:14px">${esc(T('Las fases se repiten cada 29 días y medio, más o menos. Un truco para verlo desde España: si la Luna parece una D, está creciendo; si parece una C, está menguando. ¡La Luna es mentirosa!'))}</p>` }
+    }
+  }
+})
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=31" defer></script>
+</body>
+</html>

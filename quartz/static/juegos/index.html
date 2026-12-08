@@ -8,8 +8,8 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=1"></script>
-<script src="/static/vc-i18n.js?v=80"></script>
-<link rel="stylesheet" href="comun.css?v=44">
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
 <style>
 .hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,2vh,20px) 22px 0;overflow:hidden}
 .hero>img{grid-row:1/span 2;height:clamp(96px,22vh,230px);width:auto;margin-bottom:-2px;filter:drop-shadow(0 10px 22px #000a)}
@@ -26,6 +26,14 @@
 .ap1 .lista .tj p{display:none}.ap1 .largo{display:none}.ap1 .corto{display:inline}
 .ap2 .h-largo{display:none}.ap2 .h-corto{display:inline}.ap2 .aviso{display:none}
 .ap3 .lista .tj .tags span:not(.m){display:none}.ap3 .clase p{display:none}
+/* con trece juegos, en pantallas pequeñas: sin el recuadro de profes y Vero más pequeña; y si aún no cabe, tarjetas compactas en tres columnas */
+.ap4 .clase{display:none}.ap4 .hero>img{height:clamp(72px,12vh,120px)}.ap4 .hero h2{font-size:clamp(18px,3vh,24px)}
+.ap5 .lista{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.ap5 .lista .tj{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:9px 6px}
+.ap5 .lista .tj .tags{display:none}.ap5 .lista .tj h2{font-size:13.5px!important;line-height:1.2}
+.ap5 .lista .tj .ic{width:32px;height:32px}.ap5 .lista .tj .ic svg{width:19px;height:19px}.ap5 .lista .tj .deco{display:none}
+.ap5 .hero .boca{display:none}.ap5 .hero{grid-template-columns:auto 1fr;align-items:center}
+.ap6 .hero{display:none}
 @media (max-width:640px) and (max-height:760px){.h-largo{display:none}.h-corto{display:inline}.aviso{display:none}}
 /* en pantallas bajas se quitan las descripciones para que todo quepa sin desplazar */
 @media (max-height:860px){.lista .tj p{display:none}.largo{display:none}.corto{display:inline}}
@@ -59,8 +67,8 @@
     <div><h3 data-tr>Para profes: modo clase</h3><p><span class="corto" data-tr>En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.</span><span class="largo" data-tr>En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».</span></p></div>
   </section>
 </div>
-<script src="i18n.js?v=2"></script>
-<script src="comun.js?v=39"></script>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
 <script>
 VJ.cielo(); VJ.tema('portada')
 VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
@@ -70,12 +78,12 @@ VJ.$('#lista').innerHTML = VJ.JUEGOS.map(j => VJ.tarjeta(j)).join('')
 /* que todo quepa sin desplazar: si la ventana se queda corta, se quitan textos de apoyo por pasos */
 function cabe() {
   const A = VJ.$('#app'), H = document.documentElement
-  H.classList.remove('ap1', 'ap2', 'ap3')
-  for (const c of ['ap1', 'ap2', 'ap3']) { if (A.scrollHeight <= A.clientHeight) break; H.classList.add(c) }
+  H.classList.remove('ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6')
+  for (const c of ['ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6']) { if (A.scrollHeight <= A.clientHeight) break; H.classList.add(c) }
 }
 cabe(); addEventListener('resize', cabe); addEventListener('load', cabe)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=30" defer></script>
+<script src="/static/vero.js?v=31" defer></script>
 </body>
 </html>

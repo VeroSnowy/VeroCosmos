@@ -7,8 +7,8 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=1"></script>
-<script src="/static/vc-i18n.js?v=80"></script>
-<link rel="stylesheet" href="comun.css?v=44">
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
 <style>
 .orb{width:100%;height:100%;display:block;background:radial-gradient(circle at 50% 50%,#101a3d 0%,#070b1d 55%,#03040b 100%)}
 .orb text{font:600 10.5px system-ui,sans-serif;fill:#c9d3f5;letter-spacing:.02em}
@@ -30,10 +30,11 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=2"></script>
-<script src="comun.js?v=39"></script>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
 <script src="tierra.js?v=2"></script>
 <script src="esferas.js?v=2"></script>
+<script src="dibujos.js?v=2"></script>
 <script>
 /* «Satélites y órbitas»: en qué órbita da vueltas cada satélite (dibujo animado, distancias no a escala) */
 const { esc, mezcla, T } = VJ
@@ -61,52 +62,8 @@ let colocados = [], tok = 0, nuevo = null
 
 const COL = { baja: '#5fd3c6', media: '#9a8cff', geo: '#f8d874', lejos: '#ff9ec4' }
 
-/* dibujos de cada satélite, parecidos a los reales (centrados en 0,0; unas 34 unidades de ancho) */
-const PANEL = (x, y, w, h, nx, ny, f, l) => { let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".4" fill="${f || '#26428a'}" stroke="${l || '#7d9cf0'}" stroke-width=".4"/>`
-  for (let i = 1; i < (nx || 1); i++) o += `<path d="M${(x + w * i / nx).toFixed(2)} ${y}v${h}" stroke="${l || '#7d9cf0'}" stroke-width=".3" opacity=".8"/>`
-  for (let j = 1; j < (ny || 1); j++) o += `<path d="M${x} ${(y + h * j / ny).toFixed(2)}h${w}" stroke="${l || '#7d9cf0'}" stroke-width=".3" opacity=".8"/>`
-  return o }
-const BLA = '#e6ecff', ORO = '#d8a63c', GRI = '#9aa3bd', OSC = '#4b5270', COBRE = ['#a8743a', '#e2b66c']
-const brazo = (x1, x2, y) => `<path d="M${x1} ${y || 0}H${x2}" stroke="${GRI}" stroke-width=".9"/>`
-const hexa = (cx, cy, r) => `<polygon points="${[0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 2 + k * Math.PI / 3; return (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2) }).join(' ')}" fill="#e9b54a" stroke="#8a6420" stroke-width=".3"/>`
-const DIB = {
-  /* Estación Espacial: armazón largo, ocho alas solares cobrizas y los módulos en el centro */
-  'EEI (ISS)': () => `<rect x="-17" y="-.7" width="34" height="1.4" fill="${GRI}"/>` +
-    [-15, -11, 8, 12].map(x => PANEL(x, -9, 3, 8, 1, 4, ...COBRE) + PANEL(x, 1, 3, 8, 1, 4, ...COBRE)).join('') +
-    `<rect x="-2" y="-6" width="4" height="13" rx="1.6" fill="${BLA}"/><rect x="-6" y="3" width="12" height="2.6" rx="1.2" fill="${BLA}"/><rect x="-5.5" y="-4.5" width="2.5" height="3" fill="#f6f8ff" opacity=".85"/>`,
-  /* Hubble: tubo plateado con la tapa abierta y dos alas solares */
-  'Hubble': () => `<path d="M0 -6.1V-3.2M0 3.2V6.1" stroke="${GRI}" stroke-width=".9"/>` + PANEL(-6, -9.6, 12, 3.4, 4, 1) + PANEL(-6, 6.2, 12, 3.4, 4, 1) +
-    `<rect x="-11" y="-3.4" width="21" height="6.8" rx="1.4" fill="#d5dbe8"/><rect x="3" y="-3.4" width="7" height="6.8" rx="1" fill="#aab3c7"/><path d="M-4 -3.4v6.8" stroke="#aab3c7" stroke-width=".5"/>` +
-    `<rect x="-13.6" y="-3.9" width="2.2" height="7.8" rx=".6" fill="#c3cad9" transform="rotate(-18 -12.5 -3.9)"/><ellipse cx="-11" cy="0" rx=".9" ry="3" fill="#2a3150"/>`,
-  /* Starlink: cuerpo plano y una sola placa solar larga */
-  'Starlink': () => `<rect x="-15" y="-3" width="10" height="6" rx=".6" fill="#8a91a8"/><rect x="-14" y="-2" width="8" height="4" rx=".4" fill="#6c738c"/>` + brazo(-5, -3) + PANEL(-3, -2.6, 19, 5.2, 6, 1),
-  /* Sentinel-2: cuerpo blanco con su cámara y un ala de tres paneles */
-  'Sentinel-2': () => brazo(2, 4.5) + PANEL(4.5, -3.5, 13, 7, 3, 1) +
-    `<rect x="-8" y="-4.5" width="10" height="9" rx=".8" fill="#e8ecf6"/><rect x="-6.8" y="-2.2" width="4.4" height="4.4" rx=".5" fill="${OSC}"/><circle cx="-4.6" cy="0" r="1.1" fill="#1b2140"/><rect x="-8" y="3" width="10" height="1.5" fill="${ORO}"/>`,
-  /* Tiangong: módulos en forma de T con grandes alas solares */
-  'Tiangong': () => PANEL(-9.5, -10.5, 10, 3, 4, 1) + PANEL(5.8, -10.5, 10, 3, 4, 1) + PANEL(-9.5, 7.5, 10, 3, 4, 1) + PANEL(5.8, 7.5, 10, 3, 4, 1) +
-    `<path d="M.5 -9H5.8M.5 9H5.8" stroke="${GRI}" stroke-width=".8"/><rect x="-14" y="-2.3" width="15" height="4.6" rx="2" fill="${BLA}"/><circle cx="3" cy="0" r="2.7" fill="${BLA}"/>` +
-    `<rect x="1.2" y="-11.4" width="3.6" height="9" rx="1.6" fill="${BLA}"/><rect x="1.2" y="2.4" width="3.6" height="9" rx="1.6" fill="${BLA}"/>`,
-  /* GPS: caja dorada con las antenas hacia la Tierra y dos alas */
-  'GPS': () => brazo(-6, -3.5) + brazo(3.5, 6) + PANEL(-17, -3.5, 11, 7, 2, 1) + PANEL(6, -3.5, 11, 7, 2, 1) +
-    `<rect x="-3.5" y="-4" width="7" height="8" rx=".5" fill="${ORO}"/><rect x="-2.4" y="-2.6" width="4.8" height="5.2" rx=".4" fill="#f1f3fa"/>` +
-    [[-1.2, -1.4], [1.2, -1.4], [-1.2, 1.4], [1.2, 1.4], [0, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".6" fill="${GRI}"/>`).join(''),
-  /* Galileo: cuerpo blanco y dorado, alas largas partidas en dos */
-  'Galileo': () => brazo(-11.5, -4) + brazo(4, 11.5) + PANEL(-18.5, -2.3, 6.5, 4.6, 2, 1) + PANEL(-11.5, -2.3, 6.5, 4.6, 2, 1) + PANEL(5, -2.3, 6.5, 4.6, 2, 1) + PANEL(12, -2.3, 6.5, 4.6, 2, 1) +
-    `<rect x="-4" y="-3.4" width="8" height="6.8" rx=".5" fill="#e3e6ef"/><rect x="-4" y="-3.4" width="8" height="1.5" fill="${ORO}"/><rect x="-2.4" y="-1" width="4.8" height="3.4" rx=".4" fill="#c7ccda" stroke="#8e95ad" stroke-width=".3"/>`,
-  /* Meteosat: un cilindro cubierto de células solares (gira sobre sí mismo) con su antena arriba */
-  'Meteosat': () => `<ellipse cx="0" cy="5" rx="7.5" ry="2" fill="#1c3270"/>` + PANEL(-7.5, -6, 15, 11, 6, 2) +
-    `<rect x="-7.5" y="-1.2" width="15" height="2.4" fill="${ORO}" opacity=".9"/><ellipse cx="0" cy="-6" rx="7.5" ry="2" fill="#c9cfdd"/>` +
-    `<rect x="-.9" y="-11" width="1.8" height="5" fill="#b7bdcf"/><ellipse cx="0" cy="-11" rx="2.8" ry=".9" fill="${BLA}"/>`,
-  /* Hispasat: caja dorada con antenas parabólicas a los lados y alas largas */
-  'Hispasat': () => brazo(-6.5, -4.5) + brazo(4.5, 6.5) + PANEL(-18, -3, 11.5, 6, 3, 1) + PANEL(6.5, -3, 11.5, 6, 3, 1) +
-    `<rect x="-4.5" y="-4.5" width="9" height="9" rx=".6" fill="${ORO}"/><ellipse cx="-5.4" cy="-.5" rx="1.6" ry="4.4" fill="${BLA}" stroke="#b8bfd2" stroke-width=".4"/><ellipse cx="5.4" cy="-.5" rx="1.6" ry="4.4" fill="${BLA}" stroke="#b8bfd2" stroke-width=".4"/>` +
-    `<rect x="-1" y="-7" width="2" height="2.5" fill="${BLA}"/><circle cx="0" cy="-7.4" r="1.1" fill="#e9edf8"/>`,
-  /* James Webb: el parasol en forma de rombo y el espejo de hexágonos dorados */
-  'James Webb': () => `<polygon points="-17,3 0,-2.5 17,3 0,8.5" fill="#cdb3e6" stroke="#efe3ff" stroke-width=".4"/><polygon points="-13.5,3.2 0,-1 13.5,3.2 0,7.3" fill="#b394d6" opacity=".8"/>` +
-    `<rect x="-.6" y="-4" width="1.2" height="4" fill="${GRI}"/>` + [[0, 0], [2.77, 0], [1.385, 2.4], [-1.385, 2.4], [-2.77, 0], [-1.385, -2.4], [1.385, -2.4]].map(([x, y]) => hexa(x, y - 7.5, 1.6)).join('') +
-    `<path d="M-2.4 -6L0 -12M2.4 -6L0 -12" stroke="${GRI}" stroke-width=".4"/><circle cx="0" cy="-12" r=".7" fill="${BLA}"/>`
-}
+/* dibujos de cada satélite: en dibujos.js (los comparte con la línea del tiempo) */
+const DIB = VJD.SAT
 /* icono de satélite: el dibujo del satélite si lo hay; si no, un cuerpo con dos paneles del color de su órbita */
 const icoSat = (col, k, c) => DIB[c] ? `<g transform="scale(${k || 1})">${DIB[c]()}</g>` : `<g transform="scale(${k || 1})"><rect x="-3.6" y="-3" width="7.2" height="6" rx="1.2" fill="#e6ecff"/><rect x="-14.5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><rect x="5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><path d="M-14.5 0h9.5M5 0h9.5" stroke="#0b1025" stroke-width=".5" opacity=".6"/><path d="M0 -3v-3.2" stroke="#e6ecff" stroke-width=".9"/><circle cy="-6.6" r="1" fill="#e6ecff"/></g>`
 /* etiqueta con fondo: nombre de la órbita y su altura */
@@ -205,6 +162,6 @@ VJ.quiz({
 })
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=30" defer></script>
+<script src="/static/vero.js?v=31" defer></script>
 </body>
 </html>

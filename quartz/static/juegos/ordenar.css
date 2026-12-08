@@ -1,0 +1,35 @@
+/* juegos de ordenar (ordenar.js): tarjetas cuadradas que se arrastran */
+.mesa-o{position:relative;display:grid;justify-content:center;align-content:center;min-height:0}
+.oc{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,var(--a) 30%,#343d63);background:linear-gradient(160deg,#121a3a,#0b1025);
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s,border-color .2s,scale .2s}
+.oc:hover,.oc:focus-visible{border-color:var(--a);outline:none}
+.oc .cara{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;flex:none;background:radial-gradient(circle at 50% 45%,#121a3e,#03040b);pointer-events:none}
+.oc .cara svg,.oc .cara img{width:86%;height:86%;object-fit:contain;display:block}
+.oc .nm{flex:none;padding:6px 8px 7px;font:400 clamp(13px,2vh,16px)/1.2 var(--serif);color:#f5f7ff;text-align:center}
+.oc .num{position:absolute;top:7px;left:7px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#14152b;font:700 15px system-ui;box-shadow:0 4px 12px #000a}
+.oc .asa{position:absolute;top:9px;right:10px;color:#ffffffaa;font-size:15px;letter-spacing:-2px;text-shadow:0 1px 4px #000}
+.oc.fijo{cursor:default;border-style:dashed}
+.oc.arrastra{z-index:5;cursor:grabbing;scale:1.05;box-shadow:0 22px 44px #000d,0 0 0 2px var(--a);transition:box-shadow .2s,scale .2s}
+.oc .dato{display:none;flex:none;padding:0 8px 7px;font-size:12.5px;line-height:1.3;color:var(--soft);text-align:center}
+.hecho .oc{cursor:default}.hecho .oc .asa{display:none}.hecho .oc .dato{display:block}
+.hecho .oc.bien{border-color:var(--ok)}.hecho .oc.bien .num{background:var(--ok)}
+.hecho .oc.mal{border-color:var(--ko)}.hecho .oc.mal .num{background:var(--ko)}
+.oc .era{position:absolute;top:7px;right:7px;padding:3px 8px;border-radius:999px;background:#05060fd0;font-size:12px;color:#fff}
+.regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+.regla i{flex:1;height:2px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--b) 0%,transparent))}
+@media (max-width:720px){.oc .nm{font-size:13px;padding:4px 6px 5px}.oc .dato{font-size:11.5px;padding:0 6px 5px}.regla{display:none}.oc .num{width:24px;height:24px;font-size:13px}}
+@media (max-width:720px) and (max-height:760px){.hecho .oc .nm{display:none}}
+/* portadas de los juegos de ordenar */
+.ord-portada{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
+.ord-fila{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%}
+.ord-fila .op1{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;max-width:120px}
+.ord-fila .op1 svg{width:100%;height:auto}
+.ord-fila .op1 b{font:400 13px var(--serif);color:#fff;text-align:center}
+.ord-fila i{color:var(--a);font-style:normal}
+
+/* portadas en cuadrícula: se reparten según la forma del hueco (alto o apaisado) */
+.ord-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(96px,28%),1fr));gap:14px 10px;width:100%;max-width:620px;justify-items:center;align-items:start}
+.ord-fila .op1{max-width:none;width:100%}
+.ord-fila .op1 svg{width:min(100%,96px);height:auto;filter:drop-shadow(0 6px 14px #000a)}
+.ord-fila>i{display:none}
+.ord-fila .op1 img{width:min(100%,96px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 14px #000a)}

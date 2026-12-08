@@ -1,0 +1,35 @@
+/* simuladores (simula.js): el modelo a la izquierda; datos y reto a la derecha */
+.sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gap);min-height:0}
+.sim-zona{position:relative;padding:0;overflow:hidden;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 8%,#0b1025),#03040b)}
+.sim-zona svg.mundo{flex:1 1 auto;width:100%;min-height:0;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.sim-zona .ctrl{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px 10px 10px}
+.sim-lado{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
+.sim-info{flex:none;display:flex;flex-direction:column;gap:8px}
+.sim-reto{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.sim-reto .rt{font:400 clamp(16px,2.4vh,19px)/1.35 var(--serif);color:#fff;margin:0}
+.sim-reto .vero>img{--vh:clamp(60px,10vh,90px)}
+.sim-ops{display:grid;gap:8px}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.datos dt{color:var(--mut)}.datos dd{margin:0;color:#fff}
+.datos dd b{color:var(--y);font-weight:600}
+.mini-sim{display:flex;gap:12px;align-items:center}
+.mini-sim svg{width:clamp(90px,15vh,130px);height:auto;flex:none}
+.mini-sim .txt{font-size:13.5px;line-height:1.4;color:var(--soft)}
+.sim-zona input[type=range]{accent-color:var(--a);width:min(240px,60%)}
+.arrastra-pista{position:absolute;left:12px;top:10px;font-size:12.5px;color:var(--mut);pointer-events:none}
+@media (max-width:860px){.sim{grid-template-columns:1fr;grid-template-rows:minmax(230px,44vh) auto}.sim-reto{overflow:visible}}
+
+/* móvil: cada momento enseña solo lo que hace falta, para que no haya que desplazarse */
+@media (max-width:860px){
+  .sim{grid-template-rows:minmax(200px,38vh) auto;gap:8px}
+  .sim.quiz{grid-template-rows:auto}.sim.quiz .sim-zona,.sim.quiz .sim-info{display:none}
+  .sim.exito .sim-info{display:none}
+  .sim-reto{padding:10px 12px;gap:8px}.sim-reto .vero>img{display:none}.sim-reto .boca::before{display:none}
+  .sim-reto .rt{font-size:16px}.sim-reto .expl p{font-size:14px;line-height:1.4}
+  .sim-info{padding:8px 12px;gap:6px}.datos{font-size:12.5px;gap:1px 10px}
+  .mini-sim svg,.luna-vista img{width:72px}.mini-sim .txt,.luna-vista .txt{font-size:12.5px}
+  .sim-zona .ctrl{padding:4px 8px 6px}.sim-zona .ctrl .btn{padding:5px 10px;font-size:13px}
+  .arrastra-pista{display:none}
+}
+@media (max-width:860px) and (max-height:700px){.sim{grid-template-rows:minmax(170px,31vh) auto}.sim.quiz{grid-template-rows:auto}}
+@media (max-width:860px) and (max-height:700px){.datos{font-size:12px}.sim-info{gap:4px;padding:6px 10px}.sim-reto{padding:8px 10px}}

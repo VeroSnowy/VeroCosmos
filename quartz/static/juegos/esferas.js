@@ -103,7 +103,7 @@ function ringLUT(){
 }
 /* lock: la luz va fija a la esfera (Luna): al girarla se ve la cara iluminada que no mira hacia nosotros */
 function sphereRender(kind,L,lock){
-  const tex=kind==='moon'?moonTex():kind==='saturn'?saturnTex():sunTex(),TW=tex.w,TH=tex.h,TD=tex.d,TSX=tex.sx||null,TSY=tex.sy||null;
+  const tex=TEXFN[kind]?TEXFN[kind]():kind==='moon'?moonTex():kind==='saturn'?saturnTex():sunTex(),TW=tex.w,TH=tex.h,TD=tex.d,TSX=tex.sx||null,TSY=tex.sy||null;
   const RING=kind==='saturn',span=RING?2.42:1,ring=RING?ringLUT():null,RELIEF=1.5;
   let SZ=0,off=null,oc=null,img=null,px=null,NX=null,NY=null,quality=1,ema=16;
   function setup(n){
@@ -174,12 +174,18 @@ function sphereRender(kind,L,lock){
 
 
 const hechas = {}
-window.VJEsfera = function (kind, L, lock, giro) {
-  const v = { ry: 0, rx: 0, sway: kind === 'moon', speed: giro || 0 }
+/* texturas añadidas desde fuera (otros planetas): VJEsfera.registra('marte', () => VJEsfera.util.makeTex(...)) */
+const TEXFN = {}
+window.VJEsfera = function (kind, L, lock, giro, inc) {
+  /* inc: inclinación hacia la cámara (Saturno se ve con los anillos abiertos) */
+  const v = { ry: 0, rx: inc || 0, sway: kind === 'moon', speed: giro || 0 }
   let r = null
   return function (c, w, h) {
-    if (!r) r = hechas[kind] || (hechas[kind] = sphereRender(kind, L, lock))
+    const ck = kind + '|' + L.join(',') + '|' + !!lock
+    if (!r) r = hechas[ck] || (hechas[ck] = sphereRender(kind, L, lock))
     V = v; r(c, w, h); v.ry += v.speed
   }
 }
+window.VJEsfera.registra = (kind, fn) => { TEXFN[kind] = fn }
+window.VJEsfera.util = { makeTex, fbm, vn, h3, mkRand, moonTex }
 })()
