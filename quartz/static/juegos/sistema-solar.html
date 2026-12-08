@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordena el sistema solar · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
+<link rel="stylesheet" href="ordenar.css?v=3">
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
+<script src="dibujos.js?v=2"></script>
+<script src="ordenar.js?v=4"></script>
+<script>
+/* «Ordena el sistema solar»: los planetas por su distancia al Sol o por su tamaño */
+const { T, esc, mezcla, LANG } = VJ
+const num = x => new Intl.NumberFormat({ es: 'es-ES', en: 'en-GB', fr: 'fr-FR' }[LANG] || 'es-ES').format(x)
+/* en orden desde el Sol: id, nombre, distancia media al Sol (millones de km), diámetro (km), dato */
+const PL = [
+  ['mercurio', 'Mercurio', 58, 4879, 'El más pequeño y el más cercano al Sol: da una vuelta al Sol en solo 88 días.'],
+  ['venus', 'Venus', 108, 12104, 'El planeta más caliente: sus nubes atrapan el calor y en su suelo hay más de 460 °C.'],
+  ['tierra', 'Tierra', 150, 12756, 'El único planeta con agua líquida en la superficie y con vida, que sepamos.'],
+  ['marte', 'Marte', 228, 6792, 'El planeta rojo: su suelo tiene óxido de hierro, como una herramienta oxidada.'],
+  ['jupiter', 'Júpiter', 778, 142984, 'El más grande: dentro cabrían más de 1.300 Tierras. Su Gran Mancha Roja es una tormenta gigante.'],
+  ['saturno', 'Saturno', 1434, 120536, 'Sus anillos son trozos de hielo y roca. Es tan poco denso que flotaría en el agua.'],
+  ['urano', 'Urano', 2871, 51118, 'Gira tumbado, como una pelota que rueda por su órbita.'],
+  ['neptuno', 'Neptuno', 4495, 49528, 'El más lejano: sus vientos son los más rápidos del sistema solar, a más de 2.000 km/h.']
+]
+const CUANTOS = [4, 5, 6, 8]
+const sol = VJD.planeta('sol')
+VJ.ordenar({
+  id: 'sistema-solar', titulo: 'Ordena el sistema solar', n: CUANTOS.length,
+  intro: '<b class="t">¿Te sabes el camino?</b>Alrededor del Sol giran ocho planetas. Ordénalos por su distancia al Sol o por su tamaño: ¡a ver si te los sabes!',
+  niveles: {
+    distancia: { t: 'Desde el Sol', d: 'Del planeta más cercano al Sol al más lejano.' },
+    tamano: { t: 'Por tamaño', d: 'Del planeta más grande al más pequeño.' }
+  },
+  pasos: ['Elige si quieres ordenarlos por su distancia al Sol o por su tamaño.', 'Arrastra los planetas (o usa las flechas del teclado) hasta ponerlos en orden.', 'Pulsa «Comprobar» y te digo a qué distancia está o cuánto mide cada uno.'],
+  portada: () => `<div class="ord-portada"><div class="ord-fila"><div class="op1">${sol}<b>${esc(T('Sol'))}</b></div>${PL.map(p => `<div class="op1">${VJD.planeta(p[0])}<b>${esc(T(p[1]))}</b></div>`).join('')}</div></div>`,
+  ronda: (nivel, i) => {
+    let g = mezcla(PL).slice(0, CUANTOS[i])
+    g = nivel === 'tamano' ? g.sort((a, b) => b[3] - a[3]) : g.sort((a, b) => a[2] - b[2])
+    return {
+      preg: T(nivel === 'tamano' ? 'Ordena los planetas del más grande al más pequeño.' : 'Ordena los planetas del más cercano al Sol al más lejano.'),
+      izq: T(nivel === 'tamano' ? 'Más grande' : 'Más cerca del Sol'), der: T(nivel === 'tamano' ? 'Más pequeño' : 'Más lejos'),
+      items: g.map(p => ({ id: p[0], cara: VJD.planeta(p[0]), nombre: T(p[1]), dato: esc(nivel === 'tamano' ? T('{0} km de diámetro', num(p[3])) : T('{0} millones de km', num(p[2]))) })),
+      explica: () => `<p>${esc(T(mezcla(g)[0][4]))}</p><p class="mut" style="font-size:14px">${esc(T(nivel === 'tamano'
+        ? 'Los cuatro planetas más cercanos al Sol (Mercurio, Venus, la Tierra y Marte) son rocosos y pequeños; los cuatro más lejanos son gigantes de gas y hielo.'
+        : 'Un truco para recordar el orden: «Mi Vieja Tía Marta Jamás Supo Usar Netflix» (Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno).'))}</p>`
+    }
+  }
+})
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=31" defer></script>
+</body>
+</html>

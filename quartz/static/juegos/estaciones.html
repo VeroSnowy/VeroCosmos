@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día, noche y estaciones · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
+<link rel="stylesheet" href="simula.css?v=4">
+<style>
+.est-portada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
+.est-portada svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
+<script src="simula.js?v=2"></script>
+<script>
+/* «Día, noche y estaciones»: la Tierra gira sobre sí misma (día y noche) y alrededor del Sol con el eje inclinado (estaciones).
+   Modelo sencillo: órbita vista en perspectiva, eje inclinado 23,4° siempre hacia el mismo lado. Datos de Madrid (latitud 40,4° N). */
+const { T, esc, LANG } = VJ
+const RX = 165, RY = 92, LAT = 40.4, TILT = 23.44
+const LOC = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR' }[LANG] || 'es-ES'
+/* θ = 0: 21 de junio (la Tierra a la derecha del Sol); el ángulo crece en el sentido de los meses */
+const diaDe = th => ((172 + th / (2 * Math.PI) * 365.25) % 365.25 + 365.25) % 365.25 || 365
+const thDe = d => ((d - 172) / 365.25) * 2 * Math.PI
+const decl = d => TILT * Math.sin(2 * Math.PI * (d - 80) / 365.25)
+const fecha = d => new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long' }).format(new Date(2026, 0, Math.round(d)))
+const estN = d => d >= 79 && d < 172 ? 'primavera' : d >= 172 && d < 266 ? 'verano' : d >= 266 && d < 355 ? 'otoño' : 'invierno'
+const ESTS = { primavera: 'otoño', verano: 'invierno', 'otoño': 'primavera', invierno: 'verano' }
+const horasLuz = d => { const x = -Math.tan(LAT * Math.PI / 180) * Math.tan(decl(d) * Math.PI / 180); return 24 * Math.acos(Math.max(-1, Math.min(1, x))) / Math.PI }
+const hm = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') }
+const dur = h => { const m = Math.round(h * 60); return T('{0} h {1} min', Math.floor(m / 60), m % 60) }
+const distDia = (a, b) => { const x = Math.abs(a - b) % 365.25; return Math.min(x, 365.25 - x) }
+
+/* dibujo de la órbita vista desde fuera: el Sol en el centro y la Tierra en el punto θ */
+function orbita(th, conMarcas) {
+  const marcas = [[0, '21 jun', 'Verano'], [Math.PI / 2, '23 sep', 'Otoño'], [Math.PI, '21 dic', 'Invierno'], [3 * Math.PI / 2, '20 mar', 'Primavera']]
+  let s = `<ellipse cx="0" cy="0" rx="${RX}" ry="${RY}" fill="none" stroke="color-mix(in srgb,var(--a) 55%,transparent)" stroke-width="1.2" stroke-dasharray="3 5"/>`
+  s += `<image href="img/modelos/sol.webp" x="-46" y="-46" width="92" height="92"/>`
+  if (conMarcas) for (const [a, f, e] of marcas) { const x = RX * Math.cos(a), y = RY * Math.sin(a), lx = x * 1.2, ly = y * 1.28 + (a === 0 || a === Math.PI ? 0 : 0)
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--y)"/><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#f8d874" font-family="system-ui">${esc(f)}</text><text x="${lx.toFixed(1)}" y="${(ly + 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#b9c9ff" font-family="system-ui">${esc(T(e))}</text>` }
+  return s + tierra(RX * Math.cos(th), RY * Math.sin(th), 25)
+}
+/* la Tierra: el modelo de las publicaciones, con su mitad de noche (la que no mira al Sol) y el eje inclinado */
+function tierra(x, y, r) {
+  const lejos = Math.atan2(y, x) * 180 / Math.PI, L = r * 1.55, sx = Math.sin(TILT * Math.PI / 180), cy = Math.cos(TILT * Math.PI / 180)
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" class="tierra"><image href="img/modelos/tierra.webp" x="${-r * 1.47}" y="${-r * 1.47}" width="${r * 2.94}" height="${r * 2.94}"/>` +
+    `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z" fill="#02040e" opacity=".62" transform="rotate(${lejos.toFixed(1)})"/>` +
+    `<path d="M${(-sx * L).toFixed(1)} ${(-cy * L).toFixed(1)}L${(sx * L).toFixed(1)} ${(cy * L).toFixed(1)}" stroke="#f8d874" stroke-width="1.6" stroke-linecap="round"/><text x="${(-sx * L - 4).toFixed(1)}" y="${(-cy * L - 3).toFixed(1)}" font-size="9" fill="#f8d874" font-family="system-ui" text-anchor="middle">N</text></g>`
+}
+/* vista desde el polo norte: el Sol a la izquierda, la mitad de día y la de noche, y España según la hora */
+function polo(h) {
+  const a = Math.PI - (h - 12) / 24 * 2 * Math.PI, R = 40, ex = 31 * Math.cos(a), ey = 31 * Math.sin(a)
+  return `<svg viewBox="-62 -52 124 104" aria-hidden="true"><defs><linearGradient id="dn" x1="0" x2="1"><stop offset=".47" stop-color="#2f74d0"/><stop offset=".53" stop-color="#0a1230"/></linearGradient></defs>` +
+    `<path d="M-62 -10h12M-62 0h12M-62 10h12" stroke="#ffcf5a" stroke-width="2" stroke-linecap="round"/><text x="-56" y="-16" font-size="8.5" fill="#ffcf5a" font-family="system-ui" text-anchor="middle">${esc(T('Sol'))}</text>` +
+    `<circle r="${R}" fill="url(#dn)"/><circle r="${R}" fill="none" stroke="#8ab4ff" stroke-width="1" opacity=".5"/><circle r="2" fill="#fff"/>` +
+    `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#f8d874" stroke="#11142b" stroke-width="1.4"/><text x="${(ex * .62).toFixed(1)}" y="${(ey * .62 + 12).toFixed(1)}" font-size="8" fill="#fff" font-family="system-ui" text-anchor="middle">${esc(T('España'))}</text></svg>`
+}
+
+VJ.simulador({
+  id: 'estaciones', titulo: 'Día, noche y estaciones',
+  intro: '<b class="t">¿Por qué hay estaciones?</b>Gira la Tierra para ver el día y la noche, y muévela alrededor del Sol para descubrir por qué en invierno hace frío y en verano calor.',
+  pasos: ['Mueve la hora para girar la Tierra: verás cuándo es de día y de noche en España.', 'Arrastra la Tierra alrededor del Sol (o usa los botones) para cambiar de mes.', 'Supera los retos: te los voy proponiendo uno a uno.'],
+  portada: () => `<div class="est-portada"><svg viewBox="-215 -135 430 270">${orbita(Math.PI / 4, true)}</svg></div>`,
+  montar(zona, info, avisa) {
+    let th = thDe(172 + 40), hora = 12, anim = 0
+    zona.innerHTML = `<span class="arrastra-pista">${esc(T('Arrastra la Tierra por su órbita'))}</span><svg class="mundo" viewBox="-215 -135 430 270" role="img" aria-label="${esc(T('La Tierra girando alrededor del Sol'))}"></svg>
+      <div class="ctrl"><button class="btn peq" id="mm">◀ ${esc(T('1 mes'))}</button><button class="btn peq" id="anim">▶ ${esc(T('Animar'))}</button><button class="btn peq" id="mp">${esc(T('1 mes'))} ▶</button></div>`
+    const svg = zona.querySelector('svg'), $q = q => info.querySelector(q)
+    /* el panel de datos se monta una vez (así el control de la hora no se rehace mientras se arrastra) */
+    info.innerHTML = `<div class="mini-sim"><span id="polo"></span><div class="txt"><div class="etq">${esc(T('Visto desde el Polo Norte'))}</div><b id="momento" style="color:#fff;font:400 17px var(--serif)"></b> <span id="hhmm"></span>
+      <label style="display:block;margin-top:6px">${esc(T('Hora'))} <input type="range" id="hora" min="0" max="24" step=".25" value="${hora}" aria-label="${esc(T('Hora en España'))}"></label></div></div><dl class="datos" id="datos"></dl>`
+    $q('#hora').oninput = e => { hora = +e.target.value; pinta(); avisa(est()) }
+    const pinta = () => {
+      const d = diaDe(th), dl = decl(d), luz = horasLuz(d), n = estN(d)
+      svg.innerHTML = orbita(th, true)
+      const a = Math.PI - (hora - 12) / 24 * 2 * Math.PI, c = Math.cos(a)
+      const momento = c < -.18 ? 'Es de día' : c > .18 ? 'Es de noche' : hora < 12 ? 'Está amaneciendo' : 'Está anocheciendo'
+      $q('#polo').innerHTML = polo(hora)
+      $q('#momento').textContent = T(momento); $q('#hhmm').textContent = T('en España ({0})', hm(hora))
+      $q('#datos').innerHTML = `<dt>${esc(T('Fecha'))}</dt><dd><b>${esc(fecha(d))}</b></dd><dt>${esc(T('Hemisferio norte'))}</dt><dd>${esc(T(n))}</dd><dt>${esc(T('Hemisferio sur'))}</dt><dd>${esc(T(ESTS[n]))}</dd>
+        <dt>${esc(T('Horas de luz en Madrid'))}</dt><dd>${esc(dur(luz))}</dd><dt>${esc(T('Altura del Sol al mediodía'))}</dt><dd>${Math.round(90 - LAT + dl)}°</dd>`
+    }
+    const est = () => { const d = diaDe(th); return { dia: d, decl: decl(d), hora } }
+    /* arrastrar la Tierra: el ángulo sale de la posición del puntero respecto al Sol */
+    let ar = false
+    const angulo = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return Math.atan2(q.y / RY, q.x / RX) }
+    svg.addEventListener('pointerdown', e => { ar = true; try { svg.setPointerCapture(e.pointerId) } catch (er) { } th = angulo(e); para(); pinta(); avisa(est()) })
+    svg.addEventListener('pointermove', e => { if (!ar) return; th = angulo(e); pinta(); avisa(est()) })
+    svg.addEventListener('pointerup', () => { ar = false }); svg.addEventListener('pointercancel', () => { ar = false })
+    const mes = k => { th += k * 2 * Math.PI / 12; para(); pinta(); avisa(est()) }
+    const para = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; zona.querySelector('#anim').innerHTML = '▶ ' + esc(T('Animar')) } }
+    zona.querySelector('#mm').onclick = () => mes(-1); zona.querySelector('#mp').onclick = () => mes(1)
+    zona.querySelector('#anim').onclick = () => {
+      if (anim) return para()
+      zona.querySelector('#anim').innerHTML = '⏸ ' + esc(T('Parar'))
+      let t0 = null; const paso = t => { if (!svg.isConnected) { anim = 0; return } if (t0 != null) { th += (t - t0) / 1000 * (2 * Math.PI / 12); pinta(); avisa(est()) } t0 = t; anim = requestAnimationFrame(paso) }   /* si se sale del juego, la animación se para */
+      anim = requestAnimationFrame(paso)
+    }
+    pinta(); avisa(est()); return { est }
+  },
+  retos: [
+    { t: 'Mueve la hora en el globo pequeño hasta que en España sea de noche.', cumple: e => e.hora < 6 || e.hora >= 20,
+      bien: 'En España es de noche porque nuestra cara de la Tierra mira al lado contrario del Sol. La Tierra da una vuelta sobre sí misma cada 24 horas: es el movimiento de rotación.' },
+    { t: 'Ahora haz que en España sea mediodía, cuando el Sol está más alto.', cumple: e => Math.abs(e.hora - 12) <= .75,
+      bien: 'Al mediodía España mira de frente al Sol: está en lo más alto del cielo y las sombras son las más cortas del día.' },
+    { t: 'Arrastra la Tierra por su órbita hasta el comienzo del verano en el hemisferio norte.', cumple: e => distDia(e.dia, 172) <= 7,
+      bien: 'Hacia el 21 de junio el polo norte se inclina hacia el Sol: en el hemisferio norte los rayos llegan más directos y hay más horas de luz. Es el solsticio de verano, el día más largo del año.' },
+    { t: 'Busca un día en que el día y la noche duren lo mismo.', cumple: e => Math.abs(e.decl) < 1.2,
+      bien: 'En los equinoccios (hacia el 20 de marzo y el 23 de septiembre) ningún polo se inclina hacia el Sol, y en toda la Tierra el día y la noche duran casi lo mismo: unas 12 horas.' },
+    { t: 'Lleva la Tierra al día en que empieza el verano en el hemisferio sur.', cumple: e => distDia(e.dia, 355) <= 7,
+      bien: 'Hacia el 21 de diciembre es el polo sur el que se inclina hacia el Sol: en Argentina o en Australia empieza el verano, mientras en España empieza el invierno.' },
+    { t: '¿Cuánto tarda la Tierra en dar una vuelta completa alrededor del Sol?', quiz: ['24 horas', '365 días y unas 6 horas', '28 días', 'Exactamente 12 meses'], ok: 1,
+      bien: 'Tarda 365 días y unas 6 horas: es el movimiento de traslación. Como el calendario tiene 365 días, cada cuatro años esas 6 horas suman un día (6 × 4 = 24) y se añade el 29 de febrero: es el año bisiesto.' },
+    { t: 'A principios de enero la Tierra está un poco más cerca del Sol que en julio. Entonces, ¿por qué en España hace frío en enero?', quiz: ['Porque en invierno el Sol brilla menos', 'Por la inclinación de la Tierra: los rayos llegan más inclinados y hay menos horas de luz', 'Porque la Luna tapa una parte del Sol'], ok: 1,
+      bien: 'Las estaciones no se deben a la distancia al Sol, sino a la inclinación del eje de la Tierra. En invierno los rayos llegan más inclinados, reparten su calor en más superficie y hay menos horas de luz.' }
+  ]
+})
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=31" defer></script>
+</body>
+</html>

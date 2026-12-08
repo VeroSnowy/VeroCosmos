@@ -43,13 +43,20 @@
     'orbitas': sv('<circle cx="12" cy="12" r="3.3"/><ellipse cx="12" cy="12" rx="9.5" ry="4.6" transform="rotate(-24 12 12)"/><circle cx="19.6" cy="7.7" r="1.3" fill="currentColor"/>'),
     'distancias': sv('<circle cx="4.5" cy="12" r="2.2"/><circle cx="11" cy="12" r="1.5"/><circle cx="16" cy="12" r=".9" fill="currentColor"/><path d="M19 9l3 3-3 3"/>'),
     'parejas': sv('<rect x="3" y="6" width="10" height="14" rx="2"/><path d="M11 4.6A2 2 0 0 1 13 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/><path d="m8 10.5.7 1.4 1.5.2-1.1 1 .3 1.5L8 13.9l-1.4.7.3-1.5-1.1-1 1.5-.2z"/>'),
-    'puzle': sv('<path d="M5 4h4.5a2 2 0 1 1 4 0H18v4.5a2 2 0 1 1 0 4V17h-4.5a2 2 0 1 0-4 0H5v-4.5a2 2 0 1 0 0-4z"/>')
+    'puzle': sv('<path d="M5 4h4.5a2 2 0 1 1 4 0H18v4.5a2 2 0 1 1 0 4V17h-4.5a2 2 0 1 0-4 0H5v-4.5a2 2 0 1 0 0-4z"/>'),
+    'sistema-solar': sv('<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.5"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/><circle cx="5.3" cy="15.3" r="1.1" fill="currentColor"/>'),
+    'fases-luna': sv('<path d="M14.5 4a8 8 0 1 0 5.5 13.6A7 7 0 0 1 14.5 4z"/><circle cx="5" cy="5" r=".7" fill="currentColor"/><circle cx="19.5" cy="8" r=".6" fill="currentColor"/>'),
+    'linea-tiempo': sv('<path d="M3 12h18"/><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/><path d="M6 8V5M12 8V4M18 8V6M6 16v3M12 16v2M18 16v3"/>'),
+    'clasifica': sv('<rect x="3" y="12" width="5" height="8" rx="1"/><rect x="9.5" y="12" width="5" height="8" rx="1"/><rect x="16" y="12" width="5" height="8" rx="1"/><path d="M12 3v6M9.5 6.5 12 9l2.5-2.5"/>'),
+    'estaciones': sv('<circle cx="7" cy="12" r="3"/><path d="M7 5.5v1.5M7 17v1.5M1.8 12h1.5M10.7 12h1.5"/><circle cx="17.5" cy="12" r="3.6"/><path d="M16 7.5l3 9"/>'),
+    'eclipses': sv('<circle cx="10" cy="12" r="6.5"/><circle cx="14.5" cy="12" r="5" fill="currentColor" opacity=".35"/>')
   }
   /* color de cada juego: tonos pastel que casan con el azul noche de la web */
   /* se sube con cada cambio de los juegos: los enlaces llevan ?v= para que el navegador no use una versión vieja */
-  const VERSION = 39
+  const VERSION = 40
   const COLOR = { 'que-objeto': ['#b48cff', '#ff9ec4'], 'verdadero': ['#5fd3c6', '#8ab4ff'], 'donde-esta': ['#f8d874', '#ff9a6b'], 'orbitas': ['#6fc3ff', '#9a8cff'],
-    'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'] }
+    'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'],
+    'sistema-solar': ['#ffc46b', '#8ab4ff'], 'fases-luna': ['#c9cfee', '#9a8cff'], 'linea-tiempo': ['#ff9a6b', '#f8d874'], 'clasifica': ['#7be0a6', '#f8d874'], 'estaciones': ['#6fc3ff', '#7be0a6'], 'eclipses': ['#ffb3cc', '#b48cff'] }
   const colores = id => { const c = COLOR[id] || COLOR.portada; return `--a:${c[0]};--b:${c[1]}` }
   function tema(id) { const c = COLOR[id] || COLOR.portada; document.documentElement.style.setProperty('--a', c[0]); document.documentElement.style.setProperty('--b', c[1]); document.documentElement.dataset.juego = id }
 
@@ -142,12 +149,19 @@
     : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
   const pintaSon = b => { b.innerHTML = ICO_SON(sonOn); b.classList.toggle('mudo', !sonOn); b.setAttribute('aria-pressed', String(!sonOn)); const t = T(sonOn ? 'Silenciar los sonidos' : 'Activar los sonidos'); b.title = t; b.setAttribute('aria-label', t) }
 
+  /* ordenados por temas: el universo y el sistema solar, la Tierra y la Luna, la exploración del espacio y el futuro de la Tierra; al final, los de memoria e ingenio */
   const JUEGOS = [
     ['que-objeto', '¿Qué objeto es?', 'Te enseño una foto del Atlas y adivinas qué es: ¿estrella, planeta, galaxia, nebulosa…?', ['Multijugador', 'Modo clase', '2 niveles']],
     ['verdadero', '¿Verdadero o falso?', 'Te cuento algo sobre un objeto del cielo. ¿Es verdad o me lo estoy inventando?', ['Multijugador', 'Modo clase']],
     ['donde-esta', '¿En qué constelación está?', 'Cada objeto del Atlas está en una constelación. ¿Sabes en cuál?', ['Multijugador', 'Modo clase']],
-    ['orbitas', 'Satélites y órbitas', 'La Estación Espacial, el GPS, Meteosat… ¿a qué altura da vueltas cada uno?', ['Multijugador', 'Modo clase']],
+    ['sistema-solar', 'Ordena el sistema solar', 'Coloca los planetas por su distancia al Sol o por su tamaño.', ['2 modos']],
     ['distancias', 'Del más cercano al más lejano', 'Ordena los objetos según lo lejos que están de nosotros. ¡Hay sorpresas!', ['Para jugar solo/a']],
+    ['estaciones', 'Día, noche y estaciones', 'Gira la Tierra y muévela alrededor del Sol para entender el día, la noche y las estaciones.', ['Simulador']],
+    ['fases-luna', 'Las fases de la Luna', 'Ordena las fases de la Luna, noche tras noche.', ['2 niveles']],
+    ['eclipses', 'Eclipses y mareas', 'Mueve la Luna para ver sus fases, provocar eclipses y descubrir las mareas.', ['Simulador']],
+    ['orbitas', 'Satélites y órbitas', 'La Estación Espacial, el GPS, Meteosat… ¿a qué altura da vueltas cada uno?', ['Multijugador', 'Modo clase']],
+    ['linea-tiempo', 'Línea del tiempo espacial', 'Del Sputnik a Perseverance: ordena los grandes momentos de la exploración del espacio.', ['2 niveles']],
+    ['clasifica', '¿Dónde va cada uno?', 'Lleva cada tarjeta a su caja: astros, contaminación y cambio climático.', ['3 retos']],
     ['parejas', 'Parejas', 'Da la vuelta a las cartas y empareja cada foto con su nombre.', ['3 tamaños']],
     ['puzle', 'Puzle', 'Recompón las fotos del Atlas pieza a pieza.', ['3 tamaños']]
   ]

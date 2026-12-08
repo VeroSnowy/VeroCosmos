@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Dónde va cada uno? · Vero Cosmos</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=1"></script>
+<script src="/static/vc-i18n.js?v=81"></script>
+<link rel="stylesheet" href="comun.css?v=45">
+<style>
+.cajas{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gap);min-height:0}
+.caja{display:flex;flex-direction:column;gap:8px;min-height:0;border:1.5px dashed color-mix(in srgb,var(--a) 40%,#343d63);border-radius:14px;padding:10px;background:#0b1025b3;transition:border-color .2s,background .2s,box-shadow .2s;cursor:pointer}
+.caja h3{margin:0;font:400 clamp(15px,2.3vh,19px)/1.2 var(--serif);color:#fff}
+.caja small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.caja .dentro{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:40px;flex:1 1 auto;overflow:auto}
+.caja.lista{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,#0b1025)}
+.caja.sobre{border-style:solid;border-color:var(--y);box-shadow:0 0 0 3px #f8d87422}
+.bandeja{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:46px}
+.tc{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#141d3d,#0f1631);color:var(--fg);font:400 clamp(13.5px,1.9vh,15.5px)/1.25 system-ui,sans-serif;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,transform .2s,box-shadow .2s,opacity .2s}
+.tc img{width:32px;height:32px;flex:none;object-fit:contain;pointer-events:none}
+.tc .ic{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--a) 18%,#0b1025);color:var(--a);font:700 15px system-ui;pointer-events:none}
+.tc:hover,.tc:focus-visible{border-color:var(--a);outline:none}
+.tc.sel{border-color:var(--y);box-shadow:0 0 0 3px #f8d87433;transform:translateY(-2px)}
+.tc.vuela{position:fixed;z-index:60;pointer-events:none;box-shadow:0 18px 40px #000c;transform:scale(1.05) rotate(-2deg)}
+.tc.hueco{opacity:.35}
+.hecho .tc{cursor:default}
+.tc.ok{border-color:var(--ok);background:linear-gradient(120deg,#123a2c,#0f2a22)}
+.tc.ko{border-color:var(--ko);background:linear-gradient(120deg,#3a1624,#2a1020)}
+.tc.ok::after{content:"✓";color:var(--ok);font-weight:700;margin-left:4px}.tc.ko::after{content:"✗";color:var(--ko);font-weight:700;margin-left:4px}
+.ayuda{color:var(--mut);font-size:13.5px;margin:-4px 0 0}
+.cla-portada{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px;align-content:center;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
+.cla-portada div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1.5px dashed color-mix(in srgb,var(--a) 40%,#343d63);border-radius:14px;background:#070a18b3;text-align:center}
+.cla-portada img{width:min(70px,70%);height:auto}
+.cla-portada b{font:400 14px var(--serif);color:#fff}
+.cla-portada span{font-size:11.5px;color:var(--mut)}
+@media (max-width:720px){.caja{padding:8px}.caja small{display:none}.tc{padding:6px 10px 6px 6px;font-size:13px}.tc img,.tc .ic{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-no-i18n></div>
+<script src="i18n.js?v=3"></script>
+<script src="comun.js?v=40"></script>
+<script src="dibujos.js?v=2"></script>
+<script>
+/* «¿Dónde va cada uno?»: llevar cada tarjeta a su caja. Tres retos: astros, tipos de contaminación y ¿paliar o prevenir? */
+const { $, $$, esc, mezcla, vero, barra, MEDALLA, marca, T } = VJ
+const app = $('#app'), N = 4
+VJ.cielo(); VJ.tema('clasifica')
+const RETOS = {
+  astros: {
+    t: 'Astros', d: '¿Estrella, planeta, planeta enano, satélite, cometa o asteroide?',
+    cajas: {
+      estrella: ['Estrella', 'Produce su propia luz y calor.'], planeta: ['Planeta', 'Gira alrededor de una estrella y no tiene luz propia.'],
+      enano: ['Planeta enano', 'Como un planeta, pero más pequeño y sin su órbita despejada.'], satelite: ['Satélite', 'Gira alrededor de un planeta.'],
+      cometa: ['Cometa', 'Hielo y polvo: cerca del Sol le sale una cola.'], asteroide: ['Asteroide', 'Una roca que gira alrededor del Sol.']
+    },
+    items: [
+      ['sol', 'el Sol', 'estrella', 'Es una estrella: una enorme esfera de gas que produce luz y calor. Es la más cercana a nosotros.', 'sol'],
+      ['sirio', 'Sirio', 'estrella', 'Es la estrella más brillante del cielo nocturno.'],
+      ['betelgeuse', 'Betelgeuse', 'estrella', 'Es una estrella supergigante roja: el hombro de Orión.'],
+      ['polar', 'la Estrella Polar', 'estrella', 'Es una estrella que casi no se mueve en el cielo: señala el norte.'],
+      ['tierra', 'la Tierra', 'planeta', 'Es el tercer planeta desde el Sol: nuestro planeta.', 'tierra'],
+      ['marte', 'Marte', 'planeta', 'Es el cuarto planeta desde el Sol: el planeta rojo.', 'marte'],
+      ['jupiter', 'Júpiter', 'planeta', 'Es el planeta más grande del sistema solar.', 'jupiter'],
+      ['saturno', 'Saturno', 'planeta', 'Es un planeta gigante con anillos de hielo y roca.', 'saturno'],
+      ['venus', 'Venus', 'planeta', 'Es el segundo planeta desde el Sol, y el más caliente.', 'venus'],
+      ['neptuno', 'Neptuno', 'planeta', 'Es el planeta más lejano del Sol.', 'neptuno'],
+      ['pluton', 'Plutón', 'enano', 'Fue planeta hasta 2006: ahora es un planeta enano porque comparte su zona con muchos otros cuerpos helados.'],
+      ['ceres', 'Ceres', 'enano', 'Es el planeta enano más cercano: está en el cinturón de asteroides, entre Marte y Júpiter.'],
+      ['eris', 'Eris', 'enano', 'Es un planeta enano helado, más allá de Neptuno, casi tan grande como Plutón.'],
+      ['luna', 'la Luna', 'satelite', 'Es el satélite de la Tierra: gira a nuestro alrededor.', 'fase-4'],
+      ['fobos', 'Fobos', 'satelite', 'Es una de las dos lunas de Marte, pequeña y con forma de patata.'],
+      ['titan', 'Titán', 'satelite', 'Es la mayor luna de Saturno, con lagos de metano.'],
+      ['ganimedes', 'Ganímedes', 'satelite', 'Es una luna de Júpiter: el satélite más grande del sistema solar.'],
+      ['halley', 'el cometa Halley', 'cometa', 'Es un cometa que vuelve cerca del Sol cada 76 años; la próxima vez, en 2061.'],
+      ['halebopp', 'el cometa Hale-Bopp', 'cometa', 'Es un cometa muy brillante que se vio a simple vista en 1997.'],
+      ['vesta', 'Vesta', 'asteroide', 'Es uno de los asteroides más grandes del cinturón de asteroides.'],
+      ['bennu', 'Bennu', 'asteroide', 'Es un asteroide del que una nave trajo muestras a la Tierra en 2023.'],
+      ['dimorphos', 'Dimorphos', 'asteroide', 'Es el asteroide que la nave DART desvió de su órbita en 2022, chocando contra él.']
+    ]
+  },
+  contaminacion: {
+    t: 'Contaminación', d: '¿Atmosférica, acústica o lumínica?',
+    cajas: { atmosferica: ['Atmosférica', 'Gases y humo que ensucian el aire.'], acustica: ['Acústica', 'Ruido tan fuerte o constante que molesta y hace daño.'], luminica: ['Lumínica', 'Luz artificial que se escapa al cielo de noche.'] },
+    items: [
+      ['humo', 'El humo de las chimeneas de una fábrica', 'atmosferica', 'Echa al aire que respiramos gases y partículas.'],
+      ['escape', 'Los gases del tubo de escape de los coches', 'atmosferica', 'Los motores queman gasolina o gasóleo y echan gases contaminantes.'],
+      ['quemar', 'Quemar rastrojos o basura al aire libre', 'atmosferica', 'El humo lleva partículas y gases que ensucian el aire.'],
+      ['caldera', 'Las calefacciones de carbón o gasóleo', 'atmosferica', 'Al quemar el combustible sueltan humo y gases.'],
+      ['claxon', 'Los cláxones de un atasco', 'acustica', 'El ruido constante del tráfico molesta y afecta a la salud.'],
+      ['martillo', 'Un martillo neumático en una obra', 'acustica', 'Hace un ruido tan fuerte que puede dañar el oído.'],
+      ['musica', 'Música altísima de madrugada', 'acustica', 'El ruido de noche no deja descansar a los vecinos.'],
+      ['aviones', 'Aviones despegando cerca de las casas', 'acustica', 'Su ruido se oye a mucha distancia.'],
+      ['farolas', 'Farolas que iluminan hacia el cielo', 'luminica', 'La luz que sube no ilumina la calle y apaga las estrellas.'],
+      ['carteles', 'Carteles luminosos encendidos toda la noche', 'luminica', 'Gastan energía y llenan el cielo de luz cuando nadie los mira.'],
+      ['focos', 'Focos que apuntan hacia arriba en un monumento', 'luminica', 'Gran parte de su luz se escapa al cielo.'],
+      ['oficinas', 'Edificios con las luces encendidas sin nadie dentro', 'luminica', 'Malgastan energía y aclaran el cielo de noche.']
+    ],
+    nota: 'La contaminación lumínica es la que no nos deja ver las estrellas. En «Lugar para observar» te digo lo oscuro que es el cielo de tu zona.'
+  },
+  clima: {
+    t: '¿Paliar o prevenir?', d: 'Acciones contra el cambio climático.',
+    cajas: { paliar: ['Paliar', 'Reducir los gases que calientan el planeta.'], prevenir: ['Prevenir', 'Prepararnos para las consecuencias del cambio climático.'] },
+    items: [
+      ['bici', 'Ir al cole andando o en bici', 'paliar', 'Sin coche no se quema combustible ni se echan gases.'],
+      ['bus', 'Usar el autobús, el metro o el tren', 'paliar', 'Un autobús lleno contamina mucho menos que muchos coches.'],
+      ['placas', 'Poner placas solares', 'paliar', 'La energía del Sol es renovable y no echa gases.'],
+      ['apagar', 'Apagar las luces que no usamos', 'paliar', 'Ahorrar energía es echar menos gases.'],
+      ['electrico', 'Cambiar los coches de gasolina por eléctricos', 'paliar', 'No echan gases por el tubo de escape.'],
+      ['bajar', 'Bajar un poco la calefacción en invierno', 'paliar', 'Así se gasta menos energía.'],
+      ['diques', 'Construir diques que protejan la costa de la subida del mar', 'prevenir', 'Así el mar no inunda las ciudades de la costa.'],
+      ['seguros', 'Construir casas y puentes más seguros ante las tormentas', 'prevenir', 'Aguantan mejor las lluvias y los vientos fuertes.'],
+      ['depurar', 'Depurar el agua para reutilizarla en las sequías', 'prevenir', 'Si llueve menos, el agua reutilizada ayuda a no quedarnos sin ella.'],
+      ['rios', 'Restaurar ríos y humedales para frenar las inundaciones', 'prevenir', 'La vegetación de las orillas frena el agua de las crecidas.'],
+      ['avisos', 'Avisar a la gente cuando llega una ola de calor', 'prevenir', 'Así las personas pueden protegerse a tiempo.'],
+      ['montes', 'Limpiar los montes para evitar grandes incendios', 'prevenir', 'Con las sequías, los montes arden con más facilidad.']
+    ],
+    nota: 'Paliar es atacar la causa: echar menos gases de efecto invernadero. Prevenir es protegernos de lo que ya está pasando: más sequías, inundaciones y olas de calor.'
+  }
+}
+let reto = 'astros', st = null
+try { const g = sessionStorage.getItem('vj-clasifica'); if (RETOS[g]) reto = g } catch (e) { }
+
+function ronda0() {
+  const R = RETOS[reto], ks = Object.keys(R.cajas)
+  /* en astros, tres cajas al azar con dos tarjetas cada una; en los otros, todas las cajas y seis tarjetas repartidas */
+  const cajas = ks.length > 3 ? mezcla(ks).slice(0, 3) : ks
+  const porCaja = Math.floor(6 / cajas.length), items = []
+  cajas.forEach(c => items.push(...mezcla(R.items.filter(i => i[2] === c)).slice(0, porCaja)))
+  return { cajas, items: mezcla(items) }
+}
+const tarjetaHtml = it => `<button class="tc" data-id="${it[0]}" type="button">${it[4] ? `<img src="img/modelos/${it[4]}.webp" alt="">` : '<span class="ic" aria-hidden="true">✦</span>'}<span>${esc(T(it[1]))}</span></button>`
+
+function inicio() {
+  st = null
+  const vis = `<div class="cla-portada">${[['img/modelos/sol.webp', 'Estrella'], ['img/modelos/saturno.webp', 'Planeta'], ['img/modelos/fase-4.webp', 'Satélite']].map(([s, t]) => `<div><img src="${s}" alt=""><b>${esc(T(t))}</b><span>${esc(T(RETOS.astros.cajas[{ Estrella: 'estrella', Planeta: 'planeta', 'Satélite': 'satelite' }[t]][1]))}</span></div>`).join('')}</div>`
+  app.innerHTML = barra(T('Juegos interestelares'), T('¿Dónde va cada uno?'), '') + VJ.introPantalla({ vis, vero: vero('saluda', T('<b class="t">¡Ayúdame a ordenar!</b>Tengo un montón de tarjetas mezcladas. Llévalas cada una a su caja: astros del cielo, tipos de contaminación y formas de luchar contra el cambio climático.')), der:
+    `<div class="niveles">${Object.keys(RETOS).map(k => { const m = marca.get('clasifica:' + k + ':' + N * 6); return `<button class="btn nivel${k === reto ? ' on' : ''}" data-n="${k}"><b>${T(RETOS[k].t)}</b><span class="mut">${T(RETOS[k].d)}</span>${m != null ? `<span class="marca">${T('Tu mejor marca: {0} de {1}', m, N * 6)} ${(MEDALLA(m / (N * 6)) || [, ''])[1]}</span>` : ''}</button>` }).join('')}</div>` +
+    VJ.pasos(['Elige el reto: astros, contaminación o ¿paliar o prevenir?', 'Toca una tarjeta y luego su caja, o arrástrala hasta ella.', 'Cuando estén todas, pulsa «Comprobar» y te explico las que fallen.']) +
+    `<div class="pie"><span class="modos"><button class="btn pri empezar" id="empezar">${T('Empezar · {0} rondas', N)}</button></span></div>` })
+  $$('[data-n]', app).forEach(b => b.onclick = () => { reto = b.dataset.n; try { sessionStorage.setItem('vj-clasifica', reto) } catch (e) { } $$('[data-n]', app).forEach(x => x.classList.toggle('on', x === b)); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso') })
+  $('#empezar').onclick = () => { st = { i: 0, ok: 0, hist: [] }; ronda() }
+}
+
+function ronda() {
+  const R = RETOS[reto], { cajas, items } = ronda0(), item = id => items.find(x => x[0] === id)
+  st.hecho = false; st.sel = null; app.classList.remove('hecho')
+  app.innerHTML = barra(T('Ronda {0} de {1}', st.i + 1, N), T('¿Dónde va cada uno?'), `<span class="chip">${T('Aciertos')} <b>${st.ok}</b></span><button class="btn peq" id="salir">${T('Salir')}</button>`) +
+    `<div class="bar"><i style="width:${st.i / N * 100}%"></i></div>
+    <p class="preg">${T('¿Dónde va cada uno?')} <span class="mut" style="font-size:.75em">· ${esc(T(R.t))}</span></p>
+    <p class="ayuda">${T('Toca una tarjeta y luego su caja, o arrástrala hasta ella. Si te equivocas, tócala otra vez para moverla.')}</p>
+    <div class="cajas llena" style="--n:${cajas.length}">${cajas.map(c => `<div class="caja" data-c="${c}" role="button" tabindex="0" aria-label="${esc(T(R.cajas[c][0]))}"><h3>${esc(T(R.cajas[c][0]))}</h3><small>${esc(T(R.cajas[c][1]))}</small><div class="dentro"></div></div>`).join('')}</div>
+    <div class="bandeja" id="bandeja">${items.map(tarjetaHtml).join('')}</div>
+    <div class="sigue"><button class="btn pri" id="comp" disabled>${T('Comprobar')}</button></div><div id="expl"></div>`
+  const band = $('#bandeja'), comp = $('#comp')
+  const listo = () => { comp.disabled = band.children.length > 0; $$('.caja', app).forEach(c => c.classList.toggle('lista', !!st.sel)) }
+  const coloca = (tc, caja) => { (caja ? caja.querySelector('.dentro') : band).append(tc); tc.classList.remove('sel'); st.sel = null; listo() }
+  const elige = tc => { if (st.hecho) return; if (st.sel === tc) { tc.classList.remove('sel'); st.sel = null } else { if (st.sel) st.sel.classList.remove('sel'); st.sel = tc; tc.classList.add('sel') } listo() }
+  /* tocar una caja con una tarjeta elegida la mete dentro; tocar una tarjeta ya metida la vuelve a elegir para moverla */
+  $$('.caja', app).forEach(c => {
+    c.addEventListener('click', e => { if (st.hecho || e.target.closest('.tc')) return; if (st.sel) coloca(st.sel, c) })
+    c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && st.sel && !st.hecho) { e.preventDefault(); coloca(st.sel, c) } })
+  })
+  st.coloca = coloca; st.elige = elige
+  $('#salir').onclick = () => { if (confirm(T('¿Salir de la partida?'))) inicio() }
+  comp.onclick = () => {
+    st.hecho = true; $('.app').classList.add('hecho')
+    let bien = 0; const malas = []
+    $$('.caja', app).forEach(c => c.querySelectorAll('.tc').forEach(tc => { const it = item(tc.dataset.id), ok = it[2] === c.dataset.c; tc.classList.add(ok ? 'ok' : 'ko'); if (ok) bien++; else malas.push(it) }))
+    st.ok += bien; st.hist.push({ t: T('Ronda {0} de {1}', st.i + 1, N) + ' · ' + bien + '/' + items.length, ok: bien === items.length })
+    $('#cab .chip b').textContent = st.ok
+    if (bien === items.length) VJ.fiesta(comp); else VJ.falla($$('.tc.ko', app))
+    comp.parentNode.remove(); $('.ayuda') && $('.ayuda').remove()
+    const cuenta = malas.length ? malas.slice(0, 3) : [mezcla(items)[0]]
+    $('#expl').innerHTML = `<div class="expl">${vero(bien === items.length ? 'a-feliz' : 'a-triste', `<b class="t">${bien === items.length ? T('¡Perfecto! 🎉') : T('Has colocado bien {0} de {1}', bien, items.length)}</b>
+      ${cuenta.map(it => `<p style="margin:4px 0 0"><b>${esc(T(it[1]))}</b> → <b style="color:var(--a)">${esc(T(R.cajas[it[2]][0]))}</b>. ${esc(T(it[3]))}</p>`).join('')}${R.nota && (malas.length === 0 || Math.random() < .4) ? `<p class="mut" style="font-size:14px;margin:6px 0 0">${esc(T(R.nota))}</p>` : ''}`)}
+      <div class="sigue"><button class="btn pri" id="sig">${T(st.i + 1 < N ? 'Siguiente' : 'Ver el resultado')}</button></div></div>`
+    $('#sig').onclick = () => { st.i++; st.i < N ? ronda() : fin() }
+    try { $('#sig').focus({ preventScroll: true }) } catch (e) { }
+  }
+  window.scrollTo(0, 0)
+}
+
+/* arrastrar (una sola vez para toda la partida): la tarjeta sigue al dedo y se suelta sobre una caja o en la bandeja */
+let ar = null
+app.addEventListener('pointerdown', e => {
+  const tc = e.target.closest('.tc'); if (!tc || !st || st.hecho || e.button > 0) return
+  ar = { tc, x0: e.clientX, y0: e.clientY, mov: false, fant: null }
+})
+addEventListener('pointermove', e => {
+  if (!ar) return
+  if (!ar.mov) { if (Math.hypot(e.clientX - ar.x0, e.clientY - ar.y0) < 8) return
+    ar.mov = true; const r = ar.tc.getBoundingClientRect(); ar.dx = ar.x0 - r.left; ar.dy = ar.y0 - r.top
+    ar.fant = ar.tc.cloneNode(true); ar.fant.classList.add('vuela'); ar.fant.classList.remove('sel'); ar.fant.style.width = r.width + 'px'; document.body.append(ar.fant); ar.tc.classList.add('hueco') }
+  ar.fant.style.left = (e.clientX - ar.dx) + 'px'; ar.fant.style.top = (e.clientY - ar.dy) + 'px'
+  $$('.caja', app).forEach(c => c.classList.remove('sobre')); const d = document.elementFromPoint(e.clientX, e.clientY), c = d && d.closest && d.closest('.caja'); if (c) c.classList.add('sobre')
+})
+addEventListener('pointerup', e => {
+  if (!ar) return
+  const a = ar; ar = null
+  if (!a.mov) { st.elige(a.tc); return }
+  a.fant.remove(); a.tc.classList.remove('hueco'); $$('.caja', app).forEach(c => c.classList.remove('sobre'))
+  const d = document.elementFromPoint(e.clientX, e.clientY), c = d && d.closest && d.closest('.caja'), b = d && d.closest && d.closest('#bandeja')
+  if (c) st.coloca(a.tc, c); else if (b) st.coloca(a.tc, null)
+})
+addEventListener('pointercancel', () => { if (ar && ar.fant) { ar.fant.remove(); ar.tc.classList.remove('hueco') } ar = null })
+/* con el teclado: Intro en una tarjeta la elige; Intro en una caja la mete */
+app.addEventListener('keydown', e => { const tc = e.target.closest && e.target.closest('.tc'); if (tc && st && !st.hecho && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); st.elige(tc) } })
+
+function fin() {
+  const tot = N * 6, p = st.ok / tot, m = MEDALLA(p); marca.pon('clasifica:' + reto + ':' + N * 6, st.ok)   /* la clave lleva el total de tarjetas: así la portada calcula bien la medalla */
+  app.innerHTML = barra(T(RETOS[reto].t), T('¿Dónde va cada uno?'), '') + VJ.pantallaFin({
+    id: 'clasifica', img: m ? VJ.CELEBRA : VJ.VERO(p >= .5 ? 'saluda' : 'g-piensa'), etq: T('Tarjetas bien colocadas'),
+    med: m ? VJ.medImg(m[0], 'med-g') : '', grande: T('{0} de {1}', st.ok, tot),
+    msg: m ? T('¡{0}!', T('Medalla de ' + m[0])) : T('Sigue practicando: cada respuesta que fallas te enseña algo nuevo.'),
+    repaso: st.hist, botones: '<button class="btn pri" id="otra">' + T('Otra partida') + '</button><button class="btn" id="vol">' + T('Cambiar de reto') + '</button>' })
+  $('#otra').onclick = () => { st = { i: 0, ok: 0, hist: [] }; ronda() }; $('#vol').onclick = inicio
+  if (m) setTimeout(() => VJ.fiesta($('.fin .grande'), true), 250)
+}
+inicio()
+</script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=31" defer></script>
+</body>
+</html>
