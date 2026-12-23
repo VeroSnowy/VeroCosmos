@@ -491,6 +491,48 @@
   estrellas(); addEventListener('resize', estrellas)
   $$('#sn img').forEach(g => { if (g.complete) return; g.style.visibility = 'hidden'; const ver = () => { g.style.visibility = ''; if (!QUIETO && g.animate && !(window.ecEntrada && ecEntrada.telon)) g.animate([{ opacity: 0 }, {}], 400) }; g.addEventListener('load', ver); g.addEventListener('error', () => { g.style.display = 'none' }) })
 
+  /* ===== 12. VERO en la colina: discreta, está ahí y habla si se la toca; completa, además saluda una vez por sesión y señala la regla de seguridad ===== */
+  {
+    const V = {
+      es: ['Vero mira el eclipse. Pulsa para que te cuente algo', ['Aquí la Luna lo tapa entero: por eso miro sin gafas. Si asoma un trocito de Sol, ¡gafas siempre!', 'Fíjate en el horizonte: durante la totalidad parece que atardece por todos lados.', 'Estoy guardando sitio en primera fila. ¿Te vienes?']],
+      en: ['Vero is watching the eclipse. Press to hear something from her', ['Here the Sun is fully covered, so no glasses. If any bit of it shows, always wear them!', 'Look at the horizon: during totality it seems like sunset in every direction.', 'I’m saving a spot in the front row. Are you coming?']],
+      fr: ['Vero regarde l’éclipse. Appuyez pour qu’elle vous raconte quelque chose', ['Ici, il est entièrement caché : je regarde sans lunettes. S’il en reste un bout, toujours avec !', 'Regardez l’horizon : pendant la totalité, on dirait un coucher de soleil tout autour de vous.', 'Je garde une place au premier rang. Vous venez ?']]
+    }[LANG]
+    const modo = () => { try { const v = localStorage.getItem('vc-vero'); return v === 'off' || v === 'full' ? v : 'on' } catch (e) { return 'on' } }
+    let b = null, g = null, s = null, i = 0, t = 0
+    const calla = () => { clearTimeout(t); if (g) g.classList.remove('on') }
+    const habla = () => {
+      g.style.width = ''; g.textContent = tipo(V[1][i++ % V[1].length])
+      /* el globo se ajusta al renglón más largo */
+      const r = document.createRange(), cs = getComputedStyle(g); r.selectNodeContents(g)
+      g.style.width = Math.ceil(Math.max(...[...r.getClientRects()].map(x => x.width)) + parseFloat(cs.paddingLeft) * 2 + 3) + 'px'
+      g.classList.add('on'); clearTimeout(t); t = setTimeout(calla, 9000) }
+    const pon = () => {
+      const m = modo()
+      if (m !== 'off' && !b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 've en'; b.setAttribute('aria-label', V[0]); b.innerHTML = '<img src="/static/eclipse/vero.webp" width="174" height="364" alt="" decoding="async">'
+        g = document.createElement('div'); g.className = 'veb'; g.setAttribute('role', 'status')
+        $('.hero .hor').after(b, g); b.addEventListener('click', habla)
+        document.addEventListener('click', e => { if (!b.contains(e.target) && !g.contains(e.target)) calla() })
+      }
+      if (m === 'full' && !s) { s = new Image(); s.className = 'ves'; s.alt = ''; s.loading = 'lazy'; s.decoding = 'async'; s.src = '/static/vero/g-senala.webp'; $('.segura .regla').append(s) }
+      if (s) s.hidden = m !== 'full'
+      if (m === 'off') calla()
+    }
+    pon()
+    /* si se cambia el modo en Ajustes, se nota al momento */
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#vc-aj')) setTimeout(pon, 0) })
+    const saluda = n => {
+      let ya = 1; try { ya = sessionStorage.getItem('ec-vero') } catch (e) { }
+      if (ya || modo() !== 'full' || !b) return
+      if (window.ecEntrada && ecEntrada.telon || document.hidden || document.getElementById('vc-peek') || document.querySelector('#vc-vero .vv-b.on')) { if (n) setTimeout(saluda, 1500, n - 1); return }
+      if (scrollY > innerHeight * .4) return
+      try { sessionStorage.setItem('ec-vero', '1') } catch (e) { }
+      habla()
+    }
+    setTimeout(saluda, 3500, 12)
+  }
+
   /* ===== 11. ENTRADA (segunda parte; la primera, en el <head>) ===== */
   /* desde el Sol negro del centro de la pantalla: crece hasta su sitio, sube el horizonte y salen estrellas, contador y textos */
   ;(async () => {

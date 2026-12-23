@@ -1139,10 +1139,12 @@ fc.addEventListener('click',ir);ml.addEventListener('click',ir);
 /* Entrada a la pagina del eclipse de 2027 desde la portada (2,9 s): el Sol se pone, la Luna lo tapa, perlas de Baily, anillo de
    diamante, corona, y la oscuridad se traga las tarjetas. Ultimo fotograma = primer fotograma de la pagina del eclipse: fondo #02030a,
    corona.webp de lado 6.4R, disco #000 de radio R=min(24vw,21vh) con luna.webp al .55 y el anillo; se avisa con sessionStorage['vc-eclipse-entra'].
+   Para que no haya corte, la pagina del eclipse se carga debajo, en un marco de la ventana de arriba, y toma el relevo sin cambiar
+   de pagina (marco, entrega): la direccion cambia con pushState y «atras» la quita. Si no llega a tiempo, se navega como siempre.
    Otro clic o Esc la salta; sin animaciones (sistema o ajustes) se navega sin mas; al volver atras la portada queda intacta.
    Si las imagenes no llegan a tiempo, quedan los degradados de debajo. */
 {
-const T=2900;let run=null,esp=null;const hechas=new Set(),IMG={};
+const T=2900,RELEVO=2440;let run=null,esp=null;const hechas=new Set(),IMG={};
 const topW=()=>{try{void top.document.body;return top}catch(e){return window}};
 const quieto=()=>!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ahorro=()=>{const c=navigator.connection;return!!c&&(c.saveData||/2g/.test(c.effectiveType||''))};
@@ -1166,18 +1168,70 @@ if($('featured-eclipse-link')&&!quieto()&&!ahorro()){
   document.readyState==='complete'?ya():addEventListener('load',ya);
 }
 function nav(u){const w=topW();try{w.location.href=u}catch(e){location.href=u}}
-function limpia(){
-  esp=null;if(!run)return;try{vcEclipseSon.para()}catch(e){}const r=run;run=null;r.tm.forEach(clearTimeout);cancelAnimationFrame(r.raf);r.an.forEach(a=>{try{a.cancel()}catch(e){}});
+/* ---- el marco con la pagina del eclipse ---- */
+let puesto=null;
+function marco(u){
+  try{
+    const w=topW();if(w===window||!w.history.pushState||new URL(u,w.location.href).origin!==w.location.origin)return null;
+    const f=w.document.createElement('iframe');f.id='vc-eclipse-marco';f.title='Eclipse de 2027';f.inert=true;f.ecSon=window.vcEclipseSon;
+    f.style.cssText='position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;border:0;display:block;z-index:10000;background:#02030a;opacity:.004;will-change:opacity;pointer-events:none';
+    f.addEventListener('load',()=>{f.cargado=true});f.src=u;w.document.body.append(f);return f;
+  }catch(e){return null}
+}
+const lleno=f=>{try{const E=f.contentWindow.ecEntrada;return E?!!E.lista||(!E.telon&&!!f.cargado):!!f.cargado&&!!f.contentDocument.querySelector('.hero')}catch(e){return false}};
+/* antes del relevo, las montanas se deslizan hasta el sitio exacto que tienen en la pagina del eclipse (dibujo de 1600x300) */
+function alinea(r,hx,hw){
+  if(run!==r||r.ya)return;if(!lleno(r.f)){r.tm.push(setTimeout(()=>alinea(r,hx,hw),50));return}
+  try{
+    const e=r.f.contentDocument.querySelector('.hero .hor'),b=e.getBoundingClientRect(),c=r.f.contentWindow.getComputedStyle(e),x=(parseFloat(c.backgroundPositionX)||0)/100;
+    const k=/auto/.test(c.backgroundSize)?b.height/300:Math.max(b.width/1600,b.height/300),m=r.negro[1];
+    m.style.transformOrigin='0 100%';m.style.boxShadow='0 90px 0 #02030a';
+    r.an.push(m.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+(b.left+(b.width-1600*k)*x-hx)+'px,'+(b.bottom-innerHeight-1)+'px) scale('+1600*k/hw+')'}],{duration:600,easing:'ease-in-out',fill:'forwards'}));
+  }catch(e){}
+}
+/* con la pagina del eclipse encima, la portada deja de dibujar; al volver sigue donde estaba */
+const raf0=window.requestAnimationFrame;let cola=null;
+function entrega(r,prisa){
+  const f=r.f,w=topW(),d=w.document,g=f.contentWindow,yo=window.frameElement,alt=[];
+  f.style.pointerEvents='';f.style.opacity='1';const fun=f.animate([{opacity:.004},{opacity:1}],{duration:prisa?140:240,easing:'linear'});
+  /* la de History: la estadistica cuenta la visita desde la propia pagina, no dos veces */
+  w.History.prototype.pushState.call(w.history,{vcEclipse:1},'',r.u);
+  d.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l=>{const n=f.contentDocument.querySelector('link[rel="alternate"][hreflang="'+l.hreflang+'"]');if(n){alt.push([l,l.getAttribute('href')]);l.setAttribute('href',n.getAttribute('href'))}});
+  puesto={f,titulo:d.title,alt,yo};d.title=f.contentDocument.title;f.title=d.title;
+  try{g.ecEntrada.sigue(prisa)}catch(e){}
+  /* la portada se recoge cuando la pagina del eclipse ya la tapa del todo y ha pasado lo mas movido */
+  const tapa=()=>{cancelAnimationFrame(r.raf);f.inert=false;g.focus();setTimeout(recoge,2200)},recoge=()=>{limpia(0,true);if(!puesto)return;if(yo)yo.style.visibility='hidden';cola=[];window.requestAnimationFrame=c=>{cola.push(c);return 0}};
+  fun.finished.then(tapa,tapa);
+}
+function quita(){
+  const p=puesto;if(!p)return;puesto=null;calla();limpia();p.f.remove();if(p.yo)p.yo.style.visibility='';topW().document.title=p.titulo;p.alt.forEach(([l,h])=>l.setAttribute('href',h));
+  if(cola){const c=cola;cola=null;window.requestAnimationFrame=raf0;c.forEach(x=>raf0(x))}
+  window.focus();
+}
+try{if(top!==window)top.addEventListener('popstate',()=>{const e=/\/eclipse-2027\/?$/.test(top.location.pathname);if(puesto&&!e)quita();else if(e&&!puesto)top.location.reload()})}catch(e){}
+function limpia(ev,sigue){
+  esp=null;if(!run)return;if(!sigue)calla();const r=run;run=null;if(r.f&&(!puesto||puesto.f!==r.f))r.f.remove();r.tm.forEach(clearTimeout);cancelAnimationFrame(r.raf);r.an.forEach(a=>{try{a.cancel()}catch(e){}});
   r.el.forEach(e=>e.remove());removeEventListener('keydown',r.key,true);document.body.classList.remove('ec-on');
 }
-function fin(){
-  const r=run;if(!r||r.ya)return;r.ya=true;
-  r.el.forEach(e=>{e.style.opacity=''});r.an.forEach(a=>{try{a.finish()}catch(e){}});
+function fin(prisa){
+  const r=run;if(!r||r.ya)return;prisa=prisa===true;
+  if(r.f){
+    if(lleno(r.f)){r.ya=true;try{entrega(r,prisa);return}catch(e){}}
+    /* aun no ha cargado: la corona respira mientras llega */
+    else if(!prisa&&performance.now()<r.tope){
+      if(!r.late&&performance.now()>r.tope-2500){r.late=true;if(IMG.corona.isConnected)r.an.push(IMG.corona.animate([{opacity:1},{opacity:.8}],{duration:900,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}))}
+      r.tm.push(setTimeout(fin,30));return}
+    r.f.remove();r.f=null;
+  }
+  r.ya=true;
+  r.el.forEach(e=>{e.style.opacity=''});r.an.forEach(a=>{try{a.finish()}catch(e){try{a.cancel()}catch(e){}}});
   let ido=false;const ve=()=>{if(ido)return;ido=true;try{sessionStorage.setItem('vc-eclipse-entra',String(Date.now()))}catch(e){}nav(r.u)};
-  requestAnimationFrame(()=>requestAnimationFrame(ve));r.tm.push(setTimeout(ve,150),setTimeout(limpia,12000));
+  /* sin relevo: se apaga el horizonte antes de cambiar de pagina */
+  const neg=r.negro||[];if(neg[0]){neg[0].style.opacity=1;r.an.push(neg[0].animate([{opacity:0},{opacity:1}],200));neg[1].style.opacity=0;r.an.push(neg[1].animate([{opacity:0,transform:'none',composite:'replace'}],{duration:12000}))}
+  if(!neg[0])requestAnimationFrame(()=>requestAnimationFrame(ve));r.tm.push(setTimeout(ve,neg[0]?240:150),setTimeout(limpia,12000));
 }
 const calla=()=>{try{vcEclipseSon.para()}catch(e){}};
-function salta(){calla();fin()}
+function salta(){if(run&&run.ya)return;calla();fin(true)}
 function go(u){
   if(run){salta();return}
   if(esp){esp=null;nav(u);return}
@@ -1189,8 +1243,8 @@ function go(u){
 function escena(u){
   const pv=$('principal-view'),W=innerWidth,H=innerHeight,cx=W/2,movil=W<=700;
   /* radio y centro, medidos en la ventana de arriba (en el movil, vh no vale lo mismo aqui dentro) */
-  let R=Math.min(W*.24,H*.21),cy=H/2;
-  try{const d=topW().document,p=d.createElement('div');p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:min(24vw,21vh);height:50vh';d.body.append(p);const b=p.getBoundingClientRect();p.remove();if(b.width>20){R=b.width;cy=b.height}}catch(e){}
+  let R=Math.min(W*.24,H*.21),cy=H/2;const conM=topW()!==window;
+  if(!conM)try{const d=topW().document,p=d.createElement('div');p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:min(24vw,21vh);height:50vh';d.body.append(p);const b=p.getBoundingClientRect();p.remove();if(b.width>20){R=b.width;cy=b.height}}catch(e){}
   /* azar repetible: la escena sale siempre igual */
   let sem=20270802;const az=(a=1,b=0)=>{sem=(sem*16807)%2147483647;return b+(a-b)*(sem/2147483647)};
   const mk=(c,h)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h||'';e.setAttribute('aria-hidden','true');return e};
@@ -1230,7 +1284,7 @@ function escena(u){
   const luces=cosas.filter(c=>c.e.matches('.ft-col>a,#contacts')).map(c=>{const l=mk('ec-lz');l.style.setProperty('--lx',Math.max(0,Math.min(c.b.width,cx-c.b.left))+'px');l.style.setProperty('--ly',Math.max(0,Math.min(c.b.height,cy-c.b.top))+'px');c.e.append(l);return l});
   pv.querySelector('#sky').after(bg);document.body.append(ov);document.body.classList.add('ec-on');
   const key=ev=>{if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();salta()}};
-  run={u,an,el:[bg,ov,...luces],key,tm:[setTimeout(fin,T+1400)],ya:false,raf:0};
+  run={u,an,el:[bg,ov,...luces],key,tm:[setTimeout(fin,T+1400)],ya:false,raf:0,f:null,tope:t0+T+4000};
   addEventListener('keydown',key,true);
   ov.addEventListener('click',()=>{if(performance.now()-t0>300)salta()});
 
@@ -1280,14 +1334,17 @@ function escena(u){
   A(IMG.corona,kc,1600,860,'cubic-bezier(.2,.6,.25,1)');
   if(!lista(IMG.corona)){A(q('cor0'),kc,1600,860,'cubic-bezier(.2,.6,.25,1)');IMG.corona.addEventListener('load',()=>{if(run&&!run.ya)A(q('cor0'),[{opacity:1},{opacity:0}],0,300)},{once:true})}
   A(IMG.luna,[{opacity:0},{opacity:.55}],1800,640);
-  A(q('crep'),[{opacity:0},{opacity:.85,offset:.32},{opacity:.7,offset:.55},{opacity:0}],1420,1180);
+  A(q('crep'),[{opacity:0},{opacity:.85,offset:.32},{opacity:.7,offset:.55},{opacity:conM?.7:0}],1420,1180);
 
   /* 5. la oscuridad crece y se lo traga todo, en espiral hacia el Sol negro */
   const S=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))/(320*.66);
   A(q('dark'),[{opacity:0,transform:'scale('+R/320*.9+')'},{opacity:1,offset:.2},{opacity:1,transform:'scale('+S+')'}],1380,900,'cubic-bezier(.4,.05,.6,1)');
+  /* con relevo en marco, montanas y estrellas se quedan y se funden con las de la pagina del eclipse; sin el, todo acaba en negro */
+  if(!conM){
   A(q('hor'),[{transform:'translateY(0)',opacity:1},{transform:'translateY('+hh*.55+'px)',opacity:0}],2060,560,'cubic-bezier(.5,0,.8,.6)');
   A(q('est'),[{opacity:1},{opacity:0}],2360,320);
   A(q('end'),[{opacity:0},{opacity:1}],2560,240);
+  }
   const I0=1500,paso=560/Math.max(1,cosas.length-1),DUR=580,GIRO=.95;
   cosas.forEach((c,i)=>{
     const kf=[];for(let n=0;n<=8;n++){const k=n/8,a=GIRO*k*k,f=1-Math.pow(k,1.9),X=(c.x*Math.cos(a)-c.y*Math.sin(a))*f-c.x,Y=(c.x*Math.sin(a)+c.y*Math.cos(a))*f-c.y;
@@ -1320,7 +1377,7 @@ function escena(u){
   const cal=()=>{
     if(run!==yo||yo.ya)return;
     if(pasos.length){const t=pasos.shift();mio.forEach(a=>{a.currentTime=t});if(!pasos.length)bg.style.opacity=ov.style.opacity='';yo.raf=requestAnimationFrame(cal);return}
-    an.forEach(a=>a.play());yo.tm.push(setTimeout(fin,T));
+    an.forEach(a=>a.play());yo.f=marco(u);yo.negro=conM?[q('end'),q('hor')]:[];yo.tope=performance.now()+T+2500;yo.tm.push(setTimeout(fin,yo.f?RELEVO:T));if(yo.f&&conM)yo.tm.push(setTimeout(()=>alinea(yo,hx,hw),RELEVO-620));
     try{vcEclipseSon.escena({luna:.86,fugaz:1.29,gema:1.58,corona:1.62,fin:T/1000,perlas:perlas.map(([a])=>1.49-Math.abs(a)*.06).sort(),cartas:cosas.filter(c=>c.b.width>90).map(c=>({t:c.t/1000,pan:c.x/W*1.6}))})}catch(e){}yo.raf=requestAnimationFrame(pinta);
   };
   cal();
@@ -2788,7 +2845,7 @@ vcSky(document.getElementById("sky"),()=>document.body.classList.contains("princ
 <script src="bitacora.js?v=16" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>
-<script src="eclipse/sonido.js?v=1" defer></script>
+<script src="eclipse/sonido.js?v=2" defer></script>
 <script src="vero.js?v=33" defer></script>
 <script>
 /* Titulos de pagina (Guia, Bitacora, Lugar para observar): mismo tamano que en escritorio (22 px) salvo que no quepan

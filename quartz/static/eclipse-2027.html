@@ -95,6 +95,22 @@ body>.vc-lang{position:fixed}
 #ec::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:100vh;top:100svh;height:300px;background:linear-gradient(#02030a,#02030a00);pointer-events:none}
 #ec{position:relative;margin-top:0}
 .cab-ec{max-width:78ch;color:#dfe6ff;font-size:17px}
+/* Vero, de espaldas en la colina, mira el Sol negro (modos discreta y completa; con Vero desactivada no sale). Va en las medidas del
+   dibujo del horizonte (1600x300): junto al telescopio y, en el móvil, al lado del observatorio y mirando al otro lado */
+.ve,.veb{--vx:calc(101%*.2425);--vy:calc(var(--su) + var(--hz)*.158);--vh:calc(var(--hz)*.42)}
+.ve{position:absolute;z-index:2;left:var(--vx);bottom:var(--vy);width:max(44px,calc(var(--vh)*.478));height:var(--vh);margin-left:calc(max(44px,var(--vh)*.478)/-2);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body:not(.vero-on) .ve,body:not(.vero-on) .veb,body:not(.vero-on) .ves{display:none!important}
+/* en el modo completa también se asoma por el borde: mientras tanto, no está en la colina (solo hay una Vero) */
+.ve{transition:opacity .4s}body:has(#vc-peek) .ve,body:has(#vc-peek) .veb{opacity:0;pointer-events:none}
+.ve img{display:block;height:100%;width:auto;margin:0 auto;transform-origin:50% 100%;animation:ec-ve 5.5s ease-in-out infinite alternate}
+@keyframes ec-ve{from{transform:skewX(.5deg)}to{transform:skewX(-.7deg) scaleY(1.008)}}
+.ve:focus-visible{outline:2px solid #f8d874;outline-offset:3px;border-radius:10px}
+.veb{position:absolute;z-index:3;left:var(--vx);bottom:calc(var(--vy) + var(--vh) + 12px);box-sizing:border-box;width:max-content;max-width:262px;--tx:50%;translate:calc(var(--tx)*-1) 0;padding:10px 14px;border:1px solid #5b6bb4;border-radius:14px;background:#0b1025f5;box-shadow:0 12px 30px #0008;color:#eef2ff;font-size:14.5px;line-height:1.4;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility .25s}
+.veb.on{opacity:1;visibility:visible;transform:none}
+.veb::after{content:"";position:absolute;left:calc(var(--tx) - 6px);bottom:-7px;width:11px;height:11px;background:#0b1025;border:solid #5b6bb4;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.ves{flex:none;align-self:flex-end;height:132px;width:auto;margin:-26px 4px -14px auto}
+@media (max-width:1100px){.ve,.veb{--vx:15.6%}.veb{--tx:30%;max-width:226px}}
+@media (max-width:900px){.ve,.veb{--vx:11.5%}.veb{--tx:24%}.pie #c-txt{max-width:500px}}
 /* Vero, cuando se asoma en el móvil, lo hace por encima del disco: ni el contador ni los textos quedan debajo */
 /* el globo de Vero, al abrirlo en pantallas anchas, cabe a la derecha del título (la flecha sigue bajo su icono) */
 @media (min-width:1260px){#vc-vero .vv-b{width:290px!important;right:12px!important;--vv-ax:113px!important}}
@@ -159,7 +175,7 @@ html.ent{background:#02030a}
 @media (max-width:380px){.hero{--mt:164px;--ca:70px}.hero,#telon{--hz:162px;--su:84px}}
 /* en papel: texto oscuro sobre blanco, sin cielo */
 @media print{
-#telon,#cab,body>.vc-lang,#vc-vero,#vc-peek,#logo-btn,#cielo,.est,.tit,.cre,.nub,.hor,.sn>:not(.num),.baja,.busca,#copia,.jue,.caja:has(>details:not([open])){display:none!important}
+#telon,#cab,body>.vc-lang,#vc-vero,#vc-peek,#logo-btn,#cielo,.est,.tit,.cre,.nub,.hor,.ve,.veb,.ves,.sn>:not(.num),.baja,.busca,#copia,.jue,.caja:has(>details:not([open])){display:none!important}
 html,body,.hero,.hero::before,.caja,.hoja,#ec::after{background:#fff!important}
 html::before,html::after,body::before{display:none!important}
 body{padding:0!important}
@@ -254,12 +270,14 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1000px){.pasos-ec{grid-template-columns:1fr}.pasos-ec li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.pasos-ec svg{grid-row:1/span 3}.tres{grid-template-columns:1fr}}
 @media (max-width:720px){
+  .ve,.veb{--vx:calc(82% + var(--hz)*.207);--vy:calc(var(--su) + var(--hz)*.482);--vh:calc(var(--hz)*.38)}.ve img{scale:-1 1}.lar .ve,.lar .veb{display:none}.ves{display:none}
+  .veb{left:auto;right:calc(100% - var(--vx) + 26px);bottom:calc(var(--vy) + var(--vh)*.2);translate:none;max-width:min(226px,60vw);font-size:14px;line-height:1.35;padding:8px 12px}.veb::after{left:auto;right:-7px;bottom:16px;border-width:1px 1px 0 0}
   .cuerpo{padding-top:10px;gap:12px}.busca{grid-template-columns:minmax(0,1fr)}.cab-ec{font-size:16px}.pie{font-size:15.5px;line-height:1.42}
   .caja{padding:14px}.res{grid-template-columns:minmax(0,1fr)}.dib svg{max-width:220px}
   .agu{grid-template-columns:minmax(0,1fr)}.segura .regla{align-items:flex-start;gap:12px}.segura .regla svg{width:42px;height:42px}
 }
-@media (max-width:380px){.hero h2{font-size:21px!important}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.nub,.sn>*,.tit *,.baja a::before{animation:none!important}.tit b{display:none}.bt,details summary::before{transition:none}}
+@media (max-width:380px){.veb{max-width:min(240px,72vw);font-size:13.5px;bottom:var(--vy)}.hero h2{font-size:21px!important}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.veb{transition:none}.ve img,.nub,.sn>*,.tit *,.baja a::before{animation:none!important}.tit b{display:none}.bt,details summary::before{transition:none}}
 </style>
 <script src="/static/eclipse/sonido.js?v=2"></script>
 <script>
@@ -462,7 +480,7 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 <script>var ecLee=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='vj-sonido'?'0':ecLee.call(this,k)}</script>
 <script src="/static/juegos/comun.js?v=44"></script>
 <script>Storage.prototype.getItem=ecLee</script>
-<script src="/static/eclipse-2027.js?v=4"></script>
+<script src="/static/eclipse-2027.js?v=5"></script>
 <script>vcI18n.mount(document.body)</script>
 <script src="/static/vero.js?v=33" defer></script>
 </body>
