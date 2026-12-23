@@ -85,27 +85,8 @@
       `<path d="M-2.4 -6L0 -12M2.4 -6L0 -12" stroke="${GRI}" stroke-width=".4"/><circle cx="0" cy="-12" r=".7" fill="${BLA}"/>`
   }
 
-  /* iconos de la línea del tiempo (en unas 34 unidades, centrados) */
-  const casco = (c1, c2) => `<circle r="13" fill="#e8ecf6"/><circle r="13" fill="none" stroke="${c1}" stroke-width="2"/><ellipse cx="0" cy="1" rx="9" ry="7" fill="#1b2346"/><path d="M-6 -2c3-3 9-3 11 1" stroke="#9fc2ff" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round"/><rect x="-8" y="11" width="16" height="5" rx="2" fill="${c2}"/>`
-  const rover = (grande) => `<rect x="-12" y="-4" width="24" height="7" rx="1.5" fill="${grande ? '#e7e2d6' : '#d8dde8'}"/>${PANEL(-11, -8, 22, 3.6, 6, 1)}` +
-    (grande ? `<rect x="6" y="-16" width="1.6" height="12" fill="${GRI}"/><rect x="3.5" y="-19" width="7" height="3.6" rx="1" fill="#e7e2d6"/><circle cx="5" cy="-17.2" r=".9" fill="#1b2346"/>` : '') +
-    [-10, 0, 10].map(x => `<circle cx="${x}" cy="6" r="3.4" fill="#2a2f45" stroke="#9aa3bd" stroke-width=".8"/>`).join('') + `<path d="M-16 9.5h32" stroke="#c9582d" stroke-width="1.4" opacity=".6"/>`
-  const ICONOS = {
-    sputnik: () => `<path d="M2 2L18 16M-2 2L-16 18M2 -1L20 4M-2 -1L-19 6" stroke="${GRI}" stroke-width="1"/><circle r="8" fill="#dfe4ee"/><circle r="8" fill="none" stroke="#9aa3bd" stroke-width=".8"/><path d="M-6 -3a7 7 0 0 1 10-3" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/>`,
-    gagarin: () => casco('#c94b4b', '#c94b4b'),
-    tereshkova: () => casco('#e07ab0', '#c94b4b'),
-    leonov: () => `<path d="M-18 -14c8 2 10 8 8 14" stroke="${GRI}" stroke-width="1" fill="none" stroke-dasharray="2 1.5"/>` + `<g transform="translate(4 2) scale(.78)">${casco('#9aa3bd', '#9aa3bd')}<rect x="-14" y="16" width="6" height="10" rx="2" fill="#e8ecf6"/><rect x="8" y="16" width="6" height="10" rx="2" fill="#e8ecf6"/></g>`,
-    apolo: () => `<path d="M-10 6L-15 15M10 6L15 15M-6 6L-8 15M6 6L8 15" stroke="${GRI}" stroke-width="1.2"/><path d="M-11 -2h22l-3 9h-16z" fill="${ORO}"/><path d="M-7 -12h14l3 10h-20z" fill="#d5dbe8"/><rect x="-2.5" y="-9" width="5" height="3.4" rx=".6" fill="#1b2346"/><path d="M-18 16h36" stroke="#9a978f" stroke-width="2"/>`,
-    voyager: () => `<path d="M0 0L18 -14M0 0L-16 10" stroke="${GRI}" stroke-width=".9"/><ellipse cx="0" cy="-4" rx="12" ry="5" fill="#eef1f8" stroke="#aab3c7" stroke-width=".6"/><circle cx="0" cy="-4" r="1.4" fill="#aab3c7"/><rect x="-4" y="1" width="8" height="5" rx=".8" fill="${ORO}"/>`,
-    transbordador: () => `<path d="M0 -17c4 4 5 12 5 18l9 9v4H-14v-4l9-9c0-6 1-14 5-18z" fill="#f1f3f8"/><path d="M-5 10h10v4H-5z" fill="#2a2f45"/><path d="M-3 -8c1-2 5-2 6 0" stroke="#1b2346" stroke-width="2" fill="none"/><path d="M-14 12h7M7 12h7" stroke="#2a2f45" stroke-width="1.4"/>`,
-    pathfinder: () => rover(false),
-    curiosity: () => rover(true),
-    perseverance: () => rover(true) + `<g transform="translate(-14 -16)"><path d="M-6 -2h12M-5 0h10" stroke="#9aa3bd" stroke-width=".8"/><rect x="-1.6" y="0" width="3.2" height="3" rx=".8" fill="#d8dde8"/></g>`,
-    duque: () => casco('#f8d874', '#c94b4b'),
-    turistas: () => `<path d="M-9 10L-5 -10h10l4 20z" fill="#eef1f8"/><path d="M-5 -10c2-6 8-6 10 0" fill="#2a2f45"/><rect x="-7" y="-2" width="14" height="4" fill="#2a2f45"/><circle cx="-2" cy="3" r="1.4" fill="#8ab4ff"/><circle cx="3" cy="3" r="1.4" fill="#8ab4ff"/>`,
-    hubble: () => SAT['Hubble'](), eei: () => SAT['EEI (ISS)'](), webb: () => SAT['James Webb']()
-  }
-  const icono = (k, tam) => ICONOS[k] ? `<svg viewBox="-24 -24 48 48" aria-hidden="true"${tam ? ` width="${tam}" height="${tam}"` : ''}>${ICONOS[k]()}</svg>` : ''
+  /* los momentos de la Línea del tiempo: ilustraciones en anime, en el estilo de Vero (img/retratos/<nombre>.webp) */
+  const icono = (k, tam) => img('img/retratos/' + k + '.webp', tam).replace('<img', '<img class="retrato"')
 
   window.VJD = { planeta, luna, lunaG, oscuro, icono, SAT, PANEL }
 })()

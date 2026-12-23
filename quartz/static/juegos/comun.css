@@ -589,3 +589,126 @@ body>.vc-lang{z-index:9}
 /* con trece juegos: cada tarjeta un poco más rápida que antes, todas en orden */
 @media (prefers-reduced-motion:no-preference){.lista .tj:nth-child(1){animation-delay:0.30s}.lista .tj:nth-child(2){animation-delay:0.40s}.lista .tj:nth-child(3){animation-delay:0.50s}.lista .tj:nth-child(4){animation-delay:0.60s}.lista .tj:nth-child(5){animation-delay:0.70s}.lista .tj:nth-child(6){animation-delay:0.80s}.lista .tj:nth-child(7){animation-delay:0.90s}.lista .tj:nth-child(8){animation-delay:1.00s}.lista .tj:nth-child(9){animation-delay:1.10s}.lista .tj:nth-child(10){animation-delay:1.20s}.lista .tj:nth-child(11){animation-delay:1.30s}.lista .tj:nth-child(12){animation-delay:1.40s}.lista .tj:nth-child(13){animation-delay:1.50s}}
 @media (prefers-reduced-motion:no-preference){.app>.lista~*{animation-delay:1.6s}}
+
+/* =====================================================================================================
+   MODO JUEGO: los juegos con un estilo más de videojuego (la web sigue sobria).
+   Botones gruesos que se hunden al pulsar, marcador tipo «HUD», barra de progreso con rayas que avanzan,
+   bordes de neón con el color de cada juego, letras redondas y gruesas y un fondo con auroras.
+   La cabecera (menú, flecha, título, Vero, idioma y logo) no cambia: es la de la web.
+   ===================================================================================================== */
+:root{--game:"Nunito","Segoe UI Rounded","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;--sombra-btn:#060918}
+/* fondo: auroras de colores que se mueven despacio, detrás de las estrellas */
+html::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(40% 35% at 20% 30%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),
+             radial-gradient(35% 30% at 80% 70%,color-mix(in srgb,var(--b) 18%,transparent),transparent 70%),
+             radial-gradient(30% 25% at 70% 15%,#6a4cff1f,transparent 70%);
+  filter:blur(10px);animation:vjAurora 26s ease-in-out infinite alternate}
+@keyframes vjAurora{50%{transform:translate(3%,-2%) scale(1.06)}100%{transform:translate(-3%,2%) scale(1.02)}}
+/* suelo de rejilla de neón al fondo, como en los juegos de naves */
+html::after{content:"";position:fixed;left:-25%;right:-25%;bottom:-6vh;height:42vh;z-index:-1;pointer-events:none;opacity:.22;
+  background:linear-gradient(transparent 0 calc(100% - 1px),color-mix(in srgb,var(--a) 70%,transparent) calc(100% - 1px)) 0 0/100% 34px,
+             linear-gradient(90deg,transparent 0 calc(100% - 1px),color-mix(in srgb,var(--a) 70%,transparent) calc(100% - 1px)) 0 0/56px 100%;
+  transform:perspective(380px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(transparent,#000 45%,#000);mask:linear-gradient(transparent,#000 45%,#000);animation:vjSuelo 3.2s linear infinite}
+@keyframes vjSuelo{to{background-position:0 34px,0 0}}
+
+/* paneles: cristal oscuro con borde de neón en degradado y un resplandor suave */
+.app .panel{border:1.5px solid transparent;border-radius:18px;
+  background:linear-gradient(160deg,#121a40f2,#0a0d24f2) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--a) 70%,transparent),#2a3258 45%,color-mix(in srgb,var(--b) 60%,transparent)) border-box;
+  box-shadow:0 0 0 1px #ffffff06 inset,0 14px 40px #0008,0 0 28px color-mix(in srgb,var(--a) 12%,transparent)}
+/* letras redondas y gruesas para todo lo «de juego» */
+.app .preg,.app .etq,.app .btn,.chip,.app .nivel b,.tj h2,.app .grande,.app .caja h3,.oc .nm,.app .boca b.t,.zona h3,.app .rt{font-family:var(--game)}
+.app .preg{font-weight:800;letter-spacing:.01em;text-shadow:0 2px 14px color-mix(in srgb,var(--a) 35%,transparent)}
+.app .etq{font-weight:800;letter-spacing:.14em}
+.app .boca b.t{font-weight:800;font-size:1.12em}
+.app .nivel b{font-weight:800;font-size:clamp(17px,2.6vh,21px)}
+.tj h2{font-weight:800!important;letter-spacing:.01em}
+
+/* botones gruesos que se hunden al pulsar */
+.app .btn{border-radius:14px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--a) 35%,#343d63);
+  background:linear-gradient(180deg,#1b2552,#111838);box-shadow:0 4px 0 var(--sombra-btn),0 8px 18px #0007;transition:transform .12s,box-shadow .12s,border-color .2s,filter .2s}
+.app .btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--a);box-shadow:0 6px 0 var(--sombra-btn),0 12px 24px #0008,0 0 18px color-mix(in srgb,var(--a) 30%,transparent)}
+.app .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--sombra-btn),0 3px 8px #0006}
+.app .btn.on{border-color:var(--y);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 30%,#1b2552),#111838);box-shadow:0 4px 0 var(--sombra-btn),0 0 0 3px #f8d87433,0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+/* el botón principal: degradado del juego, brillo que pasa y un pulso suave para que llame la atención */
+.app .btn.pri{position:relative;overflow:hidden;border:0;color:#14152b;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--a) 80%,#fff),var(--a) 45%,var(--b));
+  box-shadow:0 5px 0 color-mix(in srgb,var(--b) 45%,#000),0 10px 26px color-mix(in srgb,var(--a) 40%,transparent)}
+.app .btn.pri:hover:not(:disabled){filter:brightness(1.08) saturate(1.1);box-shadow:0 7px 0 color-mix(in srgb,var(--b) 45%,#000),0 14px 32px color-mix(in srgb,var(--a) 50%,transparent)}
+.app .btn.pri:active:not(:disabled){box-shadow:0 1px 0 color-mix(in srgb,var(--b) 45%,#000),0 4px 12px color-mix(in srgb,var(--a) 40%,transparent)}
+.app .btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-130%);animation:vjBrillo 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes vjBrillo{55%,100%{transform:translateX(130%)}}
+.app .btn.pri:disabled{filter:grayscale(.6) brightness(.7)}
+.app .empezar{font-size:clamp(17px,2.6vh,21px);padding:clamp(11px,1.8vh,15px) 28px;animation:vjLlamada 2.4s ease-in-out infinite}
+@keyframes vjLlamada{50%{box-shadow:0 5px 0 color-mix(in srgb,var(--b) 45%,#000),0 10px 34px color-mix(in srgb,var(--a) 65%,transparent)}}
+
+/* marcador tipo HUD en la cabecera */
+#cab .chip{font-weight:800;border:1.5px solid color-mix(in srgb,var(--a) 55%,#343d63);background:linear-gradient(180deg,#1c2557,#0e1433);
+  box-shadow:inset 0 1px 0 #ffffff1a,0 0 14px color-mix(in srgb,var(--a) 22%,transparent);padding:5px 12px}
+#cab .chip b{color:var(--y);font-size:1.12em;text-shadow:0 0 10px #f8d87466}
+#cab .der>.chip:first-child:not(:has(i))::before{content:"★";color:var(--y);text-shadow:0 0 8px #f8d87488}
+/* barra de progreso con rayas que avanzan */
+.app .bar{height:10px;border-radius:99px;background:#0a0e26;border:1px solid #ffffff12;box-shadow:inset 0 1px 4px #000c}
+.app .bar i{border-radius:99px;background:repeating-linear-gradient(45deg,#ffffff2e 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--a),var(--b));
+  background-size:22px 22px,100% 100%;box-shadow:0 0 14px color-mix(in srgb,var(--a) 70%,transparent);animation:vjRayas .8s linear infinite}
+@keyframes vjRayas{to{background-position:22px 0,0 0}}
+
+/* respuestas: fichas gruesas con su número en una placa de color */
+.app .op{border-radius:16px;font-family:var(--game);font-weight:700;font-size:clamp(15px,2.2vh,17px)}
+.app .op kbd{border:0;border-radius:9px;min-width:28px;height:28px;font:800 14px var(--game);color:#14152b;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 2px 0 #0007}
+.app .op.ok{border-color:var(--ok);box-shadow:0 4px 0 #0b3a26,0 0 22px #7be0a666;animation:vjAcierto .45s cubic-bezier(.2,1.6,.4,1)}
+.app .op.ko{border-color:var(--ko);box-shadow:0 4px 0 #3a0b1c,0 0 18px #ff8fa855}
+@keyframes vjAcierto{40%{transform:scale(1.05)}}
+.zop{border-radius:13px;font-weight:700}
+.zona h3{font-weight:800}
+
+/* tarjetas de nivel */
+.app .nivel{border-radius:18px}
+.app .nivel.on{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 26%,#18204a),#0f1533)}
+.app .nivel.on::before{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px var(--game);color:#14152b;background:var(--y)}
+.app .nivel{position:relative}
+
+/* resultado: la nota grande en letras de juego, con brillo */
+.app .grande{font-weight:900!important;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--a) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--a) 45%,transparent))}
+
+/* bocadillo de Vero con el color del juego */
+.app .boca{border:1.5px solid color-mix(in srgb,var(--a) 55%,#414e7a);background:linear-gradient(150deg,color-mix(in srgb,var(--a) 14%,#141c44),#0b1027);box-shadow:0 0 22px color-mix(in srgb,var(--a) 14%,transparent)}
+
+/* portada de los juegos: tarjetas que «saltan» y brillan, con un botón de jugar */
+.tj{border:1.5px solid transparent!important;border-radius:18px!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,#111a3a),#0b1027 60%,color-mix(in srgb,var(--b) 12%,#0b1027)) padding-box,
+             linear-gradient(135deg,color-mix(in srgb,var(--a) 75%,transparent),#2a3258 50%,color-mix(in srgb,var(--b) 65%,transparent)) border-box!important;
+  box-shadow:0 5px 0 #070a1c,0 14px 30px #0007!important;transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,filter .2s}
+.tj:hover,.tj:focus-visible{transform:translateY(-4px) scale(1.02)!important;box-shadow:0 9px 0 #070a1c,0 18px 36px #0009,0 0 26px color-mix(in srgb,var(--a) 40%,transparent)!important}
+.tj:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #070a1c,0 6px 14px #0007!important}
+.tj .ic{border-radius:14px!important;background:linear-gradient(135deg,var(--a),var(--b))!important;color:#14152b!important;box-shadow:0 3px 0 #0008,0 0 16px color-mix(in srgb,var(--a) 50%,transparent)}
+.tj::after{content:"▶";position:absolute;right:12px;bottom:10px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#14152b;background:var(--y);box-shadow:0 0 14px #f8d87466;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s cubic-bezier(.2,1.6,.4,1)}
+.tj:hover::after,.tj:focus-visible::after{opacity:1;transform:none}
+.tj .tags .m{border-color:var(--y)!important;color:var(--y)!important;background:#f8d8741a}
+
+/* juegos de ordenar, de clasificar, parejas, puzle y simuladores: el mismo aire */
+.oc{border-radius:16px;border:1.5px solid color-mix(in srgb,var(--a) 40%,#343d63);box-shadow:0 5px 0 #070a1c,0 12px 26px #0007}
+.oc:hover:not(.fijo){box-shadow:0 7px 0 #070a1c,0 14px 30px #0008,0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.oc .nm{font-weight:800}
+.tc{border-radius:14px!important;font-family:var(--game)!important;font-weight:700!important;box-shadow:0 3px 0 #070a1c}
+.caja{border-radius:18px!important;border-width:2px!important}
+.caja h3{font-weight:800!important}
+.carta .dorso{box-shadow:0 4px 0 #070a1c}
+.tab{box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 50%,transparent),0 14px 40px #0008,0 0 30px color-mix(in srgb,var(--a) 25%,transparent)!important}
+
+@media (prefers-reduced-motion:reduce){html::before,html::after,.app .bar i,.app .btn.pri::after,.app .empezar{animation:none}}
+
+/* ===== que nada necesite desplazarse: si una pantalla no cabe, se quitan cosas secundarias por pasos (cp1 → cp5) ===== */
+.cp1 .pasos,.cp1 .modos-txt,.cp1 .ayuda,.cp1 .regla,.cp1 .arrastra-pista{display:none!important}
+.cp2 .nivel>.mut,.cp2 .marca,.cp2 .expl .vero>img,.cp2 .sim-reto .vero>img{display:none!important}
+.cp2 .intro-vero .vero>img{--vh:clamp(56px,10vh,80px)}
+.cp3 .intro-vero .boca{font-size:13px;line-height:1.35}.cp3 .expl p{font-size:14px;line-height:1.35}.cp3 .preg{font-size:clamp(16px,2.6vh,20px)}
+.cp3 .boca::before{display:none}
+.cp4 .intro-vero{display:none!important}.cp4 .tags,.cp4 .dato{display:none!important}
+.cp4 .datos dt:nth-of-type(n+4),.cp4 .datos dd:nth-of-type(n+4){display:none}
+.cp5{gap:6px!important}.cp5 .panel{padding:8px 10px!important}.cp5 .btn{padding:6px 12px!important}.cp5 .bar{height:6px}
+.cp5 .expl .mut{display:none}
+/* el degradado del fondo pasa al html para que las auroras y el suelo de rejilla (detrás de las estrellas) se vean */
+html{background:radial-gradient(ellipse at 50% 40%,#111936 0%,#080b19 45%,#05060f 80%) fixed,#05060f}
+body{background:transparent}
+html::after{opacity:.14}

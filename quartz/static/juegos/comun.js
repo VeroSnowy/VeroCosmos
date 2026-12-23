@@ -53,7 +53,7 @@
   }
   /* color de cada juego: tonos pastel que casan con el azul noche de la web */
   /* se sube con cada cambio de los juegos: los enlaces llevan ?v= para que el navegador no use una versión vieja */
-  const VERSION = 40
+  const VERSION = 42
   const COLOR = { 'que-objeto': ['#b48cff', '#ff9ec4'], 'verdadero': ['#5fd3c6', '#8ab4ff'], 'donde-esta': ['#f8d874', '#ff9a6b'], 'orbitas': ['#6fc3ff', '#9a8cff'],
     'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'],
     'sistema-solar': ['#ffc46b', '#8ab4ff'], 'fases-luna': ['#c9cfee', '#9a8cff'], 'linea-tiempo': ['#ff9a6b', '#f8d874'], 'clasifica': ['#7be0a6', '#f8d874'], 'estaciones': ['#6fc3ff', '#7be0a6'], 'eclipses': ['#ffb3cc', '#b48cff'] }
@@ -144,10 +144,58 @@
       else if (tipo === 'fin') { [523.3, 659.3, 784, 1046.5].forEach((f, i) => nota(f, t + i * .11, i === 3 ? .8 : .3, .09)); nota(2093, t + .33, .5, .025) }
     } catch (e) { }
   }
+
+  /* ===== música de fondo: un bucle tranquilo de «arcade espacial» (acordes, arpegio, bajo y destellos), muy bajito.
+     Se hace en el momento con Web Audio (sin archivos), empieza con el primer toque o tecla (los navegadores no dejan
+     que suene antes) y se para con el mismo botón que los sonidos, al cambiar de pestaña o al salir de la página ===== */
+  const musica = (() => {
+    const BPM = 96, CORCHEA = 60 / BPM / 2
+    /* La menor · Fa · Do · Sol, en notas MIDI */
+    const ACORDES = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
+    const ARP = [0, 1, 2, 3, 2, 1, 3, 1]
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12)
+    let master = null, filtro = null, reloj = 0, prox = 0, paso = 0, suena = false
+    const tono = (f, t, d, vol, tipo, ataque) => {
+      const o = actx.createOscillator(), g = actx.createGain()
+      o.type = tipo; o.frequency.setValueAtTime(f, t)
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (ataque || .02)); g.gain.exponentialRampToValueAtTime(0.0001, t + d)
+      o.connect(g); g.connect(filtro); o.start(t); o.stop(t + d + .05)
+    }
+    const programa = t => {
+      const ac = ACORDES[Math.floor(paso / 16) % ACORDES.length], notas = ac.concat(ac[0] + 12)
+      tono(hz(notas[ARP[paso % 8]] + 12), t, CORCHEA * .95, .05, 'triangle')                              /* arpegio */
+      if (paso % 4 === 0) tono(hz(ac[0] - 24), t, CORCHEA * 3.8, .11, 'sine', .03)                        /* bajo */
+      if (paso % 16 === 0) ac.forEach(n => tono(hz(n), t, CORCHEA * 16, .028, 'sine', 1.2))              /* acorde de fondo */
+      if (Math.random() < .1) tono(hz(ac[Math.floor(Math.random() * 3)] + 36), t, .6, .018, 'sine', .005) /* destello */
+    }
+    const bucle = () => { while (prox < actx.currentTime + .25) { programa(prox); prox += CORCHEA; paso++ } }
+    function empieza() {
+      if (suena || !sonOn || document.hidden) return
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)()
+        if (actx.state === 'suspended') actx.resume()
+        filtro = actx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 2200
+        master = actx.createGain(); master.gain.setValueAtTime(0.0001, actx.currentTime); master.gain.exponentialRampToValueAtTime(.55, actx.currentTime + 2)
+        filtro.connect(master); master.connect(actx.destination)
+        prox = actx.currentTime + .1; suena = true; reloj = setInterval(bucle, 60); bucle()
+      } catch (e) { }
+    }
+    function para(rapido) {
+      if (!suena) return
+      suena = false; clearInterval(reloj)
+      try { const m = master, t = actx.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(Math.max(.0001, m.gain.value), t); m.gain.exponentialRampToValueAtTime(.0001, t + (rapido ? .2 : .8)); setTimeout(() => { try { m.disconnect() } catch (e) { } }, 1200) } catch (e) { }
+    }
+    /* el primer toque o tecla de la página la pone en marcha */
+    const primera = () => { empieza(); removeEventListener('pointerdown', primera); removeEventListener('keydown', primera) }
+    addEventListener('pointerdown', primera); addEventListener('keydown', primera)
+    document.addEventListener('visibilitychange', () => { if (document.hidden) para(true); else empieza() })
+    addEventListener('pagehide', () => para(true))
+    return { empieza, para }
+  })()
   const ICO_SON = on => on
     ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
     : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
-  const pintaSon = b => { b.innerHTML = ICO_SON(sonOn); b.classList.toggle('mudo', !sonOn); b.setAttribute('aria-pressed', String(!sonOn)); const t = T(sonOn ? 'Silenciar los sonidos' : 'Activar los sonidos'); b.title = t; b.setAttribute('aria-label', t) }
+  const pintaSon = b => { b.innerHTML = ICO_SON(sonOn); b.classList.toggle('mudo', !sonOn); b.setAttribute('aria-pressed', String(!sonOn)); const t = T(sonOn ? 'Silenciar la música y los sonidos' : 'Activar la música y los sonidos'); b.title = t; b.setAttribute('aria-label', t) }
 
   /* ordenados por temas: el universo y el sistema solar, la Tierra y la Luna, la exploración del espacio y el futuro de la Tierra; al final, los de memoria e ingenio */
   const JUEGOS = [
@@ -231,9 +279,9 @@
       '<div class="tt" data-no-i18n><h1></h1><span class="sub"></span></div><div class="der" data-no-i18n></div>' +
       '<a id="logo-btn" href="' + ruta('about') + '" aria-label="¿Quiénes somos?" title="¿Quiénes somos?"><img src="/static/logo.png" alt=""></a>'
     document.body.prepend(c)
-    if (!/\/juegos\/(index\.html)?$/.test(location.pathname)) {
+    {
       const bs = document.createElement('button'); bs.type = 'button'; bs.id = 'sonido'; pintaSon(bs)
-      bs.addEventListener('click', () => { sonOn = !sonOn; try { localStorage.setItem('vj-sonido', sonOn ? '1' : '0') } catch (e) { } pintaSon(bs); bs.classList.remove('pulso'); void bs.offsetWidth; bs.classList.add('pulso'); if (sonOn) sonido('bien') })
+      bs.addEventListener('click', () => { sonOn = !sonOn; try { localStorage.setItem('vj-sonido', sonOn ? '1' : '0') } catch (e) { } pintaSon(bs); bs.classList.remove('pulso'); void bs.offsetWidth; bs.classList.add('pulso'); if (sonOn) { sonido('bien'); musica.empieza() } else musica.para() })
       c.append(bs); document.body.classList.add('con-sonido')
     }
     const t = c.querySelector('#menu-toggle'), m = c.querySelector('#page-menu')
@@ -278,7 +326,18 @@
     const alto = hijos.reduce((s, e) => s + e.offsetHeight, 0) + gap * Math.max(0, hijos.length - 1)
     if (alto > d.clientHeight + 1) d.classList.add('apretado')
   }
-  addEventListener('resize', () => { clearTimeout(ajustaIntro.t); ajustaIntro.t = setTimeout(ajustaIntro, 120) })
+  /* que ninguna pantalla de ningún juego necesite desplazarse: se prueba de menos a más recorte (cp1…cp5) hasta que cabe.
+     Se vuelve a mirar cada vez que cambia lo que hay en pantalla y al cambiar el tamaño de la ventana (la portada de juegos tiene el suyo) */
+  const CORTES = ['cp1', 'cp2', 'cp3', 'cp4', 'cp5']
+  const cabePantalla = () => {
+    const a = document.getElementById('app'); if (!a || document.documentElement.dataset.juego === 'portada') return
+    a.classList.remove(...CORTES)
+    for (const k of CORTES) { if (a.scrollHeight <= a.clientHeight + 1) break; a.classList.add(k) }
+  }
+  let cabeT = 0, cabeT2 = 0
+  const pideCabe = () => { clearTimeout(cabeT); clearTimeout(cabeT2); cabeT = setTimeout(cabePantalla, 60); cabeT2 = setTimeout(cabePantalla, 950) }   /* otra vez al acabar las animaciones de entrada */
+  addEventListener('DOMContentLoaded', () => { const a = document.getElementById('app'); if (a) new MutationObserver(m => { if (m.some(x => x.type === 'childList')) pideCabe() }).observe(a, { childList: true, subtree: true }) })
+  addEventListener('resize', () => { clearTimeout(ajustaIntro.t); ajustaIntro.t = setTimeout(() => { ajustaIntro(); cabePantalla() }, 120) })
   const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); setTimeout(ajustaIntro, 400); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
   /* al cambiar de idioma con la bandera, la página se vuelve a cargar ya en el idioma nuevo */
   addEventListener('vc-lang', () => location.reload())
@@ -487,5 +546,5 @@
   const ART = { Sol: 'el Sol', Luna: 'la Luna', Saturno: 'Saturno' }
   const nombre = o => T(ART[o.n] || o.n)
 
-  window.VJ = { T, LANG, ruta, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
+  window.VJ = { musica, T, LANG, ruta, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
 })()
