@@ -634,7 +634,9 @@ html::after{content:"";position:fixed;left:-25%;right:-25%;bottom:-6vh;height:42
 .app .btn.pri{position:relative;overflow:hidden;border:0;color:#14152b;font-weight:800;letter-spacing:.02em;
   background:linear-gradient(180deg,color-mix(in srgb,var(--a) 80%,#fff),var(--a) 45%,var(--b));
   box-shadow:0 5px 0 color-mix(in srgb,var(--b) 45%,#000),0 10px 26px color-mix(in srgb,var(--a) 40%,transparent)}
-.app .btn.pri:hover:not(:disabled){filter:brightness(1.08) saturate(1.1);box-shadow:0 7px 0 color-mix(in srgb,var(--b) 45%,#000),0 14px 32px color-mix(in srgb,var(--a) 50%,transparent)}
+/* al pasar el raton el fondo se oscurece: la letra pasa a blanco (y el brillo que cruza, mas suave) para que se lea */
+.app .btn.pri:hover:not(:disabled)::after{opacity:.3}
+.app .btn.pri:hover:not(:disabled){color:#fff;filter:brightness(1.08) saturate(1.1);box-shadow:0 7px 0 color-mix(in srgb,var(--b) 45%,#000),0 14px 32px color-mix(in srgb,var(--a) 50%,transparent)}
 .app .btn.pri:active:not(:disabled){box-shadow:0 1px 0 color-mix(in srgb,var(--b) 45%,#000),0 4px 12px color-mix(in srgb,var(--a) 40%,transparent)}
 .app .btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-130%);animation:vjBrillo 3.4s ease-in-out infinite;pointer-events:none}
 @keyframes vjBrillo{55%,100%{transform:translateX(130%)}}
@@ -664,6 +666,7 @@ html::after{content:"";position:fixed;left:-25%;right:-25%;bottom:-6vh;height:42
 
 /* tarjetas de nivel */
 .app .nivel{border-radius:18px}
+.app .nivel.on .mut{color:#dbe3ff}
 .app .nivel.on{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 26%,#18204a),#0f1533)}
 .app .nivel.on::before{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px var(--game);color:#14152b;background:var(--y)}
 .app .nivel{position:relative}

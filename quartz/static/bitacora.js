@@ -169,6 +169,10 @@
     '.b-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:clamp(260px,38vw,420px);padding:0;overflow:hidden;text-align:left;border:1px solid #414e7a;border-radius:18px;background:radial-gradient(ellipse at 70% 20%,#2a3a7a 0%,#141c40 45%,#0b1025 100%);color:#eef1ff;font:inherit;cursor:pointer;box-shadow:0 14px 40px #0006;transition:transform .25s ease,border-color .25s ease}' +
     '.b-hero:hover,.b-hero:focus-visible{transform:translateY(-3px);border-color:#8199d8;outline:none}' +
     '.b-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.b-hero:hover img{transform:scale(1.03)}' +
+    /* lluvias de estrellas sin foto: su ilustracion de temporada, con la figura a la derecha (--fd: donde acaba la figura en la imagen) */
+    '.b-hero.b-lam{background:#070b1e}.b-hero.b-lam img{inset:0 4% auto auto;width:auto;height:100%;max-width:none;aspect-ratio:3;object-fit:fill;transform:translateX(calc(100% - var(--fd)*100%))}.b-hero.b-lam:hover img{transform:translateX(calc(100% - var(--fd)*100%)) scale(1.02)}' +
+    '.b-hero.b-lam .b-hx{padding-top:64px;background:linear-gradient(180deg,#05060f00 0%,#05060fc7 34%,#05060ff0 62%,#05060ff7 100%)}.b-hero.b-lam .b-meta{color:#dbe3ff;text-shadow:0 1px 6px #05060f,0 0 3px #05060f}.b-hero.b-lam .b-chip{text-shadow:none}' +
+    '@media(max-width:700px){.b-hero.b-lam img{height:236px;-webkit-mask-image:linear-gradient(#000 62%,#0000 98%);mask-image:linear-gradient(#000 62%,#0000 98%)}.b-hero.b-lam .b-hx{margin-top:158px;padding-top:26px}}' +
     '.b-hero .b-ic{position:absolute;right:8%;top:14%;width:clamp(90px,14vw,170px);height:auto;color:#5b6bb4;opacity:.55}' +
     '.b-hero .b-hx{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,3vw,30px);background:linear-gradient(180deg,#05060f00 0%,#05060fcc 45%,#05060ff2 100%)}' +
     '.b-hero .b-tt{font:400 clamp(26px,3.4vw,40px)/1.12 "Iowan Old Style",Georgia,serif}' +
@@ -366,9 +370,11 @@
     return anim(go(txts(b, it), it), d)
   }
   /* la grande de la pagina principal */
+  var FIN = { cuadrantidas: .86, liridas: .85, 'eta-acuaridas': .92, perseidas: .94, orionidas: .86, leonidas: .95, geminidas: .82 }
   function hero(it, now) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'b-hero'
-    var im = pic(it)
+    var im = pic(it), lam = !im && it.lluvia && data && data.temporadas && data.temporadas[it.lluvia]
+    if (lam) { im = lam; b.classList.add('b-lam'); b.style.setProperty('--fd', FIN[it.lluvia] || .9) }
     b.innerHTML = (im ? '<img alt="" src="' + esc(im) + '" decoding="async">' : '<svg class="b-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="2.6" transform="rotate(-18 12 12)"/><path d="m4 4.5.5 1.2 1.2.5-1.2.5L4 7.9l-.5-1.2-1.2-.5 1.2-.5zM19.5 17l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/></svg>') +
       '<span class="b-hx"><span class="b-meta">' + metaHtml(it, now) + '</span><span class="b-tt"></span><span class="b-ds"></span></span>'
     return anim(go(txts(b, it), it), .45)

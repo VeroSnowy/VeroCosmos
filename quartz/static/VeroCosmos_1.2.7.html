@@ -555,7 +555,7 @@ let W=1,H=1,sc=1;
 // Cada recarga empieza con una orientación y una media esfera irregular nuevas.
 // skyCenter se recalcula a partir del centroide geométrico de todos los nodos visibles.
 let skyCenter={x:0,y:0,z:0};
-let skyYaw=Math.random()*Math.PI*2,skyPitch=(Math.random()-.5)*Math.PI*.8,skyZoom=.82+Math.random()*.36;
+let skyYaw=Math.random()*Math.PI*2,skyPitch=(Math.random()-.5)*Math.PI*.8,skyZoom=1;
 const homeOrientation={yaw:skyYaw,pitch:skyPitch,zoom:skyZoom};
 // Las vistas de grupo conservan su distribución 2D original al abrirse; la rotación y el zoom son opcionales.
 let groupYaw=0,groupPitch=0,groupZoom=1,dragging=false,dragMoved=false,lastPointer=null;
@@ -646,9 +646,22 @@ function setView(f){
 }
 
 // ---- Física sencilla de fuerzas
+/* Vista completa: el sitio de cada punto se calcula una vez, repartiendo la red en las tres dimensiones
+   (antes la profundidad quedaba al azar y salian amontonados, con alguno perdido lejos) */
+function layoutSky(){
+  const P=all.map(n=>({n,x:n.x*.4,y:n.y*.4,z:(Math.random()-.5)*300,vx:0,vy:0,vz:0})),I=new Map(P.map(p=>[p.n,p]));
+  const F=(a,b,f)=>{const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz)+.01,k=f(d)/d;a.vx+=dx*k;a.vy+=dy*k;a.vz+=dz*k;b.vx-=dx*k;b.vy-=dy*k;b.vz-=dz*k};
+  for(let i=0,al=1;i<500;i++,al*=.992){
+    for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){const g=P[a].n.obj&&P[b].n.obj?1:P[a].n.obj||P[b].n.obj?1.3:2.6;F(P[a],P[b],d=>-Math.min(30,9000*g/(d*d+.5))*al)}
+    for(const [a,b] of E)F(I.get(a),I.get(b),d=>(d-90)*.006*al);
+    for(const p of P)for(const k of ['x','y','z']){const v='v'+k;p[v]=(p[v]-p[k]*.012*al)*.85;p[k]+=p[v]}
+  }
+  for(const p of P)p.n.home={x:p.x,y:p.y,z:p.z};
+}
 function step(){
-  // Mantiene la distribución dinámica original de la red tanto en vista completa como en grupos.
-  const L=focus?120:75,rep=focus?9000:4000;
+  if(!focus){for(const n of all){n.vx=n.vy=0;for(const k of ['x','y','z'])n[k]+=(n.home[k]-n[k])*.075}return}
+  // Mantiene la distribución dinámica original de la red en los grupos.
+  const L=120,rep=9000;
   for(let i=0;i<view.length;i++)for(let j=i+1;j<view.length;j++){
     const a=view[i],b=view[j];let dx=a.x-b.x,dy=a.y-b.y;const d2=dx*dx+dy*dy+.5,d=Math.sqrt(d2),f=rep/d2*alpha;
     dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;
@@ -658,22 +671,26 @@ function step(){
     const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-L)*.02*alpha;
     a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;
   }
-  for(const n of view){n.vx-=n.x*.01*alpha;n.vy-=n.y*.01*alpha;n.vx*=.85;n.vy*=.85;n.x+=n.vx;n.y+=n.vy}
+  // En pantallas altas (movil) el grupo se estira hacia abajo, que es donde hay sitio para los nombres.
+  const gx=W<H*.8?.019:.01,gy=W<H*.8?.0055:.01;
+  for(const n of view){n.vx-=n.x*gx*alpha;n.vy-=n.y*gy*alpha;n.vx*=.85;n.vy*=.85;n.x+=n.vx;n.y+=n.vy}
   alpha=Math.max(alpha*.994,.04);
 }
-const R=n=>n.obj?5:7+Math.min(n.adj.size,10)*.9;
+const R=n=>(n.obj?5:7+Math.min(n.adj.size,10)*.9)*(W<600?n.obj?.9:.78:1);
 let skyExtent=220;
+/* hueco libre del dibujo: por arriba, la barra y el boton de los grupos; por abajo, la ayuda */
+const TOP=82,BOT=46,CY=()=>TOP+(H-TOP-BOT)/2;
 function skyPoint(n){
   const cy=Math.cos(skyYaw),sy=Math.sin(skyYaw),cx=Math.cos(skyPitch),sx=Math.sin(skyPitch);
   // Traslada cada punto respecto al centro geométrico antes de rotarlo.
   const nx=n.x-skyCenter.x,ny=n.y-skyCenter.y,nz=n.z-skyCenter.z;
   const x=nx*cy+nz*sy,z0=-nx*sy+nz*cy;
   const y=ny*cx-z0*sx,z=y*sx+z0*cx;
-  const baseScale=Math.min(W,H)*.46/(skyExtent+70)*skyZoom;
+  const baseScale=Math.min(W*.5-30,(H-TOP-BOT)*.5-16)/(skyExtent*1.12)*skyZoom;
   // Perspectiva suave: los nodos cercanos se ven algo mayores y los lejanos se comprimen.
   const perspective=700/Math.max(360,700-z);
   const scale=baseScale*perspective;
-  return {x:W/2+x*scale,y:H/2-y*scale,z:z/skyExtent,depth:z,perspective};
+  return {x:W/2+x*scale,y:CY()-y*scale,z:z/skyExtent,depth:z,perspective};
 }
 function groupPoint(n){
   // Proyección ortográfica para grupos: con yaw/pitch=0 se ve exactamente como antes.
@@ -681,8 +698,73 @@ function groupPoint(n){
   const cy=Math.cos(groupYaw),sy=Math.sin(groupYaw),cx=Math.cos(groupPitch),sx=Math.sin(groupPitch);
   const x=nx*cy+nz*sy,z0=-nx*sy+nz*cy;
   const y=ny*cx-z0*sx;
-  return [W/2+skyCenter.x*sc+x*sc*groupZoom,H/2+skyCenter.y*sc+y*sc*groupZoom];
+  return [W/2+skyCenter.x*sc+x*sc*groupZoom,CY()+skyCenter.y*sc+y*sc*groupZoom];
 }
+/* La orientacion inicial sigue siendo distinta en cada visita, pero entre muchas al azar se queda la que
+   deja mas separados los grupos (y sus nombres) en esta pantalla */
+function chooseOrientation(){
+  const w0=W,h0=H,keep=all.map(n=>[n,n.x,n.y,n.z]);if(W<100||H<100){W=innerWidth;H=innerHeight}
+  for(const n of all)Object.assign(n,n.home);measureSky(all,1);
+  let best=null,bs=1e9;
+  for(let i=0;i<120;i++){
+    skyYaw=Math.random()*Math.PI*2;skyPitch=(Math.random()-.5)*Math.PI*.8;skyZoom=1;
+    /* zoom con el que esa orientacion llena la pantalla (dejando sitio a los nombres) */
+    let fx=1,fy=1;for(const n of all){const q=skyPoint(n);fx=Math.max(fx,Math.abs(q.x-W/2));fy=Math.max(fy,Math.abs(q.y-CY()))}
+    skyZoom=Math.max(.8,Math.min(1.7,(W/2-(W<600?44:90))/fx,((H-TOP-BOT)/2-24)/fy));
+    const p=all.map(n=>({n,...skyPoint(n)}));let s=0;
+    for(let a=0;a<p.length;a++)for(let b=a+1;b<p.length;b++){
+      const ga=!p[a].n.obj,gb=!p[b].n.obj,dx=Math.abs(p[a].x-p[b].x),dy=Math.abs(p[a].y-p[b].y);
+      const m=ga&&gb?Math.max(dx/130,dy/42):Math.max(dx,dy)/(ga||gb?34:26);
+      if(m<1)s+=(1-m)*(1-m)*(ga&&gb?3:1);
+    }
+    s-=skyZoom*.6;if(s<bs){bs=s;best=[skyYaw,skyPitch,skyZoom]}
+  }
+  [skyYaw,skyPitch,skyZoom]=best;Object.assign(homeOrientation,{yaw:skyYaw,pitch:skyPitch,zoom:skyZoom});
+  W=w0;H=h0;for(const [n,x,y,z] of keep){n.x=x;n.y=y;n.z=z}
+}
+/* centro y radio de lo que se ve; el radio cambia poco a poco para que no de saltos */
+function measureSky(v,k){
+  let sx=0,sy=0,sz=0;for(const n of v){sx+=n.x;sy+=n.y;sz+=n.z}
+  const c=Math.max(1,v.length);skyCenter={x:sx/c,y:sy/c,z:sz/c};
+  let m=60;for(const n of v)m=Math.max(m,Math.hypot(n.x-skyCenter.x,n.y-skyCenter.y,n.z-skyCenter.z));
+  skyExtent+=(m-skyExtent)*k;
+}
+/* ---- Nombres: cada uno busca un hueco libre alrededor de su punto; si no lo hay, se esconde (vuelve al girar o acercar).
+   Prefiere el sitio que ya tenia, para que no bailen */
+const LH=17,tw=new Map(),labels=new Map();
+function textW(t,f){const k=f+t;if(!tw.has(k)){ctx.font=f;tw.set(k,ctx.measureText(t).width)}return tw.get(k)}
+function placeLabels(P){
+  const cand=P.filter(p=>!p.n.obj||p.n===hov||focus||p.matched).sort((a,b)=>(b.n===hov)-(a.n===hov)||(b.n===focus)-(a.n===focus)||b.matched-a.matched||(a.n.obj-b.n.obj)||b.n.adj.size-a.n.adj.size||(a.n.s<b.n.s?-1:1));
+  const used=[],seenL=new Set();
+  for(const p of cand){
+    const n=p.n,t=window.vcI18n?vcI18n.t(n.t):n.t,f=(n.obj?'':'600 ')+'13px system-ui',w=textW(t,f)+8,r=p.r+(p.matched?5:0);
+    const v=r+4+LH/2,h=r+5+w/2,S=[[0,-v],[0,v],[h,0],[-h,0],[w*.32,-v],[-w*.32,-v],[w*.32,v],[-w*.32,v]];
+    let L=labels.get(n);const order=[...S.keys()];if(L&&L.i!=null){order.splice(order.indexOf(L.i),1);order.unshift(L.i)}
+    let got=null;
+    for(const strict of [true,false]){
+      for(const i of order){
+        const x=Math.max(w/2+6,Math.min(W-w/2-6,p.x+S[i][0])),y=p.y+S[i][1];
+        if(y<TOP-8||y>H-BOT+14)continue;
+        const b=[x-w/2,y-LH/2,x+w/2,y+LH/2];
+        if(b[2]>W-68&&b[3]>H-92)continue; /* boton de recentrar */
+        if(used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;
+        /* no tapar otros puntos (en el segundo intento solo importan los de los grupos) */
+        if(P.some(q=>{if(!strict&&q.n.obj)return false;const cx=Math.max(b[0],Math.min(b[2],q.x)),cy=Math.max(b[1],Math.min(b[3],q.y));return Math.hypot(cx-q.x,cy-q.y)<q.r+(q===p?0:1)}))continue;
+        got={i,x,y,b};break;
+      }
+      if(got)break;
+    }
+    if(!L){L={a:0};labels.set(n,L)}
+    seenL.add(n);L.t=t;L.f=f;L.on=!!got;
+    if(got){
+      used.push(got.b);const ox=got.x-p.x,oy=got.y-p.y;
+      if(L.a<.03||L.ox==null){L.ox=ox;L.oy=oy}else{L.ox+=(ox-L.ox)*.25;L.oy+=(oy-L.oy)*.25}
+      L.i=got.i;
+    }
+  }
+  for(const [n,L] of labels)if(!seenL.has(n))L.on=false;
+}
+layoutSky();chooseOrientation();
 const pos=n=>focus?groupPoint(n):(()=>{const p=skyPoint(n);return[p.x,p.y]})();
 
 function draw(){
@@ -690,16 +772,11 @@ function draw(){
   if(!window.__sync&&document.body.classList.contains('lugar-cover')){requestAnimationFrame(draw);return}
   step();
   // Centro geométrico de la vista activa, usado para ambas modalidades de rotación.
-  let sx=0,sy=0,sz=0;
-  for(const n of view){sx+=n.x;sy+=n.y;sz+=n.z}
-  const count=Math.max(1,view.length);
-  skyCenter={x:sx/count,y:sy/count,z:sz/count};
-  skyExtent=1;
-  for(const n of view)skyExtent=Math.max(skyExtent,Math.abs(n.x-skyCenter.x),Math.abs(n.y-skyCenter.y),Math.abs(n.z-skyCenter.z));
+  measureSky(view,.12);
   if(focus){
     // Conserva el autoajuste que tenían las vistas de grupo antes de añadir controles 3D.
-    let m=1;for(const n of view)m=Math.max(m,Math.abs(n.x),Math.abs(n.y));
-    const target=Math.min(Math.max(Math.min(W,H)/2/(m+70),.3),2.2);sc+=(target-sc)*.06;
+    let mx=1,my=1;for(const n of view){mx=Math.max(mx,Math.abs(n.x));my=Math.max(my,Math.abs(n.y))}
+    const target=Math.min(Math.max(Math.min(W/2/(mx+70),(H-TOP-BOT)/2/(my+30)),.3),2.2);sc+=(target-sc)*.06;
   }
   ctx.clearRect(0,0,W,H);
   const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'#0c1030');g.addColorStop(1,'#05060f');
@@ -709,16 +786,17 @@ function draw(){
     if(!view.includes(a)||!view.includes(b))continue;
     const on=hov&&(a===hov||b===hov),[x1,y1]=pos(a),[x2,y2]=pos(b);
     if(focus)ctx.strokeStyle=on?'rgba(255,212,121,.7)':'rgba(138,180,255,.22)';
-    else{const za=skyPoint(a).z,zb=skyPoint(b).z;ctx.strokeStyle=on?'rgba(255,212,121,.78)':(za<-.15&&zb<-.15?'rgba(138,180,255,.045)':'rgba(138,180,255,.18)');}
+    else{const zm=(skyPoint(a).z+skyPoint(b).z)/2;ctx.strokeStyle=on?'rgba(255,212,121,.78)':'rgba(138,180,255,'+(.2+.1*Math.max(-1,Math.min(1,zm))).toFixed(3)+')';}
     ctx.lineWidth=on?1.4:.8;
     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
   }
-  for(const n of view){
-    const [x,y]=pos(n),r=R(n),near=hov&&(n===hov||hov.adj.has(n.s)),matched=searchTerm.trim()&&matches.has(n.s);
-    const depth=focus?0:skyPoint(n).z;
+  /* de atras adelante; los de detras, algo mas tenues y pequenos */
+  const P=view.map(n=>{const q=focus?null:skyPoint(n),[x,y]=q?[q.x,q.y]:pos(n),d=q?Math.max(-1,Math.min(1,q.z)):1;return{n,x,y,d:q?d:0,r:R(n)*(q?1+.14*d:1),fade:q?.78+.22*d:1,matched:!!searchTerm.trim()&&matches.has(n.s)}}).sort((a,b)=>a.d-b.d);
+  for(const p of P){
+    const {n,x,y,r}=p,near=hov&&(n===hov||hov.adj.has(n.s)),matched=p.matched;
     ctx.globalAlpha=searchTerm.trim()&&!matched&&!onlyMatches?.3:(hov&&!near?.35:1);
-    if(!focus&&depth<-.15)ctx.globalAlpha*=.28;
-    ctx.shadowBlur=n===hov?24:(!focus&&depth<-.15?4:12);ctx.shadowColor=n.obj?'#ffd479':'#8ab4ff';
+    p.al=ctx.globalAlpha;ctx.globalAlpha*=p.fade;
+    ctx.shadowBlur=n===hov?24:12;ctx.shadowColor=n.obj?'#ffd479':'#8ab4ff';
     ctx.fillStyle=n.obj?'#ffd479':'#cfe0ff';
     ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.shadowBlur=0;
     if(matched){
@@ -726,9 +804,18 @@ function draw(){
       ctx.save();ctx.globalAlpha=1;ctx.shadowColor='#ff304f';ctx.shadowBlur=14;
       ctx.strokeStyle='#ff304f';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+5,0,6.283);ctx.stroke();ctx.restore();
     }
-    if((!n.obj||n===hov||focus)&& (focus||depth>-.25||n===hov)){ctx.fillStyle='#c9d1f2';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(window.vcI18n?vcI18n.t(n.t):n.t,x,y-r-7)}
     ctx.globalAlpha=1;
   }
+  placeLabels(P);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  for(const p of P){
+    const L=labels.get(p.n);if(!L)continue;
+    L.a+=((L.on?1:0)-L.a)*(window.__sync?1:.16);if(L.a<.03||L.ox==null)continue;
+    const x=p.x+L.ox,y=p.y+L.oy;ctx.font=L.f;ctx.globalAlpha=L.a*p.al*(.5+.5*p.fade);
+    ctx.strokeStyle='rgba(6,8,24,.85)';ctx.lineWidth=3.5;ctx.strokeText(L.t,x,y);
+    ctx.fillStyle=p.n.obj?'#ffe6b0':'#dbe3ff';ctx.fillText(L.t,x,y);
+  }
+  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
   if(!window.__sync)requestAnimationFrame(draw);
 }
 
@@ -2408,7 +2495,7 @@ vcSky(document.getElementById("sky"),()=>document.body.classList.contains("princ
 <script src="vc-i18n.js?v=81"></script>
 <script src="lluvias.js?v=1"></script>
 <script src="temporadas.js?v=2"></script>
-<script src="bitacora.js?v=15" data-src="bitacora.json?v=1"></script>
+<script src="bitacora.js?v=16" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>
 <script src="vero.js?v=31" defer></script>
