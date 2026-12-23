@@ -736,7 +736,9 @@ function draw(){
 const noLinks=x=>{const c=x.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.remove());return c.textContent.trim()};
 const pageUrl=s=>new URL(('../'+s.split('/').map(encodeURIComponent).join('/')).replace(/index$/,''),location.href).href;
 const cache=new Map();
+/* los grupos (catalogos, telescopios) no tienen pagina publica: solo se lee la de los objetos (tools/cerrar-notas.mjs) */
 function preview(n){
+  if(!n.obj)return Promise.resolve({img:'',txt:''});
   if(!cache.has(n.s))cache.set(n.s,(async()=>{
     try{
       const u=pageUrl(n.s),doc=new DOMParser().parseFromString(await(await fetch(u)).text(),'text/html');
@@ -815,12 +817,12 @@ const fichasReady=fetch('fichas.json?v=10').then(r=>r.json()).then(j=>{FMAP=j;FI
 function openFull(n){
   closeMini();
   if(FICHAS.has(n.s)){openFicha(n);return}
-  document.body.classList.add('open');$('frame').src=pageUrl(n.s);
 }
 function openPanel(n){openMini(n)}
 const mini=$('mini'),dcache=new Map();let miniTok=0,miniNode=null;
 function closeMini(){miniTok++;document.body.classList.remove('mini-open')}
 function detail(n){
+  if(!n.obj)return Promise.resolve({img:'',date:'',txt:''});
   if(!dcache.has(n.s))dcache.set(n.s,(async()=>{
     try{
       const u=pageUrl(n.s),doc=new DOMParser().parseFromString(await(await fetch(u)).text(),'text/html');
@@ -1073,7 +1075,7 @@ const wrap=document.getElementById('ss-wrap');
 if(wrap){
 const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const _op=openPanel;
-openPanel=function(n){const f=document.getElementById('mfull');if(f)f.style.display=(n&&n._syn)?'none':'';return _op.call(this,n)};
+openPanel=function(n){const f=document.getElementById('mfull');if(f){const ver=()=>{f.style.display=(n&&(n._syn||!FICHAS.has(n.s)))?'none':''};ver();fichasReady.then(ver)}return _op.call(this,n)};
 function astro(nm){
   const k=nrm(nm);
   const real=all.find(n=>n.obj&&(nrm(n.t)===k||nrm(n.t).startsWith(k+' ')));
@@ -2405,7 +2407,7 @@ vcSky(document.getElementById("sky"),()=>document.body.classList.contains("princ
 </script>
 <script src="vc-i18n.js?v=81"></script>
 <script src="lluvias.js?v=1"></script>
-<script src="temporadas.js?v=1"></script>
+<script src="temporadas.js?v=2"></script>
 <script src="bitacora.js?v=15" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>

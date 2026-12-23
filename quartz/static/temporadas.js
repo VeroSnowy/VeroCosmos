@@ -1632,7 +1632,7 @@
     '.b-bn-go{flex:none;align-self:flex-start;margin-top:7px;padding:7px 14px;border:0;border-radius:999px;background:var(--acc);color:#141833;font:650 13px/1 system-ui,sans-serif;cursor:pointer;transition:transform .18s ease,filter .18s ease}.b-bn-go:hover,.b-bn-go:focus-visible{transform:translateY(-1px);filter:brightness(1.1);outline:none}' +
     '.b-bn.b-hasvero .b-bn-x{display:none}.b-bn-vero.b-ancha{top:auto;bottom:4px;height:96%;object-position:bottom}.b-bn-vero{position:absolute;right:3%;top:10px;z-index:-1;height:175%;max-width:40%;object-fit:contain;object-position:top;filter:drop-shadow(0 6px 18px #000a);pointer-events:none}.b-bn.b-hasvero .b-bn-d{right:30%}' +
     '@media(prefers-reduced-motion:reduce){.b-bn-star{animation:none}}' +
-    '@media(max-width:700px){.b-bn{min-height:112px;padding:14px 14px 12px;flex-direction:column;align-items:flex-start;gap:8px}.b-bn-tx{max-width:74%}.b-bn-t{font-size:20px}.b-bn-s{font-size:12.5px}.b-bn-d{width:30%;right:2%}}'
+    '@media(max-width:700px){.b-bn{min-height:112px;padding:14px 14px 12px;flex-direction:column;align-items:flex-start;gap:8px}.b-bn-tx{max-width:74%}.b-bn.b-hasvero .b-bn-tx{max-width:58%}.b-bn-vero{max-width:38%;right:1%}.b-bn.b-t-carnaval .b-bn-vero{max-width:32%;right:8%}.b-bn.b-t-carnaval .b-bn-tx{max-width:55%}.b-bn-t{font-size:20px}.b-bn-s{font-size:12.5px}.b-bn-d{width:30%;right:2%}}'
 
   /* crea el banner. o: { items, lang, imgs (clave -> url), head(it), when(it), chip(it), go(id) } */
   function banner(o) {
