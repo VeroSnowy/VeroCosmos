@@ -53,7 +53,7 @@
     m.perlas.forEach((p, i) => campana([88, 91, 93, 96, 98][i * 3 % 5], t + p, .018, .5, -.35 + i * .05))
     ;[81, 88, 95].forEach((n, i) => campana(n, t + m.gema + i * .035, .075 - i * .017, 2.1, -.2))    /* anillo de diamante */
     grave(t + m.corona, 72, 34, 1.35, .42, .03)                                                     /* totalidad */
-    acorde([33, 45, 52, 59, 60, 64], t + m.corona, m.fin - m.corona + .3, .13, .5, .32, 260, 2300, .9)
+    acorde([33, 45, 52, 59, 60, 64], t + m.corona, m.fin - m.corona + 1.3, .13, .5, 1.25, 260, 2300, .9)
     grillos(t + m.gema + .1, m.fin - m.gema, .008)
     m.cartas.forEach((k, i) => { aire(t + k.t, .6, .05, 1700, 240, 1.3, k.pan, .26, .5); if (i % 2) campana([84, 88, 91, 95][i % 4] + 12, t + k.t + .3, .008, .6, k.pan * .5) })
   }

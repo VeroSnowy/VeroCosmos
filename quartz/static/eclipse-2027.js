@@ -337,6 +337,7 @@
       /* en la dirección solo va el nombre de un municipio elegido; con el GPS no se escribe nada */
       const u = new URL(location.href); if (l.gps) u.searchParams.delete('lugar'); else u.searchParams.set('lugar', l.id)
       history.replaceState(null, '', u)
+      try { if (window.frameElement && frameElement.id === 'vc-eclipse-marco' && frameElement.dado) top.History.prototype.replaceState.call(top.history, top.history.state, '', u) } catch (e) { }
       if (l.gps) sessionStorage.removeItem('ec-lugar'); else sessionStorage.setItem('ec-lugar', l.id)
     } catch (e) { }
   }
@@ -437,6 +438,8 @@
   VJ.cielo(); VJ.tema('eclipse'); VJ.barra(T('sub'), T('cab'), '')
   document.title = T('titulo')
   document.body.classList.remove('con-sonido')
+  /* si se llegó desde la portada sin cambiar de página y luego se recargó, «atrás» cambia la dirección pero no la página: se carga */
+  if (top === window) { const mia = location.pathname; addEventListener('popstate', () => { if (location.pathname !== mia) location.reload() }) }
   /* botón del sonido de la entrada: el mismo ajuste que en los juegos. Al activarlo suena el acorde de la corona */
   {
     const viejo = $('#sonido'), S = window.vcEclipseSon, TS = { es: ['Silenciar el sonido', 'Activar el sonido'], en: ['Mute the sound', 'Turn the sound on'], fr: ['Couper le son', 'Activer le son'] }[LANG]
@@ -501,14 +504,16 @@
       if (scrollY > 4) return E.fin()
       const a = a0.getBoundingClientRect(), b = disco.getBoundingClientRect(), k = a.width / b.width
       const X = a.left + a.width / 2 - b.left - b.width / 2, Y = a.top + a.height / 2 - b.top - b.height / 2
-      const an = (e, f, d, w, g) => { const x = e.animate(f, { duration: d, delay: w || 0, easing: g || 'ease-out', fill: 'backwards' }); E.an.push(x); return x }
-      try { vcEclipseSon.llega() } catch (e) { }
+      const an = (e, f, d, w, g) => { const x = e.animate(f, { duration: d, delay: w || 0, easing: g || 'ease-out', fill: 'backwards' }); E.an.push(x); if (E.espera) x.pause(); return x }
       const crece = an(disco, [{ transform: 'translate(' + X + 'px,' + Y + 'px) scale(' + k + ')' }, { transform: 'none' }], 1050, 90, 'cubic-bezier(.5,0,.15,1)')
       an($('.c2'), [{ opacity: 0 }, {}], 900, 300); an($('.cr'), [{ opacity: 0 }, {}], 700, 200)
-      an($('.est'), [{ opacity: 0 }, { opacity: 1 }], 1000, 350); an($('.tit'), [{ opacity: 0 }, { opacity: 1 }], 900, 700)
+      if (!E.espera) an($('.est'), [{ opacity: 0 }, { opacity: 1 }], 1000, 350); an($('.tit'), [{ opacity: 0 }, { opacity: 1 }], 900, 700)
       an($('.nub'), [{ opacity: 0 }, {}], 1300, 420)
-      if (!E.dir) { an($('.hor'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], 1050, 160, 'cubic-bezier(.25,.6,.2,1)'); an($('.cre'), [{ opacity: 0, transform: 'translateY(45%)' }, {}], 1100, 260) }
-      an(t, [{ opacity: 1 }, { opacity: 0 }], 130).onfinish = () => t.remove()
+      if (E.espera) an($('.cre'), [{ opacity: .3 }, {}], 1100); else if (!E.dir) { an($('.hor'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], 1050, 160, 'cubic-bezier(.25,.6,.2,1)'); an($('.cre'), [{ opacity: 0, transform: 'translateY(45%)' }, {}], 1100, 260) }
+      /* dentro de la portada: queda pintada en su primer fotograma, con las montañas puestas, y arranca cuando llega el relevo */
+      if (E.espera) { t.remove(); E.lista = true; await E.espera; if (!E.telon) return; E.an.forEach(x => x.play()) }
+      else an(t, [{ opacity: 1 }, { opacity: 0 }], 130).onfinish = () => t.remove()
+      try { vcEclipseSon.llega() } catch (e) { }
       setTimeout(() => H.classList.remove('ent'), 620)
       await crece.finished; await new Promise(r => setTimeout(r, 500))
     } catch (e) { return E.fin() }

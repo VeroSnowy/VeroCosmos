@@ -463,6 +463,73 @@ body.mini-open #mini{height:100dvh}
 #featured-games-link .featured-icon{width:40px;height:40px}
 #featured-games-link .featured-name{font-size:17px}
 #featured-games-link .featured-description{font-size:12px}}
+/* tarjeta «Eclipse de 2027», debajo de la Bitácora: mismos estilos */
+#featured-eclipse-link{display:flex;align-items:center;gap:15px;margin-top:10px;padding:16px 18px;border:1px solid #343d63;border-radius:13px;background:linear-gradient(120deg,#111a35d9,#0b1025d9);color:var(--fg);text-decoration:none;box-shadow:0 12px 34px #0003;backdrop-filter:blur(12px);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#featured-eclipse-link:hover,#featured-eclipse-link:focus-visible{transform:translateY(-3px);border-color:#8199d8;background:linear-gradient(120deg,#182448ed,#101832ed);outline:none}
+#featured-eclipse-link .featured-icon{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid #414e7a;border-radius:10px;background:#192443;color:#b9c9ff}
+#featured-eclipse-link .featured-icon svg{width:25px;height:25px}
+#featured-eclipse-link .featured-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#featured-eclipse-link .featured-name{font:400 19px/1.2 "Iowan Old Style",Georgia,serif;color:#f5f7ff}
+#featured-eclipse-link .featured-description{font-size:13px;line-height:1.45;color:#aeb9dd}
+#featured-eclipse-link .featured-arrow{flex:none;color:#8798c9;font-size:20px;transition:transform .2s ease}
+#featured-eclipse-link:hover .featured-arrow{transform:translateX(3px)}
+@media(max-width:700px){#featured-eclipse-link{padding:12px 14px;gap:12px}
+#featured-eclipse-link .featured-icon{width:40px;height:40px}
+#featured-eclipse-link .featured-name{font-size:17px}
+#featured-eclipse-link .featured-description{font-size:12px}}
+/* si en esta columna los textos ocupan mas lineas, crece hacia abajo sin mover las demas tarjetas */
+@media(min-width:701px){#featured-eclipse-link{margin-bottom:-18px}}
+/* entrada al eclipse de 2027: puesta de sol, eclipse y oscuridad que se traga la portada (solo se animan transform y opacity).
+   .ec-bg va detras de las tarjetas (cielo, nubes, horizonte); #ec, por delante (Sol, Luna, corona, polvo) */
+.ec-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.ec-bg *,#ec *{position:absolute;pointer-events:none}
+.ec-bg>*,#ec>*{will-change:transform,opacity}
+.ec-bg .ec-sky{inset:0;opacity:0;background:linear-gradient(180deg,#0b1030 0,#1c2150 24%,#3d3570 44%,#7a5080 59%,#bd7b7a 72%,#eab07a 84%,#f7d08a 93%)}
+.ec-bg .ec-halo{left:50%;top:var(--cy);width:calc(var(--r)*11);height:calc(var(--r)*11);margin:calc(var(--r)*-5.5) 0 0 calc(var(--r)*-5.5);background:radial-gradient(closest-side,#ffe6bab8 0 16%,#f5c48a80 28%,#dd987a48 50%,#a0708a1c 74%,#a0708a00)}
+.ec-bg .ec-nube{left:-6%;width:112%;opacity:0}
+/* nubes con volumen: cada una lleva encima su version de noche, que aparece al irse el Sol */
+.ec-nb{opacity:0;will-change:transform,opacity}
+.ec-nb img{left:0;top:0;width:100%;height:100%;max-width:none;display:block}
+.ec-nb img+img{opacity:0;filter:saturate(.62) brightness(.42) hue-rotate(-18deg);will-change:opacity}
+.ec-bg .ec-banco{left:50%;width:var(--nw);height:calc(var(--nw)*.275);margin-left:calc(var(--nw)/-2);bottom:calc(var(--hh)*.34)}
+#ec .ec-n1,#ec .ec-n2{left:50%;top:var(--cy);width:calc(var(--r)*var(--w));height:calc(var(--r)*var(--w)*.489);margin:calc(var(--r)*var(--w)*-.2445) 0 0 calc(var(--r)*var(--w)/-2)}
+#ec .ec-n1{--w:3.5}#ec .ec-n2{--w:2.9}
+.ec-bg .ec-dark{left:50%;top:var(--cy);width:640px;height:640px;margin:-320px 0 0 -320px;opacity:0;background:radial-gradient(closest-side,#02030a 0 66%,#02030ae8 74%,#03051299 86%,#05081c40 94%,#05081c00)}
+.ec-bg .ec-est{inset:0;width:100%;height:100%;opacity:0}
+.ec-bg .ec-fug{left:0;top:0;width:var(--l);height:2px;margin-top:-1px;opacity:0;transform-origin:100% 50%;border-radius:2px;background:linear-gradient(90deg,#b9c9ff00,#b9c9ff80 62%,#fff6d8 96%,#fff)}
+.ec-bg .ec-fug::after{content:"";position:absolute;right:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:radial-gradient(closest-side,#fff 0 18%,#dfe7ff80 40%,#b9c9ff00)}
+.ec-bg .ec-crep{left:0;right:0;bottom:0;height:var(--hc);opacity:0;background:linear-gradient(0deg,#f0b065d0 0 var(--hb0),#d98d6da0 calc(var(--hb0) + 9%),#8a628a66 calc(var(--hb0) + 24%),#3d457a33 calc(var(--hb0) + 42%),#3d457a00)}
+.ec-bg .ec-sinh{background:radial-gradient(70% 62% at 24% 104%,#0b1025 0 99%,#0b102500),radial-gradient(80% 84% at 82% 108%,#111835 0 99%,#11183500),radial-gradient(90% 92% at 40% 112%,#1a2247 0 99%,#1a224700)}
+.ec-bg .ec-hor{left:var(--hx);bottom:-1px;width:var(--hw);height:var(--hh)}
+.ec-bg .ec-hor>*{inset:0;width:100%;height:100%;display:block}
+.ec-bg .ec-hor .ec-m{-webkit-mask:var(--hs) 0 0/100% 100% no-repeat;mask:var(--hs) 0 0/100% 100% no-repeat;will-change:opacity}
+.ec-bg .ec-filo{top:-2px;bottom:2px;background:radial-gradient(60% 120% at var(--sx) 30%,#fff0c0 0,#f8d874 38%,#d98d6d70 78%,#7a4f7d30)}
+.ec-bg .ec-bano{background:radial-gradient(52% 95% at var(--sx) 0,#f8c874a6 0,#d98d6d5c 42%,#7a4f7d1f 80%,#7a4f7d00)}
+#ec{position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+#ec .ec-tint{inset:0;opacity:0;background:radial-gradient(circle at 50% var(--cy),#ffe2a040 0,#f0b06524 42%,#7a4f7d14 100%)}
+#ec .ec-cold{inset:0;opacity:0;background:#070d2c}
+#ec .ec-polvo{inset:0;width:100%;height:100%}
+#ec .ec-end{inset:0;opacity:0;background:#02030a}
+#ec .ec-sys{left:50%;top:var(--cy);width:0;height:0}
+#ec .ec-sys>*{left:calc(var(--k)*var(--r)*-1);top:calc(var(--k)*var(--r)*-1);width:calc(var(--k)*var(--r)*2);height:calc(var(--k)*var(--r)*2);border-radius:50%;will-change:transform,opacity}
+#ec .ec-ray{--k:4.4;opacity:0;-webkit-mask:radial-gradient(closest-side,#000 0 22%,#0009 36%,#0003 66%,#0000);mask:radial-gradient(closest-side,#000 0 22%,#0009 36%,#0003 66%,#0000)}
+#ec .ec-glow{--k:2.5;background:radial-gradient(closest-side,#fff6d8 0 38%,#ffe7b0d0 42%,#f8cf867a 54%,#eda8722e 76%,#eda87200)}
+#ec .ec-cor0{--k:3.2;opacity:0;background:radial-gradient(closest-side,#fff 0 30%,#fff6d8d9 33%,#cfdaff80 41%,#b9c9ff36 58%,#b9c9ff12 78%,#b9c9ff00)}
+#ec .ec-cor{--k:3.2;opacity:0;border-radius:0;max-width:none}
+#ec .ec-ini{--k:1.22;opacity:0;background:radial-gradient(closest-side,#fff6d800 0 78%,#fff6d8e0 82.5%,#dfe7ff70 87%,#b9c9ff00)}
+#ec .ec-fin{--k:1;opacity:0;background:#000;box-shadow:0 0 0 1.5px #fff6d8,0 0 34px 6px #b9c9ff66}
+#ec .ec-disc{--k:1;overflow:hidden}
+#ec .ec-disc *{inset:0;width:100%;height:100%;border-radius:50%;will-change:transform,opacity}
+#ec .ec-sun{background:radial-gradient(circle at 50% 50%,#fffbe6 0,#ffeaa0 45%,#f8d874 72%,#f6b94c 100%)}
+#ec .ec-luz{background:radial-gradient(circle at 50% 50%,#fffbe8c0 0,#fff3c870 48%,#ffd98a30 78%,#f0a05050 100%)}
+#ec .ec-moon{background:#000}
+#ec .ec-luna{opacity:0}
+#ec .ec-perla{--k:.085;opacity:0;background:radial-gradient(closest-side,#fff 0 30%,#fff6d8d0 44%,#ffe9a850 66%,#ffe9a800)}
+#ec .ec-gem{--k:.55;opacity:0;background:radial-gradient(closest-side,#fff 0 11%,#fffbe6c8 20%,#dfe7ff52 44%,#b9c9ff18 70%,#b9c9ff00)}
+#ec .ec-gem i{left:50%;top:50%;width:calc(var(--r)*var(--w));height:var(--g);margin:calc(var(--g)/-2) 0 0 calc(var(--r)*var(--w)/-2);border-radius:50%;background:radial-gradient(closest-side,#fff 0 12%,#fff6d8b0 32%,#b9c9ff50 64%,#b9c9ff00);transform:rotate(var(--a))}
+.ec-lz{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;border:1px solid #ffe2a0;background:radial-gradient(circle at var(--lx) var(--ly),#ffd98a8c 0,#f0b06542 38%,#f0b06500 82%);-webkit-mask:radial-gradient(circle at var(--lx) var(--ly),#000 0,#000a 45%,#0000 100%);mask:radial-gradient(circle at var(--lx) var(--ly),#000 0,#000a 45%,#0000 100%)}
+body.ec-on #featured-tools .ft-col>a,body.ec-on #contacts{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.ec-on #featured-tools .ft-col>a{position:relative}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="color-scheme" content="dark">
@@ -1038,12 +1105,287 @@ menu.append(sec,ml);
 /* paginas propias: la guia para docentes y el eclipse de 2027 (este, en «Ágora») */
 const extra=(id,txt,url,svg)=>{const a=document.createElement('a');a.id=id;a.innerHTML='<span>'+txt+'</span>'+svg;const u=()=>{const l=window.vcI18n?vcI18n.lang:vcRutas.parse(top.location.pathname).lang;return url(l)};try{a.href=u()}catch(e){}a.addEventListener('click',ev=>{ev.preventDefault();try{localStorage.setItem('vc-lang',vcI18n.lang)}catch(e){}try{top.location.href=new URL(u(),location.href).href}catch(e){location.href=u()}});return a};
 menu.append(extra('teachers-page-link','Para profes',l=>vcRutas.juego('profes',l),'<svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8.5h6M7 11.5h10"/></svg>'));
-sec.before(extra('eclipse-page-link','Eclipse de 2027',l=>vcRutas.path('eclipse',l),'<svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 1 0 10 6.6 6.6 0 0 0 0-10z" fill="currentColor"/><path d="M12 2.2v1.6M12 20.2v1.6M2.2 12h1.6M20.2 12h1.6M5.1 5.1l1.1 1.1M17.8 17.8l1.1 1.1M5.1 18.9l1.1-1.1M17.8 6.2l1.1-1.1"/></svg>'));
+/* eclipse de 2027: enlace del menu y, hasta que pase, tarjeta en «Ágora» debajo de la Bitacora; desde la portada se entra con animacion (vcEclipse) */
+{
+const SOL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 1 0 10 6.6 6.6 0 0 0 0-10z" fill="currentColor"/><path d="M12 2.2v1.6M12 20.2v1.6M2.2 12h1.6M20.2 12h1.6M5.1 5.1l1.1 1.1M17.8 17.8l1.1 1.1M5.1 18.9l1.1-1.1M17.8 6.2l1.1-1.1"/></svg>';
+const NOM='Eclipse de 2027',urlE=()=>{let l='es';try{l=window.vcI18n?vcI18n.lang:vcRutas.parse(top.location.pathname).lang}catch(e){}return vcRutas.path('eclipse',l)};
+const liga=a=>{
+  const h=()=>{try{a.href=urlE()}catch(e){}};h();addEventListener('vc-lang',h);
+  const pre=()=>{h();if(window.vcEclipse)vcEclipse.pre(a.href)};
+  ['pointerenter','focus','pointerdown'].forEach(t=>a.addEventListener(t,pre));
+  a.addEventListener('click',ev=>{
+    h();
+    if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button)return;   /* pestaña o ventana nueva: enlace normal */
+    ev.preventDefault();try{localStorage.setItem('vc-lang',vcI18n.lang)}catch(e){}
+    if(window.vcEclipse)vcEclipse.go(a.href);else try{top.location.href=a.href}catch(e){location.href=a.href}
+  });
+  return a;
+};
+const me=document.createElement('a');me.id='eclipse-page-link';me.innerHTML='<span>'+NOM+'</span>'+SOL.replace('<svg ','<svg class="map-icon" ');
+sec.before(liga(me));
+const ag=$('featured-log-link');
+if(ag&&new Date()<new Date(2027,7,3)){
+  const ec=document.createElement('a');ec.id='featured-eclipse-link';ec.setAttribute('aria-label','Abrir '+NOM);
+  ec.innerHTML='<span class="featured-icon" aria-hidden="true">'+SOL+'</span><span class="featured-copy"><span class="featured-name">'+NOM+'</span><span class="featured-description">Total en el sur de España.</span></span><span class="featured-arrow" aria-hidden="true">→</span>';
+  ag.after(liga(ec));
+}
+}
 const fc=document.createElement('a');fc.id='featured-games-link';fc.href=URLJ;fc.setAttribute('aria-label','Abrir '+NAME);
 fc.innerHTML='<span class="featured-icon" aria-hidden="true">'+JUE+'</span><span class="featured-copy"><span class="featured-name">'+NAME+'</span><span class="featured-description">Aprende el cielo jugando.</span></span><span class="featured-arrow" aria-hidden="true">→</span>';
 const c3=document.createElement('div');c3.className='ft-col';c3.id='edu-col';c3.setAttribute('aria-label','Educación');
 const h=document.createElement('h3');h.textContent='Educación';c3.append(h,fc);ft.append(c3);
 fc.addEventListener('click',ir);ml.addEventListener('click',ir);
+}
+/* Entrada a la pagina del eclipse de 2027 desde la portada (2,9 s): el Sol se pone, la Luna lo tapa, perlas de Baily, anillo de
+   diamante, corona, y la oscuridad se traga las tarjetas. Ultimo fotograma = primer fotograma de la pagina del eclipse: fondo #02030a,
+   corona.webp de lado 6.4R, disco #000 de radio R=min(24vw,21vh) con luna.webp al .55 y el anillo; se avisa con sessionStorage['vc-eclipse-entra'].
+   Para que no haya corte, la pagina del eclipse se carga debajo, en un marco de la ventana de arriba, y toma el relevo sin cambiar
+   de pagina (marco, entrega): la direccion cambia con pushState y «atras» la quita. Si no llega a tiempo, se navega como siempre.
+   Otro clic o Esc la salta; sin animaciones (sistema o ajustes) se navega sin mas; al volver atras la portada queda intacta.
+   Si las imagenes no llegan a tiempo, quedan los degradados de debajo. */
+{
+const T=2900,RELEVO=2440;let run=null,esp=null;const hechas=new Set(),IMG={};
+const topW=()=>{try{void top.document.body;return top}catch(e){return window}};
+const quieto=()=>!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ahorro=()=>{const c=navigator.connection;return!!c&&(c.saveData||/2g/.test(c.effectiveType||''))};
+function dibujos(){
+  /* si alguno fallo la vez anterior, se vuelve a pedir */
+  for(const k in IMG)if(IMG[k].complete&&!IMG[k].naturalWidth)delete IMG[k];
+  for(const[k,f]of[['sol','sol.webp'],['luna','luna.webp'],['corona','corona.webp'],['hor','horizonte.svg'],['banco','nubes.webp'],['nube','nube.webp']])if(!IMG[k]){const i=IMG[k]=new Image();i.alt='';i.decoding='async';i.src=new URL('eclipse/'+f,location.href).href}
+  return IMG;
+}
+const lista=i=>i.complete&&i.naturalWidth>0;
+function pre(u){
+  if(!quieto())dibujos();
+  if(hechas.has(u)||ahorro())return;hechas.add(u);
+  const link=h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.append(l)};
+  link(u);
+  fetch(u).then(r=>r.ok?r.text():'').then(t=>{for(const m of t.matchAll(/<(?:script[^>]*?\ssrc|link[^>]*?rel="stylesheet"[^>]*?\shref)="(\/static\/[^"]+)"/g))link(m[1])}).catch(()=>{});
+}
+/* en reposo, unos segundos despues de cargar la portada, se van trayendo los dibujos */
+if($('featured-eclipse-link')&&!quieto()&&!ahorro()){
+  const ya=()=>setTimeout(()=>{const f=()=>{if(document.body.classList.contains('principal-page'))dibujos()};window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):f()},3000);
+  document.readyState==='complete'?ya():addEventListener('load',ya);
+}
+function nav(u){const w=topW();try{w.location.href=u}catch(e){location.href=u}}
+/* ---- el marco con la pagina del eclipse ---- */
+let puesto=null;
+function marco(u){
+  try{
+    const w=topW();if(w===window||!w.history.pushState||new URL(u,w.location.href).origin!==w.location.origin)return null;
+    const f=w.document.createElement('iframe');f.id='vc-eclipse-marco';f.title='Eclipse de 2027';f.inert=true;f.ecSon=window.vcEclipseSon;
+    f.style.cssText='position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;border:0;display:block;z-index:10000;background:#02030a;opacity:.004;will-change:opacity;pointer-events:none';
+    f.addEventListener('load',()=>{f.cargado=true});f.src=u;w.document.body.append(f);return f;
+  }catch(e){return null}
+}
+const lleno=f=>{try{const E=f.contentWindow.ecEntrada;return E?!!E.lista||(!E.telon&&!!f.cargado):!!f.cargado&&!!f.contentDocument.querySelector('.hero')}catch(e){return false}};
+/* antes del relevo, las montanas se deslizan hasta el sitio exacto que tienen en la pagina del eclipse (dibujo de 1600x300) */
+function alinea(r,hx,hw){
+  if(run!==r||r.ya)return;if(!lleno(r.f)){r.tm.push(setTimeout(()=>alinea(r,hx,hw),50));return}
+  try{
+    const e=r.f.contentDocument.querySelector('.hero .hor'),b=e.getBoundingClientRect(),c=r.f.contentWindow.getComputedStyle(e),x=(parseFloat(c.backgroundPositionX)||0)/100;
+    const k=/auto/.test(c.backgroundSize)?b.height/300:Math.max(b.width/1600,b.height/300),m=r.negro[1];
+    m.style.transformOrigin='0 100%';m.style.boxShadow='0 90px 0 #02030a';
+    r.an.push(m.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+(b.left+(b.width-1600*k)*x-hx)+'px,'+(b.bottom-innerHeight-1)+'px) scale('+1600*k/hw+')'}],{duration:600,easing:'ease-in-out',fill:'forwards'}));
+  }catch(e){}
+}
+/* con la pagina del eclipse encima, la portada deja de dibujar; al volver sigue donde estaba */
+const raf0=window.requestAnimationFrame;let cola=null;
+function entrega(r,prisa){
+  const f=r.f,w=topW(),d=w.document,g=f.contentWindow,yo=window.frameElement,alt=[];
+  f.style.pointerEvents='';f.style.opacity='1';const fun=f.animate([{opacity:.004},{opacity:1}],{duration:prisa?140:240,easing:'linear'});
+  /* la de History: la estadistica cuenta la visita desde la propia pagina, no dos veces */
+  w.History.prototype.pushState.call(w.history,{vcEclipse:1},'',r.u);
+  d.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l=>{const n=f.contentDocument.querySelector('link[rel="alternate"][hreflang="'+l.hreflang+'"]');if(n){alt.push([l,l.getAttribute('href')]);l.setAttribute('href',n.getAttribute('href'))}});
+  puesto={f,titulo:d.title,alt,yo};d.title=f.contentDocument.title;f.title=d.title;
+  try{g.ecEntrada.sigue(prisa)}catch(e){}
+  /* la portada se recoge cuando la pagina del eclipse ya la tapa del todo y ha pasado lo mas movido */
+  const tapa=()=>{cancelAnimationFrame(r.raf);f.inert=false;g.focus();setTimeout(recoge,2200)},recoge=()=>{limpia(0,true);if(!puesto)return;if(yo)yo.style.visibility='hidden';cola=[];window.requestAnimationFrame=c=>{cola.push(c);return 0}};
+  fun.finished.then(tapa,tapa);
+}
+function quita(){
+  const p=puesto;if(!p)return;puesto=null;calla();limpia();p.f.remove();if(p.yo)p.yo.style.visibility='';topW().document.title=p.titulo;p.alt.forEach(([l,h])=>l.setAttribute('href',h));
+  if(cola){const c=cola;cola=null;window.requestAnimationFrame=raf0;c.forEach(x=>raf0(x))}
+  window.focus();
+}
+try{if(top!==window)top.addEventListener('popstate',()=>{const e=/\/eclipse-2027\/?$/.test(top.location.pathname);if(puesto&&!e)quita();else if(e&&!puesto)top.location.reload()})}catch(e){}
+function limpia(ev,sigue){
+  esp=null;if(!run)return;if(!sigue)calla();const r=run;run=null;if(r.f&&(!puesto||puesto.f!==r.f))r.f.remove();r.tm.forEach(clearTimeout);cancelAnimationFrame(r.raf);r.an.forEach(a=>{try{a.cancel()}catch(e){}});
+  r.el.forEach(e=>e.remove());removeEventListener('keydown',r.key,true);document.body.classList.remove('ec-on');
+}
+function fin(prisa){
+  const r=run;if(!r||r.ya)return;prisa=prisa===true;
+  if(r.f){
+    if(lleno(r.f)){r.ya=true;try{entrega(r,prisa);return}catch(e){}}
+    /* aun no ha cargado: la corona respira mientras llega */
+    else if(!prisa&&performance.now()<r.tope){
+      if(!r.late&&performance.now()>r.tope-2500){r.late=true;if(IMG.corona.isConnected)r.an.push(IMG.corona.animate([{opacity:1},{opacity:.8}],{duration:900,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}))}
+      r.tm.push(setTimeout(fin,30));return}
+    r.f.remove();r.f=null;
+  }
+  r.ya=true;
+  r.el.forEach(e=>{e.style.opacity=''});r.an.forEach(a=>{try{a.finish()}catch(e){try{a.cancel()}catch(e){}}});
+  let ido=false;const ve=()=>{if(ido)return;ido=true;try{sessionStorage.setItem('vc-eclipse-entra',String(Date.now()))}catch(e){}nav(r.u)};
+  /* sin relevo: se apaga el horizonte antes de cambiar de pagina */
+  const neg=r.negro||[];if(neg[0]){neg[0].style.opacity=1;r.an.push(neg[0].animate([{opacity:0},{opacity:1}],200));neg[1].style.opacity=0;r.an.push(neg[1].animate([{opacity:0,transform:'none',composite:'replace'}],{duration:12000}))}
+  if(!neg[0])requestAnimationFrame(()=>requestAnimationFrame(ve));r.tm.push(setTimeout(ve,neg[0]?240:150),setTimeout(limpia,12000));
+}
+const calla=()=>{try{vcEclipseSon.para()}catch(e){}};
+function salta(){if(run&&run.ya)return;calla();fin(true)}
+function go(u){
+  if(run){salta();return}
+  if(esp){esp=null;nav(u);return}
+  if(!document.body.classList.contains('principal-page')||document.body.classList.contains('lugar-on')||quieto()){nav(u);return}
+  pre(u);try{vcEclipseSon.prepara()}catch(e){}const I=dibujos(),yo=esp={};
+  const ya=()=>{if(esp!==yo)return;esp=null;try{escena(u)}catch(e){limpia();nav(u)}};
+  Promise.all(Object.values(I).map(i=>i.decode?i.decode().catch(()=>{}):0)).then(ya);setTimeout(ya,250);
+}
+function escena(u){
+  const pv=$('principal-view'),W=innerWidth,H=innerHeight,cx=W/2,movil=W<=700;
+  /* radio y centro, medidos en la ventana de arriba (en el movil, vh no vale lo mismo aqui dentro) */
+  let R=Math.min(W*.24,H*.21),cy=H/2;const conM=topW()!==window;
+  if(!conM)try{const d=topW().document,p=d.createElement('div');p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:min(24vw,21vh);height:50vh';d.body.append(p);const b=p.getBoundingClientRect();p.remove();if(b.width>20){R=b.width;cy=b.height}}catch(e){}
+  /* azar repetible: la escena sale siempre igual */
+  let sem=20270802;const az=(a=1,b=0)=>{sem=(sem*16807)%2147483647;return b+(a-b)*(sem/2147483647)};
+  const mk=(c,h)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h||'';e.setAttribute('aria-hidden','true');return e};
+  /* horizonte: en pantallas estrechas se encuadra el observatorio */
+  const hh0=H*(movil?.27:.33),hw=Math.max(W*1.02,hh0*16/3),hh=hw*3/16,hx=Math.max(W*1.01-hw,Math.min(-W*.01,W*.7-hw*.788));
+  /* el Sol se pone en el centro; el ultimo brillo queda en el borde contrario a la entrada de la Luna */
+  const ang=Math.PI-.155,P=(a,k=1)=>'translate('+(Math.cos(a)*R*k).toFixed(1)+'px,'+(Math.sin(a)*R*k).toFixed(1)+'px)';
+  const perlas=[[-.66,.5],[-.55,.95],[-.47,.55],[-.33,1.25],[-.25,.6],[-.12,.9],[.09,.65],[.2,1.3],[.29,.55],[.43,1],[.5,.5],[.61,.7]];
+  const bg=mk('ec-bg','<b class="ec-sky"></b><b class="ec-halo"></b><canvas class="ec-nube"></canvas><canvas class="ec-nube"></canvas><div class="ec-nb ec-banco"></div><b class="ec-dark"></b><canvas class="ec-est"></canvas><b class="ec-fug"></b><b class="ec-crep"></b><div class="ec-hor"><b class="ec-m ec-filo"></b><b class="ec-m ec-bano"></b></div>');
+  const ov=mk('','<b class="ec-tint"></b><b class="ec-cold"></b><canvas class="ec-polvo"></canvas><b class="ec-end"></b><div class="ec-sys"><b class="ec-ray"></b><b class="ec-glow"></b><b class="ec-cor0"></b><b class="ec-ini"></b><b class="ec-fin"></b><div class="ec-disc"><b class="ec-sun"></b><b class="ec-luz"></b><b class="ec-moon"></b></div>'+perlas.map(()=>'<b class="ec-perla"></b>').join('')+'<b class="ec-gem">'+[[2.5,3,9],[1.7,2.4,69],[1.9,2.4,129],[.95,2,39],[.8,2,99],[.9,2,159]].map(([w,g,a])=>'<i style="--w:'+w+';--g:'+g+'px;--a:'+a+'deg"></i>').join('')+'</b></div><div class="ec-nb ec-n1"></div><div class="ec-nb ec-n2"></div>');
+  ov.id='ec';
+  for(const e of[bg,ov])for(const[k,v]of Object.entries({r:R+'px',cy:cy+'px',hw:hw+'px',hh:hh+'px',hx:hx+'px',hs:'url("'+IMG.hor.src+'")',sx:((cx-hx)/hw*100).toFixed(1)+'%',nw:Math.round(Math.max(W*1.14,H*1.35))+'px',hc:Math.round(H*.62)+'px',hb0:(hh*.72/(H*.62)*100).toFixed(1)+'%',l:Math.round(Math.min(W,H)*.3)+'px'}))e.style.setProperty('--'+k,v);
+  const q=c=>ov.querySelector('.ec-'+c)||bg.querySelector('.ec-'+c),an=[],t0=performance.now();
+  /* la segunda animacion de un mismo elemento no debe mandar hasta que empieza */
+  const con=new Set(),A=(e,k,d,t,z)=>{const a=e.animate(k,{delay:d,duration:t,easing:z||'ease-in-out',fill:con.has(e)?'forwards':'both'});con.add(e);an.push(a);return a};
+  const pon=(i,c,en,antes)=>{i.className=c;en.insertBefore(i,antes||null)};
+  /* los degradados quedan debajo por si alguna imagen no llega */
+  pon(IMG.sol,'ec-sol',q('disc'),q('luz'));pon(IMG.luna,'ec-luna',q('moon'));pon(IMG.corona,'ec-cor',q('sys'),q('ini'));
+  pon(IMG.hor,'ec-img',q('hor'),q('bano'));
+  const nubes=[['banco',IMG.banco],['n1',IMG.nube],['n2',IMG.nube]].map(([k,i])=>{const e=q(k),a=i.cloneNode(),b=i.cloneNode();a.style.visibility=b.style.visibility='';e.append(a,b);return[e,b]});
+  for(const i of[IMG.sol,IMG.luna,IMG.corona,IMG.hor]){const ve=()=>{i.style.visibility='';if(i===IMG.hor)q('hor').classList.remove('ec-sinh')};if(lista(i))ve();else{i.style.visibility='hidden';if(i===IMG.hor)q('hor').classList.add('ec-sinh');i.addEventListener('load',ve,{once:true})}}
+  {const v=[];for(let g=az(12);g<352;){const w=az(9,3),o=Math.round(az(95,34)).toString(16).padStart(2,'0');v.push('#ffe9b000 '+g.toFixed(1)+'deg','#ffe9b0'+o+' '+(g+w/2).toFixed(1)+'deg','#ffe9b000 '+(g+w).toFixed(1)+'deg');g+=w+az(17,5)}q('ray').style.background='conic-gradient(#ffe9b000 0deg,'+v.join()+',#ffe9b000 360deg)'}
+  /* nubes finas: dos bandas de ruido estirado en horizontal, doradas por debajo y violetas por arriba */
+  [...bg.querySelectorAll('.ec-nube')].forEach((n,i)=>{
+    const w=n.width=movil?170:340,h=n.height=96,g=n.getContext('2d'),d=g.createImageData(w,h),M=64,r=Array.from({length:M*M},()=>az());
+    const v=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y);let a=x-X,b=y-Y;a=a*a*(3-2*a);b=b*b*(3-2*b);const p=(p,q)=>r[(q&63)*M+(p&63)],s=p(X,Y)*(1-a)+p(X+1,Y)*a,t=p(X,Y+1)*(1-a)+p(X+1,Y+1)*a;return s*(1-b)+t*b};
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const e=y+x*.05*(i?-1:1),f=v(x/38,e/9)*.5+v(x/17+9,e/4.2)*.28+v(x/7+5,e/2)*.15+v(x/3,e+3)*.07,m=Math.sin(Math.PI*y/(h-1)),k=y/h,o=Math.max(0,Math.min(1,(f-.5)*3.4))*m,q=(y*w+x)*4;
+      d.data[q]=196+59*k;d.data[q+1]=146+72*k;d.data[q+2]=160-4*k;d.data[q+3]=o*(150+60*k)}
+    g.putImageData(d,0,0);n.style.top=H*(i?.3:.1)+'px';n.style.height=H*(i?.34:.3)+'px'});
+  /* lo que se traga la oscuridad, de lo mas cercano al centro a lo mas lejano */
+  const cosas=[...document.querySelectorAll('#principal-title,#principal-subtitle,#vc-promo-w,#featured-tools h3,#featured-tools .ft-col>a,#contacts,#credit,#menu-toggle,#page-menu,#logo-btn,.vc-lang,#vc-vero,#vc-peek,.vc-tip')].map(e=>{
+    const b=e.getBoundingClientRect(),s=getComputedStyle(e);
+    if(b.width<2||b.height<2||b.bottom<0||b.top>H||s.visibility==='hidden'||s.opacity==='0')return null;
+    const x=b.left+b.width/2-cx,y=b.top+b.height/2-cy;return{e,x,y,b,d:Math.hypot(x,y),o:+s.opacity||1,m:s.transform==='none'?'':s.transform+' '};
+  }).filter(Boolean).sort((a,b)=>a.d-b.d);
+  /* reflejo dorado en el lado de cada tarjeta que mira al Sol */
+  const luces=cosas.filter(c=>c.e.matches('.ft-col>a,#contacts')).map(c=>{const l=mk('ec-lz');l.style.setProperty('--lx',Math.max(0,Math.min(c.b.width,cx-c.b.left))+'px');l.style.setProperty('--ly',Math.max(0,Math.min(c.b.height,cy-c.b.top))+'px');c.e.append(l);return l});
+  pv.querySelector('#sky').after(bg);document.body.append(ov);document.body.classList.add('ec-on');
+  const key=ev=>{if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();salta()}};
+  run={u,an,el:[bg,ov,...luces],key,tm:[setTimeout(fin,T+1400)],ya:false,raf:0,f:null,tope:t0+T+4000};
+  addEventListener('keydown',key,true);
+  ov.addEventListener('click',()=>{if(performance.now()-t0>300)salta()});
+
+  /* 1. puesta de sol: el Sol baja al centro, el cielo se dora y el horizonte sube por detras de las tarjetas */
+  const baja=[{transform:'translateY('+-(cy+R*1.5)+'px)'},{transform:'translateY(0)'}],zb='cubic-bezier(.22,.35,.2,1)';
+  A(q('sys'),baja,0,1000,zb);
+  A(q('halo'),[{...baja[0],opacity:1},{...baja[1],opacity:1}],0,1000,zb);A(q('halo'),[{opacity:1},{opacity:0}],1060,460);
+  A(IMG.sol,[{transform:'rotate(-14deg)'},{transform:'rotate(0deg)'}],0,1700,'ease-out');
+  A(q('luz'),[{opacity:1},{opacity:.35}],250,900);
+  A(q('sky'),[{opacity:0},{opacity:1}],0,760,'ease-out');A(q('sky'),[{opacity:1},{opacity:0}],1120,560);
+  A(q('tint'),[{opacity:0},{opacity:1}],80,700);A(q('tint'),[{opacity:1},{opacity:0}],1080,420);
+  A(q('ray'),[{opacity:0,transform:'rotate(-9deg) scale(.9)'},{opacity:.9,transform:'rotate(-3deg) scale(1)',offset:.45},{opacity:.7,offset:.68},{opacity:0,transform:'rotate(5deg) scale(.86)'}],120,1330,'linear');
+  [...bg.querySelectorAll('.ec-nube')].forEach((n,i)=>A(n,[{opacity:0,transform:'translateX('+[-46,52][i]+'px)'},{opacity:.85,offset:.4},{opacity:.8,offset:.62},{opacity:0,transform:'translateX('+[30,-26][i]+'px)'}],180,1360,'linear'));
+  /* nubes: el banco se levanta tras las montanas; dos nubes sueltas cruzan por delante del Sol. De noche se las lleva la oscuridad */
+  A(q('banco'),[{opacity:0,transform:'translateY('+hh*.5+'px) scale(1.05)'},{opacity:1,transform:'translateY('+hh*.06+'px) scale(1.02)',offset:.5},{opacity:1,transform:'translateY(0) scale(1)'}],60,1700,'ease-out');
+  A(q('banco'),[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+hh*.6+'px)'}],1960,560,'ease-in');
+  [['n1',-1.62,.62,1,-2.6,1690],['n2',1.5,-.5,-1,2.7,1600]].forEach(([k,x,y,g,x0,t])=>{
+    const at=(X,Y,s,a)=>'translate('+(X*R).toFixed(1)+'px,'+(Y*R).toFixed(1)+'px) rotate('+a+'deg) scale('+(s*g).toFixed(3)+','+s+')';
+    A(q(k),[{opacity:0,transform:at(x+x0*.62,y+.1,.92,0),easing:'cubic-bezier(.2,.6,.3,1)'},{opacity:.97,transform:at(x*1.1,y+.02,.99,0),offset:.58},{opacity:1,transform:at(x*.98,y,1,0)}],150,t-150,'linear');
+    const kf=[];for(let n=0;n<=8;n++){const j=n/8,a=1.15*j*j,f=1-Math.pow(j,1.8),X=x*.98,Y=y;kf.push({transform:at((X*Math.cos(a)-Y*Math.sin(a))*f,(X*Math.sin(a)+Y*Math.cos(a))*f,+(1-.94*Math.pow(j,1.2)).toFixed(3),+(40*j*j).toFixed(1)),opacity:1-.95*Math.pow(j,1.6)})}
+    A(q(k),kf,t,700,'linear')});
+  nubes.forEach(([,b])=>A(b,[{opacity:0},{opacity:1}],1060,480));
+  A(q('hor'),[{transform:'translateY('+(hh+6)+'px)'},{transform:'translateY(0)'}],60,960,'cubic-bezier(.2,.6,.2,1)');
+  A(q('filo'),[{opacity:0},{opacity:1}],280,620);A(q('filo'),[{opacity:1},{opacity:.3}],1120,480);
+  A(q('bano'),[{opacity:0},{opacity:1}],280,620);A(q('bano'),[{opacity:1},{opacity:0}],1080,440);
+  luces.forEach((l,i)=>{A(l,[{opacity:0},{opacity:1}],300+i*30,520);A(l,[{opacity:1},{opacity:0}],1080,420)});
+
+  /* 2. la Luna muerde el Sol: la luz baja y se enfria, salen las estrellas y pasa una fugaz */
+  A(q('moon'),[{transform:'translate(103%,-16.1%)'},{transform:'translate(0,0)'}],860,740,'cubic-bezier(.3,.1,.5,1)');
+  A(q('glow'),[{opacity:1,transform:'scale(1)'},{opacity:.8,transform:'scale(.96)',offset:.45},{opacity:0,transform:'scale(.66)'}],1000,540);
+  A(q('cold'),[{opacity:0},{opacity:.42,offset:.42},{opacity:.3,offset:.6},{opacity:0}],1060,1100);
+  A(q('est'),[{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'scale(1)'}],1180,620,'ease-out');
+  {const m=Math.min(W,H),x0=W*.3+m*.12,y0=H*.07,dx=-(W*.18+m*.12),dy=H*.17+m*.04,a=Math.atan2(dy,dx)*180/Math.PI,l=parseFloat(ov.style.getPropertyValue('--l')),
+    f=k=>'translate('+(x0+dx*k-l)+'px,'+(y0+dy*k)+'px) rotate('+a+'deg)';
+   A(q('fug'),[{opacity:0,transform:f(0)+' scaleX(.1)'},{opacity:1,transform:f(.35)+' scaleX(.8)',offset:.3},{opacity:.9,transform:f(.8)+' scaleX(1)',offset:.7},{opacity:0,transform:f(1.12)+' scaleX(.5)'}],1290,560,'linear')}
+
+  /* 3. perlas de Baily y anillo de diamante */
+  [...ov.querySelectorAll('.ec-perla')].forEach((p,i)=>{const[a,k]=perlas[i],l=Math.abs(a);
+    A(p,[{opacity:0,transform:P(ang+a,.992)+' scale('+k*.5+')'},{opacity:1,transform:P(ang+a,.992)+' scale('+k+')',offset:.35},{opacity:1,transform:P(ang+a,.992)+' scale('+k*.8+')',offset:.62},{opacity:0,transform:P(ang+a,.992)+' scale('+k*.2+')'}],1490-l*60,300-l*150,'linear')});
+  A(q('ini'),[{opacity:0},{opacity:1,offset:.4},{opacity:0}],1500,620);
+  A(q('gem'),[{opacity:0,transform:P(ang,.985)+' scale(.25)'},{opacity:1,transform:P(ang,.985)+' scale(1.12) rotate(4deg)',offset:.32},{opacity:.95,transform:P(ang,.985)+' scale(1) rotate(6deg)',offset:.5},{opacity:0,transform:P(ang,.985)+' scale(.2) rotate(12deg)'}],1530,470,'ease-in-out');
+
+  /* 4. corona, relieve de la Luna y crepusculo en todo el horizonte */
+  A(q('fin'),[{opacity:0},{opacity:1}],1570,160,'linear');
+  A(q('sun'),[{opacity:1},{opacity:0}],1610,60,'linear');A(IMG.sol,[{opacity:1},{opacity:0}],1610,60,'linear');A(q('luz'),[{opacity:.35},{opacity:0}],1610,60,'linear');
+  const kc=[{opacity:0,transform:'scale(.42) rotate(-3deg)'},{opacity:.75,transform:'scale(.84) rotate(-1.4deg)',offset:.4},{opacity:1,transform:'scale(1) rotate(0deg)'}];
+  A(IMG.corona,kc,1600,860,'cubic-bezier(.2,.6,.25,1)');
+  if(!lista(IMG.corona)){A(q('cor0'),kc,1600,860,'cubic-bezier(.2,.6,.25,1)');IMG.corona.addEventListener('load',()=>{if(run&&!run.ya)A(q('cor0'),[{opacity:1},{opacity:0}],0,300)},{once:true})}
+  A(IMG.luna,[{opacity:0},{opacity:.55}],1800,640);
+  A(q('crep'),[{opacity:0},{opacity:.85,offset:.32},{opacity:.7,offset:.55},{opacity:conM?.7:0}],1420,1180);
+
+  /* 5. la oscuridad crece y se lo traga todo, en espiral hacia el Sol negro */
+  const S=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))/(320*.66);
+  A(q('dark'),[{opacity:0,transform:'scale('+R/320*.9+')'},{opacity:1,offset:.2},{opacity:1,transform:'scale('+S+')'}],1380,900,'cubic-bezier(.4,.05,.6,1)');
+  /* con relevo en marco, montanas y estrellas se quedan y se funden con las de la pagina del eclipse; sin el, todo acaba en negro */
+  if(!conM){
+  A(q('hor'),[{transform:'translateY(0)',opacity:1},{transform:'translateY('+hh*.55+'px)',opacity:0}],2060,560,'cubic-bezier(.5,0,.8,.6)');
+  A(q('est'),[{opacity:1},{opacity:0}],2360,320);
+  A(q('end'),[{opacity:0},{opacity:1}],2560,240);
+  }
+  const I0=1500,paso=560/Math.max(1,cosas.length-1),DUR=580,GIRO=.95;
+  cosas.forEach((c,i)=>{
+    const kf=[];for(let n=0;n<=8;n++){const k=n/8,a=GIRO*k*k,f=1-Math.pow(k,1.9),X=(c.x*Math.cos(a)-c.y*Math.sin(a))*f-c.x,Y=(c.x*Math.sin(a)+c.y*Math.cos(a))*f-c.y;
+      kf.push({transform:c.m+'translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) rotate('+(34*k*k).toFixed(1)+'deg) scale('+(1-.95*Math.pow(k,1.25)).toFixed(3)+')',opacity:c.o*(1-.85*k*k)})}
+    c.t=I0+i*paso;A(c.e,kf,c.t,DUR,'linear');
+  });
+
+  /* estrellas (se pintan una vez) y polvo que sueltan las tarjetas al caer (lienzo ligero, al ritmo del reloj de la animacion) */
+  const COL=['#fff6d8','#b9c9ff','#f8d874','#ffffff'],lienzo=(c,d)=>{c.width=Math.round(W*d);c.height=Math.round(H*d);const g=c.getContext('2d');g.scale(d,d);return g};
+  {const g=lienzo(q('est'),Math.min(devicePixelRatio||1,2));for(let i=0,n=movil?70:150;i<n;i++){const x=az(W),y=az(H*.86),r=Math.pow(az(),3)*1.25+.45;g.globalAlpha=az(.95,.4);g.fillStyle=COL[i%4];g.beginPath();g.arc(x,y,r,0,7);g.fill();
+    if(r>1.2){const h=g.createRadialGradient(x,y,0,x,y,r*6);h.addColorStop(0,'#b9c9ff66');h.addColorStop(1,'#b9c9ff00');g.fillStyle=h;g.beginPath();g.arc(x,y,r*6,0,7);g.fill()}}}
+  const dl=Math.min(devicePixelRatio||1,movil?1.25:1.5),gp=lienzo(q('polvo'),dl),motas=[],por=movil?17:34;
+  cosas.forEach(c=>{const n=Math.round(por*Math.min(1.5,.35+c.b.width*c.b.height/26000));for(let i=0;i<n;i++)motas.push({x:c.x+(az()-.5)*c.b.width*.94,y:c.y+(az()-.5)*c.b.height*.94,t:c.t+az(DUR*.5,-30),v:az(760,520),g:az(1.75,1.05),s:az(1.25,.4),a:az(1,.35),c:COL[motas.length%4]})});
+  const pos=(m,k)=>{const a=m.g*k*k,f=1-Math.pow(k,2.1);return[cx+(m.x*Math.cos(a)-m.y*Math.sin(a))*f,cy+(m.x*Math.sin(a)+m.y*Math.cos(a))*f]};
+  const reloj=A(q('polvo'),[{opacity:1},{opacity:1}],0,T,'linear');let sucio=false;
+  const pinta=()=>{
+    if(!run)return;run.raf=requestAnimationFrame(pinta);const t=+reloj.currentTime||0;
+    if(sucio){gp.clearRect(0,0,W,H);sucio=false}
+    if(t<I0-60||t>2780||run.ya)return;sucio=true;gp.lineCap='round';
+    for(const m of motas){const k=(t-m.t)/m.v;if(k<=0||k>=1)continue;let[x,y]=pos(m,k);
+      const al=Math.min(1,k*6)*(1-k*k*.4)*m.a;gp.strokeStyle=gp.fillStyle=m.c;gp.globalAlpha=al;gp.beginPath();gp.arc(x,y,m.s*(1.1-k*.4),0,7);gp.fill();
+      /* estela que se afina y se apaga */
+      for(let n=1;n<4;n++){const[x1,y1]=pos(m,Math.max(0,k-n*.013));gp.globalAlpha=al*[0,.5,.26,.1][n];gp.lineWidth=m.s*[0,1.5,1,.6][n];gp.beginPath();gp.moveTo(x,y);gp.lineTo(x1,y1);gp.stroke();x=x1;y=y1}}
+    gp.globalAlpha=1;
+  };
+  /* calentamiento: antes de arrancar se dibuja, casi transparente, un par de momentos de la escena, para que las capas ya esten
+     preparadas y no haya tirones; la portada sigue quieta mientras tanto */
+  const mio=an.filter(a=>ov.contains(a.effect.target)||bg.contains(a.effect.target)),yo=run,pasos=[850,1720,2150,0];
+  an.forEach(a=>a.pause());bg.style.opacity=ov.style.opacity='.004';
+  const cal=()=>{
+    if(run!==yo||yo.ya)return;
+    if(pasos.length){const t=pasos.shift();mio.forEach(a=>{a.currentTime=t});if(!pasos.length)bg.style.opacity=ov.style.opacity='';yo.raf=requestAnimationFrame(cal);return}
+    an.forEach(a=>a.play());yo.f=marco(u);yo.negro=conM?[q('end'),q('hor')]:[];yo.tope=performance.now()+T+2500;yo.tm.push(setTimeout(fin,yo.f?RELEVO:T));if(yo.f&&conM)yo.tm.push(setTimeout(()=>alinea(yo,hx,hw),RELEVO-620));
+    try{vcEclipseSon.escena({luna:.86,fugaz:1.29,gema:1.58,corona:1.62,fin:T/1000,perlas:perlas.map(([a])=>1.49-Math.abs(a)*.06).sort(),cartas:cosas.filter(c=>c.b.width>90).map(c=>({t:c.t/1000,pan:c.x/W*1.6}))})}catch(e){}yo.raf=requestAnimationFrame(pinta);
+  };
+  cal();
+}
+addEventListener('pagehide',limpia);
+addEventListener('pageshow',ev=>{if(ev.persisted)limpia()});
+try{if(top!==window)top.addEventListener('pageshow',ev=>{if(ev.persisted)limpia()})}catch(e){}
+window.vcEclipse={go,pre};
 }
 /* Portada en ordenador: el titulo y el lema van centrados y las tarjetas (herramientas, contacto) pegadas abajo.
    Si se pisan (ventanas bajas), el bloque central sube lo justo con padding-bottom, sin meterse bajo los botones
@@ -2497,12 +2839,13 @@ function vcSky(cv,active){
 }
 vcSky(document.getElementById("sky"),()=>document.body.classList.contains("principal-page")&&!document.body.classList.contains("lugar-cover"));
 </script>
-<script src="vc-i18n.js?v=82"></script>
+<script src="vc-i18n.js?v=83"></script>
 <script src="lluvias.js?v=1"></script>
 <script src="temporadas.js?v=2"></script>
 <script src="bitacora.js?v=16" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>
+<script src="eclipse/sonido.js?v=2" defer></script>
 <script src="vero.js?v=33" defer></script>
 <script>
 /* Titulos de pagina (Guia, Bitacora, Lugar para observar): mismo tamano que en escritorio (22 px) salvo que no quepan

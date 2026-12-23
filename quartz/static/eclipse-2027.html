@@ -261,15 +261,27 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 @media (max-width:380px){.hero h2{font-size:21px!important}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.nub,.sn>*,.tit *,.baja a::before{animation:none!important}.tit b{display:none}.bt,details summary::before{transition:none}}
 </style>
-<script src="/static/eclipse/sonido.js?v=1"></script>
+<script src="/static/eclipse/sonido.js?v=2"></script>
 <script>
 /* Entrada, primera parte: antes de pintar. Si se viene de la tarjeta de la portada (marca de menos de 10 s) se empieza en su último
    fotograma; si se entra directamente, puesta de sol una vez por sesión. La segunda, en eclipse-2027.js (§10). Si algo falla, el telón se quita solo. */
 ;(function(){
   var d=document,H=d.documentElement,S,m=0,v
   try{S=sessionStorage;m=+S.getItem('vc-eclipse-entra')||0;S.removeItem('vc-eclipse-entra');v=S.getItem('vc-eclipse-visto')}catch(e){v=1}
-  var casa=m&&Math.abs(Date.now()-m)<1e4
-  if(d.hidden||(!casa&&(v||location.hash))||matchMedia('(prefers-reduced-motion: reduce)').matches||!H.animate)return
+  /* dentro del marco que pone la portada (vcEclipse): se carga por debajo, espera el relevo y comparte el sonido, así no hay corte.
+     Los enlaces y la dirección son los de la ventana de arriba. ya = el relevo ya se dio (se ha recargado el marco) */
+  var M=null,ya=false;try{M=window.frameElement;if(M&&M.id!=='vc-eclipse-marco')M=null}catch(e){}
+  if(M){
+    ya=!!M.dado;if(M.ecSon)window.vcEclipseSon=M.ecSon
+    d.addEventListener('click',function(e){
+      if(e.defaultPrevented)return
+      var a=e.target.closest&&e.target.closest('a[href]'),u;if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href').charAt(0)==='#')return
+      try{u=new URL(a.href)}catch(x){return}if(!/^http/.test(u.protocol))return
+      e.preventDefault();d.body.classList.add('saliendo');setTimeout(function(){top.location.href=u.href},u.origin===location.origin?200:0)
+    })
+  }
+  var casa=M?!ya:m&&Math.abs(Date.now()-m)<1e4
+  if(ya||d.hidden||(!casa&&(v||location.hash))||matchMedia('(prefers-reduced-motion: reduce)').matches||!H.animate)return
   try{S.setItem('vc-eclipse-visto','1')}catch(e){}
   var B='/static/eclipse/',t=d.createElement('div'),W=innerWidth,V=innerHeight,ver=W<=V,L=[],h=''
   var im=function(n,c){return '<img class="'+c+'" src="'+B+n+'.webp" alt="" decoding="sync">'}
@@ -295,7 +307,7 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
   t.innerHTML=casa?'<div class="sn">'+im('corona','co')+'<i class="di"></i>'+im('luna','lu')+'</div>'
     :'<i class="t-s"></i><i class="nub"></i><i class="t-n"></i><i class="cre"></i><i class="hor"></i>'+h+'<canvas></canvas><div class="sn">'+im('corona','co')+'<i class="t-g"></i><div class="t-o">'+im('sol','')+'<i></i></div><i class="di"></i>'+im('luna','lu')+'<svg class="per" viewBox="0 0 100 100">'+per+'</svg><i class="dia"></i></div>'+nb(-.81,.31,1.75,-W*.3,1.62,1)+nb(.75,-.25,1.45,W*.3,1.54,-1)
   H.classList.add('ent','sal');H.appendChild(t)
-  var E=window.ecEntrada={telon:t,dir:!casa,an:[]},EV=['pointerdown','keydown','wheel','touchmove'],pintado=0
+  var E=window.ecEntrada={telon:t,dir:!casa,an:[],espera:null},EV=['pointerdown','keydown','wheel','touchmove'],pintado=0
   requestAnimationFrame(function(){requestAnimationFrame(function(){pintado=1})})
   /* una pieza que llega tarde entra con un fundido, sin hueco */
   ;[].forEach.call(t.querySelectorAll('img'),function(g){if(g.complete)return;g.style.visibility='hidden';g.onload=function(){g.style.visibility='';if(pintado&&casa)g.animate([{opacity:0},{}],240)}})
@@ -306,7 +318,9 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
     if(suave===false||!t.isConnected){t.remove();return}
     try{t.animate([{opacity:getComputedStyle(t).opacity},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=function(){t.remove()}}catch(e){}setTimeout(function(){t.remove()},280)}
   function salta(){E.fin();try{vcEclipseSon.para()}catch(e){}}
-  var T=setTimeout(salta,7000)
+  var T
+  if(M)E.espera=new Promise(function(r){E.sigue=function(prisa){M.dado=true;T=setTimeout(salta,5000);if(prisa)E.fin();r()}})
+  else T=setTimeout(salta,7000)
   EV.forEach(function(e){addEventListener(e,salta,{capture:true,passive:true})})
   if(casa)return
   /* arranca con el Sol y el horizonte cargados (o a los 0,6 s, con el Sol de degradado) y suelta el polvo de estrellas de las tarjetas */
@@ -448,7 +462,7 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 <script>var ecLee=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='vj-sonido'?'0':ecLee.call(this,k)}</script>
 <script src="/static/juegos/comun.js?v=44"></script>
 <script>Storage.prototype.getItem=ecLee</script>
-<script src="/static/eclipse-2027.js?v=3"></script>
+<script src="/static/eclipse-2027.js?v=4"></script>
 <script>vcI18n.mount(document.body)</script>
 <script src="/static/vero.js?v=33" defer></script>
 </body>
