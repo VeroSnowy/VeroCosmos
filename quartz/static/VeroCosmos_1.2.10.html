@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="ajustes.js?v=6"></script>
-<script src="rutas.js?v=2"></script>
+<script src="rutas.js?v=3"></script>
 <meta name="theme-color" content="#05060f">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
 <title>Vero Cosmos · Atlas astrofotográfico</title>
@@ -840,7 +840,7 @@ const tip=$('tip');
 async function showTip(n,ev){
   tip.innerHTML='<b></b>';tip.firstChild.textContent=n.t;tip.style.display='block';moveTip(ev);const pv=await preview(n);if(hov!==n)return;
   tip.innerHTML=(pv.img?'<img src="'+pv.img+'" alt="">':'')+'<b></b><span></span>';
-  tip.querySelector('b').textContent=n.t;tip.querySelector('span').textContent=(n.obj?pv.txt:'')||(n.obj?'Clic para abrir la ficha':'Clic para ver su grupo');
+  tip.querySelector('b').textContent=n.t;tip.querySelector('span').textContent=(n.obj?pv.txt:'')||(n.obj?'Clic para abrir la ficha':n===focus?'':'Clic para ver su grupo');
   tip.style.display='block';moveTip(ev);{const im=tip.querySelector('img');if(im)im.onload=()=>moveTip(ev)}
 }
 function moveTip(ev){const x=Math.min(ev.clientX+16,innerWidth-266),y=Math.min(ev.clientY+16,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
@@ -890,17 +890,18 @@ cv.addEventListener('wheel',ev=>{
 },{passive:false});
 cv.addEventListener('mousemove',ev=>{
   if(dragging)return;
-  const n=hit(ev);cv.style.cursor=n?'pointer':'grab';
+  const n=hit(ev);cv.style.cursor=n&&n!==focus?'pointer':'grab';
   if(NOHOVER)return;if(n!==hov){hov=n;tip.style.display='none';if(n)showTip(n,ev)}else if(n)moveTip(ev);
 });
 cv.addEventListener('mouseleave',()=>{if(!dragging){hov=null;tip.style.display='none'}});
 cv.addEventListener('click',ev=>{
   if(dragMoved){dragMoved=false;return}
   const n=hit(ev);if(!n)return;hov=NOHOVER?null:n;
-  if(n.obj||(n===focus&&/seestar/i.test(n.s)))openPanel(n);else{closePanel();setView(n)}
+  /* los grupos (catalogos, telescopios) se exploran, pero no abren panel: sus notas estan vacias a proposito */
+  if(n.obj)openPanel(n);else{tip.style.display='none';closePanel();if(n!==focus)setView(n)}
 });
 let FICHAS=new Set(),FMAP={};
-const fichasReady=fetch('fichas.json?v=10').then(r=>r.json()).then(j=>{FMAP=j;FICHAS=new Set(Object.keys(j))}).catch(()=>{});
+const fichasReady=fetch('fichas.json?v=11').then(r=>r.json()).then(j=>{FMAP=j;FICHAS=new Set(Object.keys(j))}).catch(()=>{});
 function openFull(n){
   closeMini();
   if(FICHAS.has(n.s)){openFicha(n);return}
@@ -1034,6 +1035,10 @@ const ir=ev=>{ev.preventDefault();/* los juegos se abren en el idioma de la web 
 const sec=document.createElement('div');sec.className='pm-sec';sec.setAttribute('role','presentation');sec.textContent='Educación';
 const ml=document.createElement('a');ml.id='games-page-link';ml.href=URLJ;ml.innerHTML='<span>'+NAME+'</span>'+JUE.replace('<svg ','<svg class="map-icon" ');
 menu.append(sec,ml);
+/* paginas propias: la guia para docentes y el eclipse de 2027 (este, en «Ágora») */
+const extra=(id,txt,url,svg)=>{const a=document.createElement('a');a.id=id;a.innerHTML='<span>'+txt+'</span>'+svg;const u=()=>{const l=window.vcI18n?vcI18n.lang:vcRutas.parse(top.location.pathname).lang;return url(l)};try{a.href=u()}catch(e){}a.addEventListener('click',ev=>{ev.preventDefault();try{localStorage.setItem('vc-lang',vcI18n.lang)}catch(e){}try{top.location.href=new URL(u(),location.href).href}catch(e){location.href=u()}});return a};
+menu.append(extra('teachers-page-link','Para profes',l=>vcRutas.juego('profes',l),'<svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8.5h6M7 11.5h10"/></svg>'));
+sec.before(extra('eclipse-page-link','Eclipse de 2027',l=>vcRutas.path('eclipse',l),'<svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 1 0 10 6.6 6.6 0 0 0 0-10z" fill="currentColor"/><path d="M12 2.2v1.6M12 20.2v1.6M2.2 12h1.6M20.2 12h1.6M5.1 5.1l1.1 1.1M17.8 17.8l1.1 1.1M5.1 18.9l1.1-1.1M17.8 6.2l1.1-1.1"/></svg>'));
 const fc=document.createElement('a');fc.id='featured-games-link';fc.href=URLJ;fc.setAttribute('aria-label','Abrir '+NAME);
 fc.innerHTML='<span class="featured-icon" aria-hidden="true">'+JUE+'</span><span class="featured-copy"><span class="featured-name">'+NAME+'</span><span class="featured-description">Aprende el cielo jugando.</span></span><span class="featured-arrow" aria-hidden="true">→</span>';
 const c3=document.createElement('div');c3.className='ft-col';c3.id='edu-col';c3.setAttribute('aria-label','Educación');
@@ -2350,7 +2355,7 @@ function closeFicha(back,toGroup){
     try{T0.history.back()}catch(e){}return;
   }
   fichaPushed=false;
-  try{T0.history.replaceState({vc:1},'',rpath(curPage));T0.document.title=titleFor(curPage);setAlts(curPage)}catch(e){}
+  try{T0.history.replaceState({vc:1},'',rpath(curPage));if(curPage!=='principal')T0.document.title=titleFor(curPage);setAlts(curPage)}catch(e){}
   if(toGroup)applyBack(n);
 }
 window.addEventListener('message',e=>{
@@ -2492,13 +2497,13 @@ function vcSky(cv,active){
 }
 vcSky(document.getElementById("sky"),()=>document.body.classList.contains("principal-page")&&!document.body.classList.contains("lugar-cover"));
 </script>
-<script src="vc-i18n.js?v=81"></script>
+<script src="vc-i18n.js?v=82"></script>
 <script src="lluvias.js?v=1"></script>
 <script src="temporadas.js?v=2"></script>
 <script src="bitacora.js?v=16" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>
-<script src="vero.js?v=32" defer></script>
+<script src="vero.js?v=33" defer></script>
 <script>
 /* Titulos de pagina (Guia, Bitacora, Lugar para observar): mismo tamano que en escritorio (22 px) salvo que no quepan
    en la pantalla; entonces se reducen poco a poco hasta que caben (minimo 12 px) */

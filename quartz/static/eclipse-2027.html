@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse total del 2 de agosto de 2027: a qué hora se verá en tu municipio · Vero Cosmos</title>
+<meta name="description" content="Eclipse total de Sol del 2 de agosto de 2027: cuenta atrás, a qué hora empieza y cuánto se tapa el Sol desde cada municipio de España, mapa de la franja de totalidad y cómo mirarlo sin peligro.">
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/ajustes.js?v=6"></script>
+<script src="/static/rutas.js?v=3"></script>
+<script src="/static/vc-i18n.js?v=82"></script>
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<style>
+/* página de lectura: aquí sí se desplaza (en vertical) y la cabecera se queda fija arriba */
+html{height:auto;overflow-x:hidden;overflow-y:auto;scroll-padding-top:72px}
+html::before,html::after{display:none!important}
+body{display:block;height:auto;min-height:100%;overflow:visible;padding-top:58px;font-size:16px;line-height:1.55}
+#cab{position:fixed;top:0;left:0;right:0;height:58px!important;min-height:58px!important;padding:0!important;background:#070a17;border-bottom:1px solid #232846}
+#cab .tt{left:62px;right:176px!important}
+#atras,#sonido{display:none!important}
+#menu-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body>.vc-lang{position:fixed}
+@media (max-width:420px){#cab .tt{right:164px!important}#cab h1{font-size:18px}}
+@media (max-width:350px){#cab .tt{left:56px;right:152px!important}#cab h1{font-size:14px;letter-spacing:0}}
+#ec{max-width:1160px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 56px;display:grid;gap:18px}
+#ec>*{min-width:0}
+#ec h2{font-size:clamp(23px,2.6vw,30px);line-height:1.2;color:#fff;text-wrap:balance}
+#ec h3{font-size:19px;line-height:1.3;color:#fff}
+#ec a{color:#8ab4ff;text-underline-offset:3px}
+#ec a:focus-visible,#ec button:focus-visible,#ec input:focus-visible,#ec summary:focus-visible{outline:2px solid #f8d874;outline-offset:2px}
+.sua{color:#b8c4e6}
+.peq{font-size:14px;line-height:1.5}
+.caja{border:1px solid #343d63;border-radius:14px;background:linear-gradient(160deg,#0f1530,#090c1e);padding:clamp(14px,2vw,22px)}
+.cab-ec{display:grid;gap:4px}
+.cab-ec p{color:#b8c4e6;max-width:78ch}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+/* cuenta atrás */
+.cuenta{display:flex;flex-direction:column;gap:10px;justify-content:center;text-align:center}
+.cuenta .rot{font:400 19px/1.3 var(--serif);color:#f8d874}
+.fichas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fichas div{border:1px solid #343d63;border-radius:12px;background:#0b1025;padding:10px 2px 8px}
+.fichas b{display:block;font:400 clamp(30px,4.4vw,50px)/1.05 var(--serif);color:#fff;font-variant-numeric:tabular-nums lining-nums}
+.fichas span{font-size:13px;color:#b8c4e6}
+.cuenta.fin .fichas{display:none}
+.cuenta strong{color:#fff;font-weight:600}
+/* buscador */
+.busca{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.busca h2{font-size:clamp(20px,2.2vw,25px)!important}
+.combo{position:relative}
+.combo input{width:100%;min-height:48px;padding:10px 14px;border:1px solid #5b6bb4;border-radius:12px;background:#070b1c;color:#fff;font:inherit;font-size:17px}
+.combo input::placeholder{color:#8f98c0}
+#lista{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;border:1px solid #5b6bb4;border-radius:12px;background:#0b1025;box-shadow:0 14px 34px #000b;max-height:min(330px,46vh);overflow:auto}
+#lista[hidden]{display:none}
+#lista li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer}
+#lista li small{color:#b8c4e6;font-size:13.5px}
+#lista li[aria-selected="true"],#lista li:hover{background:#1f2a55}
+#lista li.nada{cursor:default;color:#b8c4e6;background:none}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid #343d63;border-radius:12px;background:#111a35;color:#eef1ff;text-decoration:none;font-size:15px;transition:border-color .2s,background .2s}
+.bt:hover{border-color:#8199d8;background:#182448}
+.bt[aria-pressed="true"]{border-color:#f8d874;color:#f8d874}
+.bt svg{flex:none}
+.aviso-ubi:empty{display:none}
+/* resultado */
+.res{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:18px 30px;align-items:center}
+.dib{margin:0;text-align:center}
+.dib svg{display:block;width:100%;max-width:290px;margin:0 auto;border-radius:14px;background:#03040b}
+.dib figcaption{margin-top:8px;color:#b8c4e6;font-size:14px;line-height:1.45}
+.tipo{display:inline-block;padding:3px 13px;border-radius:999px;font-weight:650;font-size:14px;border:1px solid #8ab4ff;color:#b9c9ff}
+.tipo.total{border-color:#f8d874;color:#12142b;background:#f8d874}
+.grande{font:400 clamp(21px,2.5vw,28px)/1.3 var(--serif);color:#fff}
+.grande b{font-weight:400;color:#f8d874;white-space:nowrap}
+.datos{display:grid;gap:12px;min-width:0}
+.horas{margin:0;padding:0;list-style:none;border-top:1px solid #2a3258}
+.horas li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 2px;border-bottom:1px solid #2a3258}
+.horas b{font-weight:600;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.horas .cla,.horas .cla b{color:#f8d874}
+.nota{border-left:3px solid #8ab4ff;padding:4px 0 4px 12px;color:#dfe6ff}
+.nota.oj{border-color:#f8d874}
+.nota.ro{border-color:#ff8fa8}
+/* seguridad */
+.segura{border:2px solid #ff8fa8;background:linear-gradient(160deg,#2a1126,#140a1c)}
+.segura .regla{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.segura .regla svg{flex:none;width:62px;height:62px}
+.segura .regla p{font-size:clamp(17px,1.7vw,19px);line-height:1.45;margin-top:4px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hoja{border:1px solid #ffffff24;border-radius:12px;background:#0b1025;padding:14px 16px}
+.hoja ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hoja li{position:relative;padding-left:26px}
+.hoja li::before{content:"";position:absolute;left:0;top:.2em;width:17px;height:17px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.si li::before{color:#7be0a6;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.no li::before{color:#ff8fa8;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.si h3{color:#7be0a6!important}.no h3{color:#ffb0c1!important}.cuando h3{color:#f8d874!important}
+.hoja p{margin-top:8px}
+.agu{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:14px 24px;align-items:center;margin-top:14px}
+.agu svg{width:100%;height:auto}
+.agu text{fill:#dfe6ff;font:13px system-ui,sans-serif}
+.fu{margin-top:6px!important}.fu a{display:inline-block;padding:11px 7px}
+/* momentos */
+.pasos-ec{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pasos-ec li{display:flex;flex-direction:column;gap:6px}
+.pasos-ec svg{width:100%;max-width:150px;border-radius:12px;background:#03040b}
+.pasos-ec p{font-size:15px;color:#dfe6ff}
+.gaf{align-self:flex-start;font-size:13.5px;font-weight:600;color:#ffb0c1}
+.gaf.sin{color:#7be0a6}
+/* mapa */
+#mapa svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a1230;margin-top:12px}
+#mapa text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;paint-order:stroke;stroke:#070a17;stroke-width:3.5px;stroke-linejoin:round}
+.ley{display:flex;flex-wrap:wrap;gap:4px 20px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:#dfe6ff}
+.ley li[hidden]{display:none!important}
+.ley li{display:flex;align-items:center;gap:8px}
+.ley i{display:block;width:24px;height:12px;flex:none}
+.ley .f{background:#f8d87433;border:solid #f8d874;border-width:1.5px 0}
+.ley .c{height:0;border-top:2px dashed #f8d874}
+.ley .p{width:13px;height:13px;border:3px solid #ff9ec4;border-radius:50%}
+.esp{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.esp b{color:#f8d874;font-weight:600}
+.jue{display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center}
+.jue .bt{border-color:#8ab4ff}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 18px/1.3 var(--serif);color:#fff}
+details summary::before{content:"";width:9px;height:9px;margin:0 12px 0 4px;border:solid #8ab4ff;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s;flex:none}
+details[open] summary::before{transform:rotate(45deg)}
+details p{margin:8px 0;color:#dfe6ff;font-size:15px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:1000px){.pasos-ec{grid-template-columns:1fr}.pasos-ec li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.pasos-ec svg{grid-row:1/span 3}.tres{grid-template-columns:1fr}}
+@media (max-width:720px){
+  #ec{padding-top:10px;gap:12px}.dos{grid-template-columns:minmax(0,1fr);gap:12px}
+  .cab-ec h2{font-size:21px!important}.cab-ec p{font-size:14.5px;line-height:1.4}
+  .caja{padding:14px}.res{grid-template-columns:minmax(0,1fr)}.dib svg{max-width:220px}
+  .cuenta{gap:7px}.fichas b{font-size:29px}.fichas div{padding:7px 2px 6px}
+  .agu{grid-template-columns:minmax(0,1fr)}.segura .regla{align-items:flex-start;gap:12px}.segura .regla svg{width:42px;height:42px}
+}
+@media (max-width:380px){.fichas{gap:5px}.fichas b{font-size:25px}.fichas span{font-size:12px}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.bt,details summary::before{transition:none}}
+</style>
+</head>
+<body>
+<main id="ec" data-no-i18n>
+  <header class="cab-ec">
+    <h2 data-t="h">El eclipse total de Sol del 2 de agosto de 2027</h2>
+    <p data-t="intro">Por la mañana, la Luna tapará el Sol por completo en el extremo sur de España, en Ceuta y en Melilla. En el resto del país lo tapará más del 70 %.</p>
+  </header>
+
+  <div class="dos">
+    <section class="caja cuenta" id="cuenta">
+      <p class="rot" id="c-rot">Faltan</p>
+      <div class="fichas" role="timer" aria-labelledby="c-rot" id="fichas"><div><b id="c-d">–</b><span id="u-d">días</span></div><div><b id="c-h">–</b><span id="u-h">horas</span></div><div><b id="c-m">–</b><span id="u-m">min</span></div><div><b id="c-s">–</b><span id="u-s">s</span></div></div>
+      <p id="c-txt"></p>
+      <p class="sua peq" id="c-nota"></p>
+    </section>
+
+    <section class="caja busca">
+      <h2 id="b-h" data-t="bh">¿Cómo se verá desde tu municipio?</h2>
+      <div class="combo">
+        <input id="q" type="text" role="combobox" aria-labelledby="b-h" aria-autocomplete="list" aria-expanded="false" aria-controls="lista" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Escribe tu municipio">
+        <ul id="lista" role="listbox" aria-labelledby="b-h" hidden></ul>
+      </div>
+      <div class="fila" id="rapidos"></div>
+      <div class="fila"><button class="bt" type="button" id="ubi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span data-t="ubi">Usar mi ubicación</span></button></div>
+      <p class="peq aviso-ubi" id="msg" role="status"></p>
+      <p class="sua peq" data-t="priv">Tu ubicación solo se usa en tu navegador: ni se envía ni se guarda.</p>
+    </section>
+  </div>
+
+  <section class="caja res" id="res"></section>
+  <p class="oculto" id="voz" role="status"></p>
+
+  <section class="caja segura" id="seguridad">
+    <div class="regla">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#ff8fa8" stroke-width="4"/><circle cx="32" cy="32" r="10" fill="#f8d874"/><path d="M32 13v6M32 45v6M13 32h6M45 32h6M18.6 18.6l4.2 4.2M41.2 41.2l4.2 4.2M45.4 18.6l-4.2 4.2M22.8 41.2l-4.2 4.2" stroke="#f8d874" stroke-width="3" stroke-linecap="round"/><path d="M12 52 52 12" stroke="#ff8fa8" stroke-width="5"/></svg>
+      <div><h2 data-t="sh">Cómo mirarlo sin peligro</h2>
+      <p data-t="sr"><b>Nunca mires al Sol sin un filtro solar certificado, ni un segundo.</b> Puede dañarte la vista para siempre y no notarás dolor. Aunque solo quede un trocito de Sol sin tapar, sigue siendo peligroso.</p></div>
+    </div>
+    <div class="tres">
+      <div class="hoja si"><h3 data-t="s1">Sí</h3><ul>
+        <li data-t="s1a">Gafas de eclipse con la norma <b>ISO 12312-2</b>, compradas en un sitio de confianza.</li>
+        <li data-t="s1b">Revísalas antes: si tienen un arañazo, un agujero o un doblez, a la basura.</li>
+        <li data-t="s1c">Póntelas antes de levantar la vista y mira solo unos segundos cada vez.</li>
+        <li data-t="s1d">Los niños, siempre con una persona adulta al lado.</li></ul></div>
+      <div class="hoja no"><h3 data-t="s2">No</h3><ul>
+        <li data-t="s2a">Gafas de sol, radiografías, cristales ahumados, CD ni inventos caseros.</li>
+        <li data-t="s2b">Cámara, móvil con zoom, prismáticos o telescopio sin un filtro solar bien sujeto <b>delante del objetivo</b>.</li>
+        <li data-t="s2c">Gafas de eclipse para mirar por unos prismáticos o un telescopio: la luz concentrada las atraviesa.</li></ul></div>
+      <div class="hoja cuando"><h3 data-t="s3">¿Cuándo se puede quitar el filtro?</h3>
+        <p data-t="s3a"><b>Solo dentro de la franja y solo durante la totalidad</b>, cuando el Sol está tapado del todo y no queda ni un punto de luz brillante.</p>
+        <p data-t="s3b">Vuelve a ponértelo <b>antes de que el Sol reaparezca</b>.</p>
+        <p data-t="s3c"><b>Fuera de la franja, nunca:</b> ni con el 99 % tapado.</p></div>
+    </div>
+    <div class="agu">
+      <div><h3 data-t="ph">Sin gafas: proyéctalo con un agujerito</h3>
+      <p data-t="pp">Haz un agujero pequeño en una cartulina. Ponte <b>de espaldas al Sol</b> y deja que la luz pase por él hasta otra cartulina blanca: verás un Sol pequeñito con su mordisco. Mira siempre la cartulina, nunca el Sol a través del agujero.</p></div>
+      <svg viewBox="0 0 320 120" aria-hidden="true"><circle cx="24" cy="24" r="13" fill="#f8d874"/><path d="M36 30 146 60 286 98M36 30 146 60 286 82" stroke="#f8d874" stroke-width="1.2" fill="none" opacity=".75"/><path d="M146 18v39M146 63v39" stroke="#b9c9ff" stroke-width="5"/><path d="M289 50v62" stroke="#fff" stroke-width="5"/><ellipse cx="285" cy="90" rx="3" ry="8" fill="#f8d874"/><text x="146" y="116" text-anchor="middle" id="p-a">agujerito</text><text x="286" y="42" text-anchor="middle" id="p-b">imagen</text></svg>
+    </div>
+    <p class="peq fu"><span data-t="sf">Más información de fuentes oficiales:</span> <a href="https://eclipses.ign.es/como-observar-eclipses.html" target="_blank" rel="noopener">IGN</a> · <a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noopener">NASA</a> · <a href="https://eclipse.aas.org/eye-safety" target="_blank" rel="noopener">AAS</a></p>
+  </section>
+
+  <section class="caja" id="mapa">
+    <h2 data-t="mh">Dónde será total</h2>
+    <p data-t="mp">Solo se verá total dentro de la franja amarilla. Cuanto más cerca de la línea central, más dura la totalidad.</p>
+    <div id="m-svg"></div>
+    <ul class="ley"><li><i class="f"></i><span data-t="l1">Franja de totalidad</span></li><li><i class="c"></i><span data-t="l2">Línea central, con la hora peninsular a la que pasa la sombra</span></li><li><i class="p"></i><span data-t="l3">El lugar que has elegido</span></li></ul>
+  </section>
+
+  <section class="caja">
+    <h2 data-t="qh">Qué verás en cada momento</h2>
+    <p data-t="qp">Así es donde el eclipse es total. En los demás sitios solo verás el primer paso: el Sol con un mordisco que crece y luego mengua.</p>
+    <ol class="pasos-ec" id="pasos">
+      <li data-d="0"><h3 data-t="q1">El primer mordisco</h3><p data-t="q1p">La Luna empieza a tapar el Sol por un lado. Durante algo más de una hora, el mordisco crece poco a poco. Fíjate en la sombra de los árboles: se llena de medias lunas.</p><span class="gaf" data-t="con">Con gafas de eclipse</span></li>
+      <li data-d="1"><h3 data-t="q2">Las perlas de Baily</h3><p data-t="q2p">Justo antes de taparse del todo, los últimos rayos se cuelan entre las montañas de la Luna y parecen un collar de luces.</p><span class="gaf" data-t="con">Con gafas de eclipse</span></li>
+      <li data-d="2"><h3 data-t="q3">El anillo de diamante</h3><p data-t="q3p">Queda un solo destello junto a un aro de luz suave. Dura un instante. En cuanto se apaga, empieza la totalidad.</p><span class="gaf" data-t="con">Con gafas de eclipse</span></li>
+      <li data-d="3"><h3 data-t="q4">La totalidad</h3><p data-t="q4p">Oscurece de golpe, como al final del atardecer, y refresca. Alrededor de la Luna negra aparece la corona, la atmósfera del Sol. Se ven las estrellas más brillantes.</p><span class="gaf sin" data-t="sin">Único momento sin filtro</span></li>
+      <li data-d="4"><h3 data-t="q5">Y todo al revés</h3><p data-t="q5p">Vuelve a brillar un destello por el otro lado: es la señal de que la totalidad ha acabado. Después, la Luna destapa el Sol durante más de una hora.</p><span class="gaf" data-t="con2">Gafas puestas antes del destello</span></li>
+    </ol>
+  </section>
+
+  <div class="dos">
+    <section class="caja">
+      <h2 data-t="eh">Por qué es especial</h2>
+      <ul class="esp">
+        <li data-t="e1"><b>Es muy largo.</b> En Egipto, la totalidad llegará a durar 6 minutos y 23 segundos. En este siglo solo la supera la del eclipse de julio de 2009.</li>
+        <li data-t="e2"><b>Lo tienes cerca.</b> En Europa, la franja solo toca el sur de España y Gibraltar. La ciudad española con la totalidad más larga será Ceuta: casi 5 minutos.</li>
+        <li data-t="e3"><b>Tardará en repetirse.</b> El 26 de enero de 2028 habrá un eclipse anular, pero el siguiente total en España no llegará hasta el 12 de septiembre de 2053.</li>
+      </ul>
+    </section>
+    <section class="caja jue">
+      <h2 data-t="jh">Provoca tu propio eclipse</h2>
+      <p data-t="jp">En el juego «Eclipses y mareas» mueves la Luna con el dedo y ves por qué no hay un eclipse todos los meses.</p>
+      <a class="bt" id="juego" href="/juegos-interestelares/eclipses-y-mareas" data-t="jb">Jugar a «Eclipses y mareas»</a>
+    </section>
+  </div>
+
+  <section class="caja">
+    <details>
+      <summary data-t="fh">Cómo se ha calculado y fuentes</summary>
+      <p data-t="f1">Las horas se calculan en tu navegador con los elementos besselianos del eclipse, publicados por la NASA: <a href="https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html" target="_blank" rel="noopener">Eclipse Predictions by Fred Espenak, NASA’s GSFC</a>. Usamos ΔT = 69,2 s y un radio del Sol de 959,95″.</p>
+      <p data-t="f2">Las hemos comparado con las <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tablas del Instituto Geográfico Nacional</a> para más de 8.000 municipios: las horas suelen coincidir con menos de 2 segundos de diferencia, y los municipios con totalidad son los mismos.</p>
+      <p data-t="f3">Cada municipio se calcula para un solo punto, a nivel del mar y sin contar las montañas que haya alrededor ni el relieve del borde de la Luna.</p>
+      <p data-t="f4">Costas y fronteras del mapa: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (dominio público). Duración máxima y comparación con otros eclipses: <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">catálogo de la NASA</a>. Próximos eclipses en España: <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.</p>
+    </details>
+  </section>
+</main>
+<script src="/static/juegos/i18n.js?v=6"></script>
+<!-- esta página no lleva ni música ni sonidos: comun.js los encuentra ya silenciados (sin tocar lo que haya guardado la persona) -->
+<script>var ecLee=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='vj-sonido'?'0':ecLee.call(this,k)}</script>
+<script src="/static/juegos/comun.js?v=44"></script>
+<script>Storage.prototype.getItem=ecLee</script>
+<script src="/static/eclipse-2027.js?v=1"></script>
+<script>vcI18n.mount(document.body)</script>
+<script src="/static/vero.js?v=33" defer></script>
+</body>
+</html>

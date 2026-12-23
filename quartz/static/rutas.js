@@ -18,7 +18,8 @@
     lugar: { es: 'guia-astronomica/lugar-para-observar', en: 'en/astronomy-guide/observing-site', fr: 'fr/guide-astronomique/lieu-d-observation' },
     log: { es: 'bitacora-del-cielo', en: 'en/sky-log', fr: 'fr/journal-du-ciel' },
     about: { es: 'quienes-somos', en: 'en/about-us', fr: 'fr/qui-sommes-nous' },
-    juegos: { es: 'juegos-interestelares', en: 'en/interstellar-games', fr: 'fr/jeux-interstellaires' }
+    juegos: { es: 'juegos-interestelares', en: 'en/interstellar-games', fr: 'fr/jeux-interstellaires' },
+    eclipse: { es: 'eclipse-2027', en: 'en/eclipse-2027', fr: 'fr/eclipse-2027' }
   }
   /* cada juego (nombre de su archivo en static/juegos): trozo de URL en cada idioma. Si se anade un juego, va tambien aqui */
   var JUEGOS = {
@@ -34,7 +35,9 @@
     'linea-tiempo': { es: 'linea-del-tiempo-espacial', en: 'space-timeline', fr: 'frise-chronologique-spatiale' },
     'clasifica': { es: 'donde-va-cada-uno', en: 'where-does-each-one-go', fr: 'ou-va-chacun' },
     'parejas': { es: 'parejas', en: 'pairs', fr: 'paires' },
-    'puzle': { es: 'puzle', en: 'puzzle', fr: 'puzzle' }
+    'puzle': { es: 'puzle', en: 'puzzle', fr: 'puzzle' },
+    /* no es un juego: la pagina para docentes */
+    'profes': { es: 'para-profes', en: 'for-teachers', fr: 'pour-les-profs' }
   }
   /* direccion de un juego; sin id, la de la lista de juegos */
   function juego(id, lang) { var j = JUEGOS[id]; return path('juegos', lang, j ? j[lang] || j.es : '') }

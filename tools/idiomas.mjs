@@ -22,7 +22,7 @@ const SITE = 'https://verocosmos.com'
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'paginas-idiomas.json'), 'utf8'))
 const LANGS = ['es', 'en', 'fr']
 const KEYS = ['principal', 'atlas', 'guide', 'lugar', 'log', 'about']
-const NOMBRE = { atlas: 'Atlas Astrofotográfico', guide: 'Guía Astronómica', lugar: 'Lugar para observar', log: 'Bitácora del Cielo', about: '¿Quiénes somos?', juegos: 'Juegos interestelares' }
+const NOMBRE = { atlas: 'Atlas Astrofotográfico', guide: 'Guía Astronómica', lugar: 'Lugar para observar', log: 'Bitácora del Cielo', about: '¿Quiénes somos?', juegos: 'Juegos interestelares', eclipse: { es: 'Eclipse solar de 2027', en: 'Solar eclipse 2027', fr: 'Éclipse solaire 2027' } }
 const LOCALE = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR' }
 const INTL = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR' }
 const avisos = [], sinTraducir = new Set()
@@ -32,8 +32,10 @@ const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replac
 const abs = p => SITE + encodeURI(p)
 const tx = (o, l) => o == null ? '' : typeof o === 'string' ? o : (o[l] || o.es || '')
 const corta = (s, n = 158) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…' }
-const nombre = (k, l) => k === 'principal' ? 'Vero Cosmos' : traducir(NOMBRE[k], l)
-const titulo = (k, l) => k === 'principal' ? 'Vero Cosmos' : nombre(k, l) + ' · Vero Cosmos'
+const nombre = (k, l) => k === 'principal' ? 'Vero Cosmos' : NOMBRE[k][l] || traducir(NOMBRE[k], l)
+/* portada: el titulo que se lee en los buscadores (la pestana de la web sigue diciendo lo que ponga el atlas) */
+const PORTADA_T = { es: 'Vero Cosmos · Atlas astrofotográfico, guía y juegos de astronomía', en: 'Vero Cosmos · Astrophotography atlas, guide and astronomy games', fr: 'Vero Cosmos · Atlas d’astrophotographie, guide et jeux d’astronomie' }
+const titulo = (k, l) => k === 'principal' ? PORTADA_T[l] : nombre(k, l) + ' · Vero Cosmos'
 /* archivo de public/ que sirve una direccion: "/" -> index.html, "/en/" -> en/index.html, "/en/sky-log" -> en/sky-log.html */
 const archivo = p => path.join(OUT, ...(p.endsWith('/') ? (p.slice(1) + 'index.html') : (p.slice(1) + '.html')).split('/').filter(Boolean))
 const leer = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null
@@ -123,7 +125,7 @@ function hreflangs(alts) {
 }
 function menu(l) {
   const M = D.menu[l]
-  return `<nav><h2>${esc(M.titulo)}</h2><ul>` + [...KEYS.filter(k => k !== 'principal'), 'juegos'].map(k => `<li><a href="${abs(R.path(k, l))}">${esc(nombre(k, l))}</a>: ${esc(M[k])}</li>`).join('') +
+  return `<nav><h2>${esc(M.titulo)}</h2><ul>` + [...KEYS.filter(k => k !== 'principal' && k !== 'about'), 'juegos', 'eclipse', 'about'].map(k => `<li><a href="${abs(R.path(k, l))}">${esc(nombre(k, l))}</a>: ${esc(M[k])}</li>`).join('') +
     `</ul><p><a href="${abs(R.path('principal', l))}">${esc(M.volver)}</a></p></nav>`
 }
 function listaFichas(l) {
@@ -160,6 +162,8 @@ function completarEs(html, alts, extra) {
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '')
   html = html.replace('</head>', hreflangs(alts) + '</head>')
   if (extra && !/class="vc-seo-page"/.test(html)) html = html.replace(/<\/body>/, `<div class="vc-seo-page" style="${SEOSTYLE}">${extra}</div></body>`)
+  /* un solo encabezado principal: el titulo que pone Quartz repite el de la pagina */
+  if ((html.match(/<h1[\s>]/g) || []).length > 1) html = html.replace(/<h1 class="article-title">([\s\S]*?)<\/h1>/, '<p class="article-title">$1</p>')
   return html
 }
 
@@ -171,6 +175,9 @@ for (const k of KEYS) {
   const extra = l => (k === 'atlas' ? listaFichas(l) : '') + (k === 'log' ? listaEntradas(l) : '')
   /* espanol: la pagina de Quartz, con sus hreflang y, salvo la portada (que ya trae su texto), el texto para Google */
   let hes = completarEs(ES[k].html, alts, k === 'principal' ? null : `<h1>${esc(nombre(k, 'es'))}</h1><p>${esc(ES[k].desc)}</p>${extra('es')}${menu('es')}`)
+  /* portada: el menu completo (con la Bitacora y los juegos) en lugar de la lista corta de la nota; de estos enlaces
+     sacan los buscadores los accesos directos que ponen debajo del resultado */
+  if (k === 'principal') hes = hes.replace(/<ul>(?:(?!<\/ul>)[\s\S])*?verocosmos\.com\/atlas-astrofotografico[\s\S]*?<\/ul>/, () => menu('es').replace(/<p><a[^>]*>[^<]*<\/a><\/p>/, ''))
   /* portada (verocosmos.com): la primera visita va al idioma del navegador; despues, al que se haya elegido con el
      selector. Nunca a los buscadores, para que Google siga leyendo la portada en espanol */
   if (k === 'principal' && !hes.includes('data-vc-idioma')) hes = hes.replace(/<head>/, '<head><script data-vc-idioma>(function(){try{' +
@@ -178,6 +185,7 @@ for (const k of KEYS) {
     'var s=localStorage,c=s.getItem("vc-lang"),t=null;' +
     'if(c==="en"||c==="fr")t=c;else if(!c&&!s.getItem("vc-visto")){var l=String((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();t=l.indexOf("es")===0?null:l.indexOf("fr")===0?"fr":"en"}' +
     's.setItem("vc-visto","1");if(t)location.replace("/"+t+"/"+location.search+location.hash)}catch(e){}})()</script>')
+  if (k === 'principal') hes = hes.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(titulo(k, 'es'))}</title>`).replace(/(<meta[^>]+(?:property|name)="(?:og:title|twitter:title)"[^>]+content=")[^"]*(")/gi, (m, a, b) => a + esc(titulo(k, 'es')) + b)
   escribir(ES[k].f, hes)
   for (const l of ['en', 'fr']) {
     const desc = D.paginas[k][l].description
@@ -230,7 +238,7 @@ for (const [k, F] of Object.entries(FICHAS)) {
     desc = corta(desc)
     const body = `<h1>${esc(nm)}</h1>` + a + menu(l)
     const json = { '@context': 'https://schema.org', '@type': 'WebPage', name: nm + ' · Vero Cosmos', url: abs(alts[l]), description: desc, inLanguage: l, ...(img ? { image: img } : {}), isPartOf: { '@type': 'WebSite', name: 'Vero Cosmos', url: abs(R.path('principal', l)) } }
-    escribir(archivo(alts[l]), pagina({ l, title: nm + ' · Vero Cosmos', description: desc, p: alts[l], alts, iframe: iframeDe('atlas'), body, json, image: img }))
+    escribir(archivo(alts[l]), pagina({ l, title: nm + (nm.length < 12 ? ' · ' + nombre('atlas', l) : '') + ' · Vero Cosmos', description: desc, p: alts[l], alts, iframe: iframeDe('atlas'), body, json, image: img }))
     contador.fichas++
   }
   /* la pagina antigua de Quartz (la que lee el atlas para sus textos) apunta como canonica a la nueva en espanol */

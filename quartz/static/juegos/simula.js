@@ -54,7 +54,7 @@
       const r = def.retos[st.i]; st.hist.push({ t: T(r.t), ok: cuenta })
       VJ.fiesta(desde)
       const ult = st.i + 1 >= N
-      $('#rexpl').innerHTML = `<div class="expl">${vero('a-feliz', `<b class="t">${T(cuenta ? '¡Conseguido! 🎉' : '¡Ahora sí!')}</b><p>${T(r.bien)}</p>`)}<div class="sigue"><button class="btn pri" id="sig">${T(ult ? 'Ver el resultado' : 'Siguiente reto')}</button></div></div>`
+      $('#rexpl').innerHTML = `<div class="expl">${vero('a-feliz', `<b class="t">${T(cuenta ? '¡Conseguido! 🎉' : '¡Ahora sí!')}</b><p>${T(r.bien)}</p>${r.mas ? r.mas() : ''}`)}<div class="sigue"><button class="btn pri" id="sig">${T(ult ? 'Ver el resultado' : 'Siguiente reto')}</button></div></div>`
       $('#reto .vero') && $('#reto > .vero').remove()
       $('#sig').onclick = () => { st.i++; st.i < N ? reto() : fin() }
       try { $('#sig').focus({ preventScroll: true }) } catch (er) { }

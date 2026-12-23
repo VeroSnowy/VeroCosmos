@@ -242,7 +242,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/VeroSnowy/VeroCosmos
-        Quienes somos: https://verocosmos.com/static/quienes-somos.html
+        Quienes somos: https://verocosmos.com/quienes-somos
     layout:
       position: footer
       priority: 50

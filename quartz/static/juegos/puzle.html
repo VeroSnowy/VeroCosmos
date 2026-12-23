@@ -6,8 +6,8 @@
 <title>Puzle · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=2"></script>
-<script src="/static/vc-i18n.js?v=81"></script>
+<script src="/static/rutas.js?v=3"></script>
+<script src="/static/vc-i18n.js?v=82"></script>
 <link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .pfotos{display:flex;flex-direction:column;min-height:0;overflow:hidden}   /* ocupa el hueco que queda (no lo que pidan las fotos) */
@@ -38,8 +38,8 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="/static/juegos/i18n.js?v=5"></script>
-<script src="/static/juegos/comun.js?v=43"></script>
+<script src="/static/juegos/i18n.js?v=6"></script>
+<script src="/static/juegos/comun.js?v=44"></script>
 <script>
 /* «Puzle»: piezas cuadradas que se intercambian tocando dos (o arrastrando una sobre otra) */
 const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ
@@ -204,6 +204,6 @@ function hecho() {
 VJ.datos().then(d => { OBJ = d; inicio() }).catch(VJ.fallo)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=32" defer></script>
+<script src="/static/vero.js?v=33" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
  *   - notas de los objetos (.../descripciones/...): el atlas y ficha.html leen de ellas el texto y las fotos, asi que se
  *     quedan, pero quien las abre va a su ficha (o al atlas, si aun no tiene)
  *   - /guia-astronomica/ (el listado automatico de la carpeta) va a la Guia
+ *   - las paginas internas de static (atlas, fichas, guias, quienes somos), que van dentro de otras, llevan noindex
  *   - se quitan del sitemap, del RSS y de los enlaces de las fichas
  * No toca las notas de Obsidian, ni contentIndex.json (el dibujo del atlas), ni las fotos.
  *
@@ -52,6 +53,17 @@ for (const { p, r } of paginas) {
   if (!INTERNA.test(r)) continue
   if (OBJETO.test(r)) { redirigir(p, destino[r] || ATLAS); redirigidas++; if (!destino[r]) sinFicha.push(r) }
   else { fs.unlinkSync(p); borradas++ }
+}
+
+/* paginas de static que solo se ven dentro de otras (el atlas, las fichas, las guias): fuera de los buscadores.
+   "Quienes somos", ademas, si se abre suelta lleva a su direccion de verdad */
+const ST = path.join(OUT, 'static')
+for (const f of fs.existsSync(ST) ? fs.readdirSync(ST) : []) {
+  if (!/^(VeroCosmos_.*|ficha|guia|quienes-somos)\.html$/.test(f)) continue
+  const p = path.join(ST, f), h = fs.readFileSync(p, 'utf8')
+  if (h.includes('data-vc-interna')) continue
+  const suelta = f === 'quienes-somos.html' ? '<script>if(top===self)location.replace("/quienes-somos")</script>' : ''
+  fs.writeFileSync(p, h.replace(/<head>/i, '<head><meta name="robots" content="noindex" data-vc-interna>' + suelta))
 }
 
 const cerrada = url => {

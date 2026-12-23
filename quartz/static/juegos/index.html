@@ -7,8 +7,8 @@
 <meta name="description" content="Juegos para aprender astronomía con las fotos del Atlas de Vero Cosmos, en casa o en clase.">
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=2"></script>
-<script src="/static/vc-i18n.js?v=81"></script>
+<script src="/static/rutas.js?v=3"></script>
+<script src="/static/vc-i18n.js?v=82"></script>
 <link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,2vh,20px) 22px 0;overflow:hidden}
@@ -59,21 +59,22 @@
   <section class="panel hero">
     <img src="/static/juegos/img/vero-consola.webp" alt="">
     <h2 data-tr>¿Quieres jugar conmigo?</h2>
-    <div class="boca"><div class="quien">Vero</div><span class="h-largo" data-tr>Todos los juegos usan las fotos que hago con el telescopio para el Atlas. Puedes jugar a solas o en clase, por equipos y en una sola pantalla. Tus medallas se guardan en este navegador.</span><span class="h-corto" data-tr>Juegos con las fotos de mi telescopio, a solas o en clase. Tus medallas se guardan en este navegador.</span></div>
+    <div class="boca"><div class="quien">Vero</div><span class="h-largo" data-tr>Muchos de los juegos usan las fotos que hago con el telescopio para el Atlas. Puedes jugar a solas o en clase, por equipos y en una sola pantalla. Tus medallas se guardan en este navegador.</span><span class="h-corto" data-tr>Juegos con las fotos de mi telescopio, a solas o en clase. Tus medallas se guardan en este navegador.</span></div>
   </section>
   <div class="lista" id="lista"></div>
   <section class="panel clase">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="10" r="1.4" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/></svg></span>
-    <div><h3 data-tr>Para profes: modo clase</h3><p><span class="corto" data-tr>En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.</span><span class="largo" data-tr>En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».</span></p></div>
+    <div><h3 data-tr>Para profes: modo clase</h3><a class="btn peq" id="guiaprofes" data-tr>Guía para profes y ficha para imprimir</a><p><span class="corto" data-tr>En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.</span><span class="largo" data-tr>En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».</span></p></div>
   </section>
 </div>
-<script src="/static/juegos/i18n.js?v=5"></script>
-<script src="/static/juegos/comun.js?v=43"></script>
+<script src="/static/juegos/i18n.js?v=6"></script>
+<script src="/static/juegos/comun.js?v=44"></script>
 <script>
 VJ.cielo(); VJ.tema('portada')
 VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
 /* textos fijos de la página, en el idioma de la web */
 VJ.$$('#app [data-tr]').forEach(e => { e.textContent = VJ.T(e.textContent) })
+VJ.$('#guiaprofes').href = VJ.juegoUrl('profes')
 VJ.$('#lista').innerHTML = VJ.JUEGOS.map(j => VJ.tarjeta(j)).join('')
 /* que todo quepa sin desplazar: si la ventana se queda corta, se quitan textos de apoyo por pasos */
 function cabe() {
@@ -84,6 +85,6 @@ function cabe() {
 cabe(); addEventListener('resize', cabe); addEventListener('load', cabe)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=32" defer></script>
+<script src="/static/vero.js?v=33" defer></script>
 </body>
 </html>
