@@ -6,10 +6,10 @@
 <title>Día, noche y estaciones · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
-<link rel="stylesheet" href="simula.css?v=4">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/simula.css?v=4">
 <style>
 .est-portada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
 .est-portada svg{width:100%;height:100%}
@@ -17,9 +17,9 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
-<script src="simula.js?v=2"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
+<script src="/static/juegos/simula.js?v=2"></script>
 <script>
 /* «Día, noche y estaciones»: la Tierra gira sobre sí misma (día y noche) y alrededor del Sol con el eje inclinado (estaciones).
    Modelo sencillo: órbita vista en perspectiva, eje inclinado 23,4° siempre hacia el mismo lado. Datos de Madrid (latitud 40,4° N). */
@@ -42,7 +42,7 @@ const distDia = (a, b) => { const x = Math.abs(a - b) % 365.25; return Math.min(
 function orbita(th, conMarcas) {
   const marcas = [[0, '21 jun', 'Verano'], [Math.PI / 2, '23 sep', 'Otoño'], [Math.PI, '21 dic', 'Invierno'], [3 * Math.PI / 2, '20 mar', 'Primavera']]
   let s = `<ellipse cx="0" cy="0" rx="${RX}" ry="${RY}" fill="none" stroke="color-mix(in srgb,var(--a) 55%,transparent)" stroke-width="1.2" stroke-dasharray="3 5"/>`
-  s += `<image href="img/modelos/sol.webp" x="-46" y="-46" width="92" height="92"/>`
+  s += `<image href="/static/juegos/img/modelos/sol.webp" x="-46" y="-46" width="92" height="92"/>`
   if (conMarcas) for (const [a, f, e] of marcas) { const x = RX * Math.cos(a), y = RY * Math.sin(a), lx = x * 1.2, ly = y * 1.28 + (a === 0 || a === Math.PI ? 0 : 0)
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--y)"/><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#f8d874" font-family="system-ui">${esc(f)}</text><text x="${lx.toFixed(1)}" y="${(ly + 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#b9c9ff" font-family="system-ui">${esc(T(e))}</text>` }
   return s + tierra(RX * Math.cos(th), RY * Math.sin(th), 25)
@@ -50,7 +50,7 @@ function orbita(th, conMarcas) {
 /* la Tierra: el modelo de las publicaciones, con su mitad de noche (la que no mira al Sol) y el eje inclinado */
 function tierra(x, y, r) {
   const lejos = Math.atan2(y, x) * 180 / Math.PI, L = r * 1.55, sx = Math.sin(TILT * Math.PI / 180), cy = Math.cos(TILT * Math.PI / 180)
-  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" class="tierra"><image href="img/modelos/tierra.webp" x="${-r * 1.47}" y="${-r * 1.47}" width="${r * 2.94}" height="${r * 2.94}"/>` +
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" class="tierra"><image href="/static/juegos/img/modelos/tierra.webp" x="${-r * 1.47}" y="${-r * 1.47}" width="${r * 2.94}" height="${r * 2.94}"/>` +
     `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z" fill="#02040e" opacity=".62" transform="rotate(${lejos.toFixed(1)})"/>` +
     `<path d="M${(-sx * L).toFixed(1)} ${(-cy * L).toFixed(1)}L${(sx * L).toFixed(1)} ${(cy * L).toFixed(1)}" stroke="#f8d874" stroke-width="1.6" stroke-linecap="round"/><text x="${(-sx * L - 4).toFixed(1)}" y="${(-cy * L - 3).toFixed(1)}" font-size="9" fill="#f8d874" font-family="system-ui" text-anchor="middle">N</text></g>`
 }
@@ -124,6 +124,6 @@ VJ.simulador({
 })
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>

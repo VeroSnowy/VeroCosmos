@@ -6,9 +6,9 @@
 <title>Parejas · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .mesa-p{display:flex;align-items:center;justify-content:center}
 .tablero{display:grid;grid-template-columns:repeat(var(--cols,4),var(--lado,100px));grid-auto-rows:var(--lado,100px);gap:var(--g,10px)}
@@ -16,7 +16,7 @@
 .carta .in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .carta.vuelta .in,.carta.hecha .in{transform:rotateY(180deg)}
 .carta .dorso,.carta .cara{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line)}
-.carta .dorso{display:flex;align-items:center;justify-content:center;background:url(img/dorso.webp) center/cover,
+.carta .dorso{display:flex;align-items:center;justify-content:center;background:url(/static/juegos/img/dorso.webp) center/cover,
   radial-gradient(circle at 30% 25%,#2a3470 0%,transparent 55%),radial-gradient(circle at 75% 80%,#3a2358 0%,transparent 55%),linear-gradient(140deg,#141d3d,#0b1025);color:#b9c9ff;transition:border-color .2s,transform .2s}
 .carta .dorso svg{display:none}
 .carta .dorso{border-color:#5e5a3a}
@@ -34,7 +34,7 @@
 .aviso2:empty::before{content:"\a0"}
 .par-portada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--a) 12%,#0b1025),#03040b)}
 .abanico{position:relative;width:min(80%,420px);aspect-ratio:1.6}
-.pc{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;border-radius:12px;border:1px solid #5e5a3a;background:url(img/dorso.webp) center/cover;box-shadow:0 12px 30px #000c;
+.pc{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;border-radius:12px;border:1px solid #5e5a3a;background:url(/static/juegos/img/dorso.webp) center/cover;box-shadow:0 12px 30px #000c;
   transform:translate(-50%,-50%) translateX(calc((var(--k) - 2) * 46%)) rotate(calc((var(--k) - 2) * 9deg)) translateY(calc(var(--k) * var(--k) * 1.5% - 6%));transition:transform .4s}
 .par-portada:hover .pc{transform:translate(-50%,-50%) translateX(calc((var(--k) - 2) * 54%)) rotate(calc((var(--k) - 2) * 11deg))}
 .pc.cara{background:#000;overflow:hidden;border-color:var(--ok);z-index:2}.pc.cara img{width:100%;height:100%;object-fit:cover}
@@ -43,8 +43,8 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
 <script>
 /* «Parejas»: memoria con las fotos del Atlas; cada foto se empareja con la carta de su nombre */
 const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ
@@ -134,6 +134,6 @@ function fin() {
 VJ.datos().then(d => { OBJ = d; inicio() }).catch(VJ.fallo)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>

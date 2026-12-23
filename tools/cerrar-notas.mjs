@@ -1,5 +1,5 @@
 /*
- * Cierra las notas internas de la web. Se ejecuta EL ULTIMO en el despliegue (despues de seo-fichas e idiomas).
+ * Cierra las notas internas de la web. Se ejecuta en el despliegue despues de seo-fichas e idiomas (y antes de juegos-urls).
  * Los catalogos, los telescopios y las carpetas son nodos del atlas, no paginas para visitar:
  *   - listados, catalogos y telescopios: se borra su pagina -> sale el 404 de Vero ("Esta pagina es privada o no existe")
  *   - notas de los objetos (.../descripciones/...): el atlas y ficha.html leen de ellas el texto y las fotos, asi que se

@@ -305,7 +305,7 @@
     /* ---------- consejos por su cuenta: a menudo en "completa"; en "discreta", uno al dia en la guia ---------- */
     function ctx() {
       var p = location.pathname, c = document.body.classList
-      if (/\/juegos\//.test(p)) return 'juegos'
+      if (/\/juegos\//.test(p) || document.documentElement.dataset.juego) return 'juegos'
       if (/ficha\.html/.test(p)) return 'ficha'
       if (/quienes-somos/.test(p)) return 'quien'
       if (c.contains('lugar-on')) return 'lugar'

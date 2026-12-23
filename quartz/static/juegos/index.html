@@ -7,9 +7,9 @@
 <meta name="description" content="Juegos para aprender astronomía con las fotos del Atlas de Vero Cosmos, en casa o en clase.">
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,2vh,20px) 22px 0;overflow:hidden}
 .hero>img{grid-row:1/span 2;height:clamp(96px,22vh,230px);width:auto;margin-bottom:-2px;filter:drop-shadow(0 10px 22px #000a)}
@@ -57,7 +57,7 @@
 <body>
 <div class="app" id="app" data-no-i18n>
   <section class="panel hero">
-    <img src="img/vero-consola.webp" alt="">
+    <img src="/static/juegos/img/vero-consola.webp" alt="">
     <h2 data-tr>¿Quieres jugar conmigo?</h2>
     <div class="boca"><div class="quien">Vero</div><span class="h-largo" data-tr>Todos los juegos usan las fotos que hago con el telescopio para el Atlas. Puedes jugar a solas o en clase, por equipos y en una sola pantalla. Tus medallas se guardan en este navegador.</span><span class="h-corto" data-tr>Juegos con las fotos de mi telescopio, a solas o en clase. Tus medallas se guardan en este navegador.</span></div>
   </section>
@@ -67,8 +67,8 @@
     <div><h3 data-tr>Para profes: modo clase</h3><p><span class="corto" data-tr>En los juegos de preguntas: de 2 a 4 equipos, cada uno con su zona de color y con letra grande para el proyector.</span><span class="largo" data-tr>En los juegos de preguntas, elige «Modo clase» y de 2 a 4 equipos. Cada equipo tiene su zona de color con las respuestas: con 2 equipos, a izquierda y derecha; con 3 o 4, en las esquinas. La letra se ve en grande para el proyector. Cuando todos han elegido, mostráis la solución y se ve qué equipos han acertado. Para jugar en casa con familia o amigos, usa «Multijugador».</span></p></div>
   </section>
 </div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
 <script>
 VJ.cielo(); VJ.tema('portada')
 VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
@@ -84,6 +84,6 @@ function cabe() {
 cabe(); addEventListener('resize', cabe); addEventListener('load', cabe)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>

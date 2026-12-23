@@ -25,7 +25,7 @@
      Mercurio, Venus, la Tierra, Marte, Urano y Neptuno se hicieron con el mismo motor y estilo; Júpiter es el de la publicación «Júpiter, el guardián» */
   const MODELOS = ['mercurio', 'venus', 'tierra', 'marte', 'jupiter', 'saturno', 'urano', 'neptuno', 'sol']
   const img = (src, tam) => `<img src="${src}" alt="" decoding="async" draggable="false"${tam ? ` width="${tam}" height="${tam}"` : ''}>`
-  const planeta = (k, tam) => { if (MODELOS.includes(k)) return img('img/modelos/' + k + '.webp', tam); const f = PLANETAS[k]; if (!f) return ''; const id = uid('vjp'); return `<svg viewBox="-50 -50 100 100" aria-hidden="true"${tam ? ` width="${tam}" height="${tam}"` : ''}>${f(id)}</svg>` }
+  const planeta = (k, tam) => { if (MODELOS.includes(k)) return img('/static/juegos/img/modelos/' + k + '.webp', tam); const f = PLANETAS[k]; if (!f) return ''; const id = uid('vjp'); return `<svg viewBox="-50 -50 100 100" aria-hidden="true"${tam ? ` width="${tam}" height="${tam}"` : ''}>${f(id)}</svg>` }
 
   /* la Luna en cualquier fase. f va de 0 a 1: 0 nueva, 0,25 cuarto creciente, 0,5 llena, 0,75 cuarto menguante.
      Como se ve desde el hemisferio norte: al crecer se ilumina por la derecha. La parte oscura conserva un poco de luz cenicienta */
@@ -46,7 +46,7 @@
       `<g transform="scale(${k.toFixed(3)})"><circle r="36" fill="url(#${id}m)"/>${mm}<path d="${oscuro(f, 36.4)}" fill="#0a0d1c" opacity=".9"/></g>`
   }
   /* fase de la Luna: el modelo de la web con la luz del Sol en el ángulo de esa fase (8 imágenes) */
-  const luna = (f, tam) => img('img/modelos/fase-' + (Math.round((((f % 1) + 1) % 1) * 8) % 8) + '.webp', tam)
+  const luna = (f, tam) => img('/static/juegos/img/modelos/fase-' + (Math.round((((f % 1) + 1) % 1) * 8) % 8) + '.webp', tam)
 
   /* satélites y naves, parecidos a los reales */
   const PANEL = (x, y, w, h, nx, ny, f, l) => { let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".4" fill="${f || '#26428a'}" stroke="${l || '#7d9cf0'}" stroke-width=".4"/>`
@@ -85,8 +85,8 @@
       `<path d="M-2.4 -6L0 -12M2.4 -6L0 -12" stroke="${GRI}" stroke-width=".4"/><circle cx="0" cy="-12" r=".7" fill="${BLA}"/>`
   }
 
-  /* los momentos de la Línea del tiempo: ilustraciones en anime, en el estilo de Vero (img/retratos/<nombre>.webp) */
-  const icono = (k, tam) => img('img/retratos/' + k + '.webp', tam).replace('<img', '<img class="retrato"')
+  /* los momentos de la Línea del tiempo: ilustraciones en anime, en el estilo de Vero (/static/juegos/img/retratos/<nombre>.webp) */
+  const icono = (k, tam) => img('/static/juegos/img/retratos/' + k + '.webp', tam).replace('<img', '<img class="retrato"')
 
   window.VJD = { planeta, luna, lunaG, oscuro, icono, SAT, PANEL }
 })()

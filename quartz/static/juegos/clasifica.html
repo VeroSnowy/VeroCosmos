@@ -6,9 +6,9 @@
 <title>¿Dónde va cada uno? · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .cajas{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gap);min-height:0}
 .caja{display:flex;flex-direction:column;gap:8px;min-height:0;border:1.5px dashed color-mix(in srgb,var(--a) 40%,#343d63);border-radius:14px;padding:10px;background:#0b1025b3;transition:border-color .2s,background .2s,box-shadow .2s;cursor:pointer}
@@ -40,9 +40,9 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
-<script src="dibujos.js?v=3"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
+<script src="/static/juegos/dibujos.js?v=4"></script>
 <script>
 /* «¿Dónde va cada uno?»: llevar cada tarjeta a su caja. Tres retos: astros, tipos de contaminación y ¿paliar o prevenir? */
 const { $, $$, esc, mezcla, vero, barra, MEDALLA, marca, T } = VJ
@@ -131,11 +131,11 @@ function ronda0() {
   cajas.forEach(c => items.push(...mezcla(R.items.filter(i => i[2] === c)).slice(0, porCaja)))
   return { cajas, items: mezcla(items) }
 }
-const tarjetaHtml = it => `<button class="tc" data-id="${it[0]}" type="button">${it[4] ? `<img src="img/modelos/${it[4]}.webp" alt="">` : '<span class="ic" aria-hidden="true">✦</span>'}<span>${esc(T(it[1]))}</span></button>`
+const tarjetaHtml = it => `<button class="tc" data-id="${it[0]}" type="button">${it[4] ? `<img src="/static/juegos/img/modelos/${it[4]}.webp" alt="">` : '<span class="ic" aria-hidden="true">✦</span>'}<span>${esc(T(it[1]))}</span></button>`
 
 function inicio() {
   st = null
-  const vis = `<div class="cla-portada">${[['img/modelos/sol.webp', 'Estrella'], ['img/modelos/saturno.webp', 'Planeta'], ['img/modelos/fase-4.webp', 'Satélite']].map(([s, t]) => `<div><img src="${s}" alt=""><b>${esc(T(t))}</b><span>${esc(T(RETOS.astros.cajas[{ Estrella: 'estrella', Planeta: 'planeta', 'Satélite': 'satelite' }[t]][1]))}</span></div>`).join('')}</div>`
+  const vis = `<div class="cla-portada">${[['/static/juegos/img/modelos/sol.webp', 'Estrella'], ['/static/juegos/img/modelos/saturno.webp', 'Planeta'], ['/static/juegos/img/modelos/fase-4.webp', 'Satélite']].map(([s, t]) => `<div><img src="${s}" alt=""><b>${esc(T(t))}</b><span>${esc(T(RETOS.astros.cajas[{ Estrella: 'estrella', Planeta: 'planeta', 'Satélite': 'satelite' }[t]][1]))}</span></div>`).join('')}</div>`
   app.innerHTML = barra(T('Juegos interestelares'), T('¿Dónde va cada uno?'), '') + VJ.introPantalla({ vis, vero: vero('saluda', T('<b class="t">¡Ayúdame a ordenar!</b>Tengo un montón de tarjetas mezcladas. Llévalas cada una a su caja: astros del cielo, tipos de contaminación y formas de luchar contra el cambio climático.')), der:
     `<div class="niveles">${Object.keys(RETOS).map(k => { const m = marca.get('clasifica:' + k + ':' + N * 6); return `<button class="btn nivel${k === reto ? ' on' : ''}" data-n="${k}"><b>${T(RETOS[k].t)}</b><span class="mut">${T(RETOS[k].d)}</span>${m != null ? `<span class="marca">${T('Tu mejor marca: {0} de {1}', m, N * 6)} ${(MEDALLA(m / (N * 6)) || [, ''])[1]}</span>` : ''}</button>` }).join('')}</div>` +
     VJ.pasos(['Elige el reto: astros, contaminación o ¿paliar o prevenir?', 'Toca una tarjeta y luego su caja, o arrástrala hasta ella.', 'Cuando estén todas, pulsa «Comprobar» y te explico las que fallen.']) +
@@ -222,6 +222,6 @@ function fin() {
 inicio()
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>

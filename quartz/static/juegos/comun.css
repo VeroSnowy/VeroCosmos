@@ -395,6 +395,7 @@ body{display:flex;flex-direction:column}
 #menu-wrap{position:absolute;top:12px;left:18px}
 #atras{position:absolute;top:12px;left:60px}
 #cab .tt{position:absolute;top:12px;left:104px;right:calc(176px + var(--derw,0px));height:34px;display:flex;align-items:center;gap:14px;overflow:hidden}
+#cab.sin-atras .tt{left:62px}
 #cab h1{font:400 22px/1 "Iowan Old Style",Georgia,serif;letter-spacing:.02em;white-space:nowrap}
 #cab .sub{line-height:1;padding-top:2px}
 #cab .der{position:absolute;top:12px;right:176px;height:34px;display:flex;align-items:center;gap:6px}

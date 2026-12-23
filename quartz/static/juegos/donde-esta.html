@@ -6,9 +6,9 @@
 <title>¿En qué constelación está? · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 .visual.con-mapa{background:#03040b}
 .mapa{width:100%;height:100%;display:block;animation:vjMapa .6s ease}
@@ -22,8 +22,8 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
 <script>
 /* «¿En qué constelación está?»: los objetos de cielo profundo del Atlas y la constelación en la que se encuentran */
 const { esc, mezcla, T, fichaUrl } = VJ
@@ -62,7 +62,7 @@ const dibujo = c => { const k = DIB[c]; if (!k) return ''
   return '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="' + k.d + '" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>' +
     k.s.map(q => '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (q[2] * 1.15).toFixed(1) + '" fill="#fff" opacity=".9"/>').join('') + '</svg>' }
 
-Promise.all([VJ.datos(), fetch('constelaciones.json?v=1').then(r => r.json()).catch(() => ({}))]).then(([D, C]) => { DIB = C
+Promise.all([VJ.datos(), fetch('/static/juegos/constelaciones.json?v=1').then(r => r.json()).catch(() => ({}))]).then(([D, C]) => { DIB = C
   const OBJ = D.filter(o => o.con && CONS[o.con])
   VJ.quiz({
     id: 'donde-esta', titulo: '¿En qué constelación está?', clase: true, cuantas: OBJ.length,
@@ -82,6 +82,6 @@ Promise.all([VJ.datos(), fetch('constelaciones.json?v=1').then(r => r.json()).ca
 }).catch(VJ.fallo)
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>

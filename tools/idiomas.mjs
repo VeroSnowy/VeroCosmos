@@ -22,7 +22,7 @@ const SITE = 'https://verocosmos.com'
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'paginas-idiomas.json'), 'utf8'))
 const LANGS = ['es', 'en', 'fr']
 const KEYS = ['principal', 'atlas', 'guide', 'lugar', 'log', 'about']
-const NOMBRE = { atlas: 'Atlas Astrofotográfico', guide: 'Guía Astronómica', lugar: 'Lugar para observar', log: 'Bitácora del Cielo', about: '¿Quiénes somos?' }
+const NOMBRE = { atlas: 'Atlas Astrofotográfico', guide: 'Guía Astronómica', lugar: 'Lugar para observar', log: 'Bitácora del Cielo', about: '¿Quiénes somos?', juegos: 'Juegos interestelares' }
 const LOCALE = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR' }
 const INTL = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR' }
 const avisos = [], sinTraducir = new Set()
@@ -123,7 +123,7 @@ function hreflangs(alts) {
 }
 function menu(l) {
   const M = D.menu[l]
-  return `<nav><h2>${esc(M.titulo)}</h2><ul>` + KEYS.filter(k => k !== 'principal').map(k => `<li><a href="${abs(R.path(k, l))}">${esc(nombre(k, l))}</a>: ${esc(M[k])}</li>`).join('') +
+  return `<nav><h2>${esc(M.titulo)}</h2><ul>` + [...KEYS.filter(k => k !== 'principal'), 'juegos'].map(k => `<li><a href="${abs(R.path(k, l))}">${esc(nombre(k, l))}</a>: ${esc(M[k])}</li>`).join('') +
     `</ul><p><a href="${abs(R.path('principal', l))}">${esc(M.volver)}</a></p></nav>`
 }
 function listaFichas(l) {

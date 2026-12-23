@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="ajustes.js?v=6"></script>
-<script src="rutas.js?v=1"></script>
+<script src="rutas.js?v=2"></script>
 <meta name="theme-color" content="#05060f">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
 <title>Vero Cosmos · Atlas astrofotográfico</title>
@@ -1028,9 +1028,9 @@ fc.addEventListener('click',ev=>{ev.preventDefault();setPageActive('log')});
 /* Educación: «Juegos interestelares» (nombre provisional) en una columna a la derecha de «Ágora»; abre la sección de juegos */
 {
 const JUE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.5h-4l-.8 1.2A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.3" r=".6" fill="currentColor"/><path d="m12 3.2.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg>';
-const NAME='Juegos interestelares',URLJ='juegos/index.html';
+const NAME='Juegos interestelares',dirJ=()=>{try{return vcRutas.path('juegos',window.vcI18n?vcI18n.lang:vcRutas.parse(top.location.pathname).lang)}catch(e){return '/static/juegos/index.html'}},URLJ=dirJ();
 const menu=$('page-menu'),ft=$('featured-tools');
-const ir=ev=>{ev.preventDefault();/* los juegos se abren en el idioma de la web que se está viendo */try{if(window.vcI18n)localStorage.setItem('vc-lang',vcI18n.lang)}catch(e){}let u=URLJ;try{u=new URL(URLJ,location.href).href}catch(e){}try{top.location.href=u}catch(e){location.href=u}};
+const ir=ev=>{ev.preventDefault();/* los juegos se abren en el idioma de la web que se está viendo */try{if(window.vcI18n)localStorage.setItem('vc-lang',vcI18n.lang)}catch(e){}let u=dirJ();try{u=new URL(u,location.href).href}catch(e){}try{top.location.href=u}catch(e){location.href=u}};
 const sec=document.createElement('div');sec.className='pm-sec';sec.setAttribute('role','presentation');sec.textContent='Educación';
 const ml=document.createElement('a');ml.id='games-page-link';ml.href=URLJ;ml.innerHTML='<span>'+NAME+'</span>'+JUE.replace('<svg ','<svg class="map-icon" ');
 menu.append(sec,ml);
@@ -2495,10 +2495,10 @@ vcSky(document.getElementById("sky"),()=>document.body.classList.contains("princ
 <script src="vc-i18n.js?v=81"></script>
 <script src="lluvias.js?v=1"></script>
 <script src="temporadas.js?v=2"></script>
-<script src="bitacora.js?v=15" data-src="bitacora.json?v=1"></script>
+<script src="bitacora.js?v=16" data-src="bitacora.json?v=1"></script>
 <script src="promo.js?v=6"></script>
 <script>vcI18n.mount(document.getElementById("stage"));</script>
-<script src="vero.js?v=31" defer></script>
+<script src="vero.js?v=32" defer></script>
 <script>
 /* Titulos de pagina (Guia, Bitacora, Lugar para observar): mismo tamano que en escritorio (22 px) salvo que no quepan
    en la pantalla; entonces se reducen poco a poco hasta que caben (minimo 12 px) */

@@ -19,6 +19,8 @@
   /* direcciones de la web en el idioma de la página (rutas.js); la ficha de un objeto, en su idioma */
   const RUTA_ES = { principal: '', atlas: 'atlas-astrofotografico', guide: 'guia-astronomica', log: 'bitacora-del-cielo', about: 'quienes-somos' }
   const ruta = (k, rest) => { try { if (window.vcRutas) return vcRutas.path(k, LANG, rest) } catch (e) { } return '/' + RUTA_ES[k] + (rest ? '/' + rest : '') }
+  /* direccion de un juego (o de la lista de juegos) en el idioma de la pagina */
+  const juegoUrl = id => { try { if (window.vcRutas) return vcRutas.juego(id, LANG) } catch (e) { } return '/static/juegos/' + (id || 'index') + '.html' }
   const fichaUrl = o => {
     if (!o || !o.pag || LANG === 'es' || !window.vcRutas) return o && o.pag
     const w = window.vcI18n && vcI18n.DICT && vcI18n.DICT[LANG]
@@ -28,9 +30,9 @@
   const VERO = n => '/static/vero/' + n + '.webp'
   const EQ = [['Rojo', '#ff6b7a'], ['Azul', '#6fa8ff'], ['Verde', '#5fd39a'], ['Amarillo', '#f8d874']]
   /* medalla: [nombre, imagen pequeña para el texto]; medallaGrande() la pinta en la pantalla final */
-  const medImg = (n, c) => `<img class="${c || 'med'}" src="img/medalla-${n}.webp" alt="${T('Medalla de ' + n)}" decoding="async">`
+  const medImg = (n, c) => `<img class="${c || 'med'}" src="/static/juegos/img/medalla-${n}.webp" alt="${T('Medalla de ' + n)}" decoding="async">`
   const MEDALLA = p => { const n = p >= .9 ? 'oro' : p >= .7 ? 'plata' : p >= .5 ? 'bronce' : null; return n ? [n, medImg(n)] : null }
-  const CELEBRA = 'img/vero-celebra.webp'
+  const CELEBRA = '/static/juegos/img/vero-celebra.webp'
   const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches
 
   /* iconos de los juegos (mismo trazo que los de la Guía) */
@@ -52,8 +54,6 @@
     'eclipses': sv('<circle cx="10" cy="12" r="6.5"/><circle cx="14.5" cy="12" r="5" fill="currentColor" opacity=".35"/>')
   }
   /* color de cada juego: tonos pastel que casan con el azul noche de la web */
-  /* se sube con cada cambio de los juegos: los enlaces llevan ?v= para que el navegador no use una versión vieja */
-  const VERSION = 42
   const COLOR = { 'que-objeto': ['#b48cff', '#ff9ec4'], 'verdadero': ['#5fd3c6', '#8ab4ff'], 'donde-esta': ['#f8d874', '#ff9a6b'], 'orbitas': ['#6fc3ff', '#9a8cff'],
     'distancias': ['#ff9a6b', '#ff7eb6'], 'parejas': ['#ff7eb6', '#b48cff'], 'puzle': ['#7be0a6', '#6fc3ff'], 'portada': ['#8ab4ff', '#ff9ec4'],
     'sistema-solar': ['#ffc46b', '#8ab4ff'], 'fases-luna': ['#c9cfee', '#9a8cff'], 'linea-tiempo': ['#ff9a6b', '#f8d874'], 'clasifica': ['#7be0a6', '#f8d874'], 'estaciones': ['#6fc3ff', '#7be0a6'], 'eclipses': ['#ffb3cc', '#b48cff'] }
@@ -273,9 +273,11 @@
   function cabecera() {
     let c = document.getElementById('cab'); if (c) return c
     c = document.createElement('header'); c.id = 'cab'
+    /* la portada de los juegos va sin flecha, como el Atlas, la Guía y la Bitácora; dentro de un juego, la flecha vuelve a la lista */
+    const portada = document.documentElement.dataset.juego === 'portada'; if (portada) c.classList.add('sin-atras')
     c.innerHTML = '<div id="menu-wrap"><button id="menu-toggle" type="button" aria-label="Abrir menú de páginas" aria-expanded="false" aria-controls="page-menu"><span class="menu-lines" aria-hidden="true"><span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span></span></button>' +
-      '<nav id="page-menu" aria-label="' + T('Páginas de Vero Cosmos') + '"><a href="' + ruta('principal') + '"><span>Principal</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a><div class="pm-sec" role="presentation">Herramientas destacadas</div><a href="' + ruta('atlas') + '"><span>Atlas</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></a><a href="' + ruta('guide') + '"><span>Guía Astronómica</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></a><div class="pm-sec" role="presentation">Ágora</div><a href="' + ruta('log') + '"><span>Bitácora del Cielo</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.6C10.2 7 7.9 6.4 5.8 6.7 4.3 10 3 14.2 2.2 18.4c3.6-.9 7.1-.3 9.8 1.8 2.7-2.1 6.2-2.7 9.8-1.8-.8-4.2-2.1-8.4-3.6-11.7-2.1-.3-4.4.3-6.2 1.9z"/><path d="M12 8.6v11.6"/><g stroke-width="1.15"><path d="M6.6 9.2c1.4-.1 2.8.3 4 1M13.4 10.2c1.2-.7 2.6-1.1 4-1"/><ellipse cx="8" cy="12.7" rx="1.25" ry="1.05"/><ellipse cx="8" cy="12.7" rx="2.3" ry=".58" transform="rotate(-12 8 12.7)"/><path d="M4.3 15.4c2.2-.4 4.3-.1 6.3 1M3.6 17.4c1.7-.3 3.3-.1 4.9.5"/><path d="M16.1 14.1a1.15 1.15 0 1 1-.9-2 .88.88 0 0 0 .9 2z"/><path d="m18.4 11.7.28.7.7.28-.7.28-.28.7-.28-.7-.7-.28.7-.28z"/><path d="M13.4 16.4c2-1.1 4.1-1.4 6.3-1M15.5 17.9c1.6-.6 3.2-.8 4.9-.5"/></g></svg></a><div class="pm-sec" role="presentation">Educación</div><a href="index.html" aria-current="page"><span>Juegos interestelares</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.5h-4l-.8 1.2A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.3" r=".6" fill="currentColor"/><path d="m12 3.2.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg></a></nav></div>' +
-      '<a id="atras" href="' + (/\/juegos\/(index\.html)?$/.test(location.pathname) ? ruta('principal') : 'index.html') + '" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>' +
+      '<nav id="page-menu" aria-label="' + T('Páginas de Vero Cosmos') + '"><a href="' + ruta('principal') + '"><span>Principal</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a><div class="pm-sec" role="presentation">Herramientas destacadas</div><a href="' + ruta('atlas') + '"><span>Atlas</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></a><a href="' + ruta('guide') + '"><span>Guía Astronómica</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></a><div class="pm-sec" role="presentation">Ágora</div><a href="' + ruta('log') + '"><span>Bitácora del Cielo</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.6C10.2 7 7.9 6.4 5.8 6.7 4.3 10 3 14.2 2.2 18.4c3.6-.9 7.1-.3 9.8 1.8 2.7-2.1 6.2-2.7 9.8-1.8-.8-4.2-2.1-8.4-3.6-11.7-2.1-.3-4.4.3-6.2 1.9z"/><path d="M12 8.6v11.6"/><g stroke-width="1.15"><path d="M6.6 9.2c1.4-.1 2.8.3 4 1M13.4 10.2c1.2-.7 2.6-1.1 4-1"/><ellipse cx="8" cy="12.7" rx="1.25" ry="1.05"/><ellipse cx="8" cy="12.7" rx="2.3" ry=".58" transform="rotate(-12 8 12.7)"/><path d="M4.3 15.4c2.2-.4 4.3-.1 6.3 1M3.6 17.4c1.7-.3 3.3-.1 4.9.5"/><path d="M16.1 14.1a1.15 1.15 0 1 1-.9-2 .88.88 0 0 0 .9 2z"/><path d="m18.4 11.7.28.7.7.28-.7.28-.28.7-.28-.7-.7-.28.7-.28z"/><path d="M13.4 16.4c2-1.1 4.1-1.4 6.3-1M15.5 17.9c1.6-.6 3.2-.8 4.9-.5"/></g></svg></a><div class="pm-sec" role="presentation">Educación</div><a href="' + juegoUrl() + '" aria-current="page"><span>Juegos interestelares</span><svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.5h-4l-.8 1.2A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.3" r=".6" fill="currentColor"/><path d="m12 3.2.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg></a></nav></div>' +
+      (portada ? '' : '<a id="atras" href="' + juegoUrl() + '" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>') +
       '<div class="tt" data-no-i18n><h1></h1><span class="sub"></span></div><div class="der" data-no-i18n></div>' +
       '<a id="logo-btn" href="' + ruta('about') + '" aria-label="¿Quiénes somos?" title="¿Quiénes somos?"><img src="/static/logo.png" alt=""></a>'
     document.body.prepend(c)
@@ -341,9 +343,9 @@
   const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); setTimeout(ajustaIntro, 400); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
   /* al cambiar de idioma con la bandera, la página se vuelve a cargar ya en el idioma nuevo */
   addEventListener('vc-lang', () => location.reload())
-  const volverJuegos = '<a class="btn peq volver" href="index.html">' + T('← Juegos') + '</a>'
+  const volverJuegos = '<a class="btn peq volver" href="' + juegoUrl() + '">' + T('← Juegos') + '</a>'
   const vero = (cara, html, quien) => `<div class="vero"><img src="${VERO(cara)}" alt=""><div class="boca">${quien === false ? '' : `<div class="quien">${quien || 'Vero'}</div>`}${html}</div></div>`
-  const tarjeta = (j, mini) => { const [id, t, d, tags] = j, m = mejorTxt(id); return `<a class="tj${mini ? ' mini' : ''}" href="${id}.html?v=${VERSION}" style="${colores(id)}"><span class="deco" aria-hidden="true">${ICO[id]}</span><span class="ic">${ICO[id]}</span><span><h2>${T(t)}</h2>${mini ? '' : `<p>${T(d)}</p><span class="tags">${tags.map(x => `<span>${T(x)}</span>`).join('')}${m ? `<span class="m">${m}</span>` : ''}</span>`}</span></a>` }
+  const tarjeta = (j, mini) => { const [id, t, d, tags] = j, m = mejorTxt(id); return `<a class="tj${mini ? ' mini' : ''}" href="${juegoUrl(id)}" style="${colores(id)}"><span class="deco" aria-hidden="true">${ICO[id]}</span><span class="ic">${ICO[id]}</span><span><h2>${T(t)}</h2>${mini ? '' : `<p>${T(d)}</p><span class="tags">${tags.map(x => `<span>${T(x)}</span>`).join('')}${m ? `<span class="m">${m}</span>` : ''}</span>`}</span></a>` }
   /* resumen de la mejor marca de cada juego para la portada */
   function mejorTxt(id) {
     const o = leer(), ks = Object.keys(o).filter(k => k.split(':')[0] === id); if (!ks.length) return ''
@@ -362,14 +364,14 @@
           const cls = r.ok === true ? ' ok' : r.ok === false ? ' ko' : '', tag = r.href ? 'a' : 'span'
           return `<${tag} class="ri${cls}${r.img ? '' : ' txt'}"${r.href ? ` href="${esc(r.href)}" target="_blank" rel="noopener"` : ''} title="${esc(r.t || '')}">${r.img ? `<img src="${esc(r.img)}" alt="${esc(r.t || '')}" loading="lazy">` : `<span class="nom">${esc(r.t || '')}</span><span class="num">${n + 1}</span>`}${cls ? `<i>${r.ok ? '✓' : '✗'}</i>` : ''}</${tag}>`
         }).join('')}</div></div>` : ''}
-        <div class="modos" style="justify-content:center">${o.botones}<a class="btn" href="index.html?v=${VERSION}">${T('← Volver a Juegos')}</a></div>${o.sinOtros ? '' : otros(o.id)}</div></div>`
+        <div class="modos" style="justify-content:center">${o.botones}<a class="btn" href="${juegoUrl()}">${T('← Volver a Juegos')}</a></div>${o.sinOtros ? '' : otros(o.id)}</div></div>`
   }
   const otros = id => `<div class="etq otros-etq" style="margin-top:10px">${T('Otros juegos')}</div><div class="otros">${mezcla(JUEGOS.filter(j => j[0] !== id)).slice(0, 3).map(j => tarjeta(j, true)).join('')}</div>`
   /* pantalla de inicio de un juego: portada visual + Vero a la izquierda; opciones, pasos y botón a la derecha */
   const pasos = l => l && l.length ? `<div class="panel pasos"><div class="etq">${T('Cómo se juega')}</div><ol>${l.map(t => `<li>${T(t)}</li>`).join('')}</ol></div>` : ''
   /* con portada: la portada ocupa toda la izquierda y Vero, más grande, saluda arriba a la derecha; sin portada, Vero va a la izquierda */
   const introPantalla = o => o.vis
-    ? `<div class="intro llena"><div class="panel intro-izq solo-vis"><div class="intro-vis">${o.vis}</div></div><div class="intro-der"><div class="panel intro-vero">${o.vero.replace(/<img src="[^"]*"/, '<img src="img/vero-consola.webp"')}</div>${o.der}</div></div>`
+    ? `<div class="intro llena"><div class="panel intro-izq solo-vis"><div class="intro-vis">${o.vis}</div></div><div class="intro-der"><div class="panel intro-vero">${o.vero.replace(/<img src="[^"]*"/, '<img src="/static/juegos/img/vero-consola.webp"')}</div>${o.der}</div></div>`
     : `<div class="intro llena"><div class="panel intro-izq"><div class="intro-vis"></div>${o.vero}</div><div class="intro-der">${o.der}</div></div>`
   /* portadas: mosaico de fotos con un rótulo grande encima */
   const mosaico = (fotos, encima) => `<div class="mosaico">${fotos.slice(0, 9).map((f, i) => `<img src="${f}" alt="" style="--i:${i}" loading="lazy">`).join('')}</div>${encima ? `<div class="vis-encima">${encima}</div>` : ''}`
@@ -541,10 +543,10 @@
     inicio()
   }
 
-  const datos = () => fetch('datos.json?v=4').then(r => r.json())
+  const datos = () => fetch('/static/juegos/datos.json?v=4').then(r => r.json()).then(d => { d.forEach(o => { if (/^mini\//.test(o.foto)) o.foto = '/static/juegos/' + o.foto }); return d })
   const fallo = () => { $('#app').innerHTML = '<div class="panel">' + T('No se han podido cargar los datos del juego. Prueba a recargar la página.') + '</div>' }
   const ART = { Sol: 'el Sol', Luna: 'la Luna', Saturno: 'Saturno' }
   const nombre = o => T(ART[o.n] || o.n)
 
-  window.VJ = { musica, T, LANG, ruta, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
+  window.VJ = { musica, T, LANG, ruta, juegoUrl, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
 })()

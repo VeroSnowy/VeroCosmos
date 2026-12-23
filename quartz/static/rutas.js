@@ -5,6 +5,8 @@
  *  - Las fichas de los objetos cuelgan del atlas y las entradas de la Bitacora de la Bitacora:
  *      /atlas-astrofotografico/m42-nebulosa-de-orion   /en/astrophotography-atlas/m42-orion-nebula
  *      /bitacora-del-cielo/leonidas-2026               /en/sky-log/leonids-2026
+ *  - Los juegos cuelgan de Juegos interestelares (las genera tools/juegos-urls.mjs):
+ *      /juegos-interestelares/puzle                    /en/interstellar-games/puzzle
  *  - El idioma de una pagina lo decide su direccion.
  */
 ;(function (root) {
@@ -15,8 +17,27 @@
     guide: { es: 'guia-astronomica', en: 'en/astronomy-guide', fr: 'fr/guide-astronomique' },
     lugar: { es: 'guia-astronomica/lugar-para-observar', en: 'en/astronomy-guide/observing-site', fr: 'fr/guide-astronomique/lieu-d-observation' },
     log: { es: 'bitacora-del-cielo', en: 'en/sky-log', fr: 'fr/journal-du-ciel' },
-    about: { es: 'quienes-somos', en: 'en/about-us', fr: 'fr/qui-sommes-nous' }
+    about: { es: 'quienes-somos', en: 'en/about-us', fr: 'fr/qui-sommes-nous' },
+    juegos: { es: 'juegos-interestelares', en: 'en/interstellar-games', fr: 'fr/jeux-interstellaires' }
   }
+  /* cada juego (nombre de su archivo en static/juegos): trozo de URL en cada idioma. Si se anade un juego, va tambien aqui */
+  var JUEGOS = {
+    'que-objeto': { es: 'que-objeto-es', en: 'what-object-is-it', fr: 'quel-est-cet-objet' },
+    'verdadero': { es: 'verdadero-o-falso', en: 'true-or-false', fr: 'vrai-ou-faux' },
+    'donde-esta': { es: 'en-que-constelacion-esta', en: 'which-constellation', fr: 'dans-quelle-constellation' },
+    'sistema-solar': { es: 'ordena-el-sistema-solar', en: 'order-the-solar-system', fr: 'ordonnez-le-systeme-solaire' },
+    'distancias': { es: 'del-mas-cercano-al-mas-lejano', en: 'from-nearest-to-farthest', fr: 'du-plus-proche-au-plus-lointain' },
+    'estaciones': { es: 'dia-noche-y-estaciones', en: 'day-night-and-seasons', fr: 'jour-nuit-et-saisons' },
+    'fases-luna': { es: 'fases-de-la-luna', en: 'phases-of-the-moon', fr: 'phases-de-la-lune' },
+    'eclipses': { es: 'eclipses-y-mareas', en: 'eclipses-and-tides', fr: 'eclipses-et-marees' },
+    'orbitas': { es: 'satelites-y-orbitas', en: 'satellites-and-orbits', fr: 'satellites-et-orbites' },
+    'linea-tiempo': { es: 'linea-del-tiempo-espacial', en: 'space-timeline', fr: 'frise-chronologique-spatiale' },
+    'clasifica': { es: 'donde-va-cada-uno', en: 'where-does-each-one-go', fr: 'ou-va-chacun' },
+    'parejas': { es: 'parejas', en: 'pairs', fr: 'paires' },
+    'puzle': { es: 'puzle', en: 'puzzle', fr: 'puzzle' }
+  }
+  /* direccion de un juego; sin id, la de la lista de juegos */
+  function juego(id, lang) { var j = JUEGOS[id]; return path('juegos', lang, j ? j[lang] || j.es : '') }
   /* de mas largo a mas corto, para que "lugar" gane a "guide" */
   var ORDER = Object.keys(PAGES).sort(function (a, b) { return PAGES[b].es.length - PAGES[a].es.length })
 
@@ -42,7 +63,7 @@
       var k = ORDER[i], b = PAGES[k][lang]
       if (k === 'principal') continue
       if (c === b) return { lang: lang, key: k, rest: '' }
-      if ((k === 'atlas' || k === 'log') && c.indexOf(b + '/') === 0) return { lang: lang, key: k, rest: c.slice(b.length + 1) }
+      if ((k === 'atlas' || k === 'log' || k === 'juegos') && c.indexOf(b + '/') === 0) return { lang: lang, key: k, rest: c.slice(b.length + 1) }
     }
     if (c === PAGES.principal[lang]) return { lang: lang, key: 'principal', rest: '' }
     return { lang: lang, key: null, rest: c }
@@ -81,5 +102,5 @@
     var cur = parse(doc.location.pathname).lang
     link('canonical', '', a[cur])
   }
-  root.vcRutas = { LANGS: LANGS, PAGES: PAGES, slug: slug, path: path, parse: parse, clean: clean, alts: alts, entryRests: entryRests, setAlts: setAlts }
+  root.vcRutas = { LANGS: LANGS, PAGES: PAGES, JUEGOS: JUEGOS, juego: juego, slug: slug, path: path, parse: parse, clean: clean, alts: alts, entryRests: entryRests, setAlts: setAlts }
 })(typeof window !== 'undefined' ? window : this)

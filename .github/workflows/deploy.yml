@@ -36,6 +36,8 @@ jobs:
         run: node tools/idiomas.mjs
       - name: Cerrar las notas internas (catalogos y telescopios)
         run: node tools/cerrar-notas.mjs
+      - name: Direcciones de los juegos
+        run: node tools/juegos-urls.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

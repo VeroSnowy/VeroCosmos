@@ -6,10 +6,10 @@
 <title>Eclipses y mareas · Vero Cosmos</title>
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
-<script src="/static/rutas.js?v=1"></script>
+<script src="/static/rutas.js?v=2"></script>
 <script src="/static/vc-i18n.js?v=81"></script>
-<link rel="stylesheet" href="comun.css?v=47">
-<link rel="stylesheet" href="simula.css?v=4">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/simula.css?v=4">
 <style>
 .ecl-portada{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
 .ecl-portada svg{width:100%;height:100%}
@@ -21,10 +21,10 @@
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
-<script src="i18n.js?v=5"></script>
-<script src="comun.js?v=42"></script>
-<script src="dibujos.js?v=3"></script>
-<script src="simula.js?v=2"></script>
+<script src="/static/juegos/i18n.js?v=5"></script>
+<script src="/static/juegos/comun.js?v=43"></script>
+<script src="/static/juegos/dibujos.js?v=4"></script>
+<script src="/static/juegos/simula.js?v=2"></script>
 <script>
 /* «Eclipses y mareas»: el Sol a la izquierda, la Tierra y la Luna dando vueltas a su alrededor.
    α es el ángulo de la Luna vista desde la Tierra: 0 = al otro lado del Sol (luna llena), π = entre el Sol y la Tierra (luna nueva). Modelo plano y sin escala */
@@ -41,17 +41,17 @@ function escena(a, conPistas) {
   const brx = alineada ? 45 : cuarto ? 37 : 41, bry = alineada ? 30 : cuarto ? 33 : 31.5
   let s = `<defs><linearGradient id="sombra" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
     <linearGradient id="rayos" gradientUnits="userSpaceOnUse" x1="-230" y1="0" x2="230" y2="0"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></linearGradient></defs>`
-  s += `<rect x="-1200" y="-900" width="2400" height="1800" fill="url(#rayos)"/><image href="img/modelos/sol.webp" x="-330" y="-110" width="220" height="220"/>`
+  s += `<rect x="-1200" y="-900" width="2400" height="1800" fill="url(#rayos)"/><image href="/static/juegos/img/modelos/sol.webp" x="-330" y="-110" width="220" height="220"/>`
   s += `<text x="-206" y="118" font-size="10" fill="#ffcf5a" font-family="system-ui">${esc(T('Sol'))}</text>`
   /* sombra de la Tierra hacia la derecha */
   s += `<path d="M${EX} ${-R_T}L230 ${-R_T * .62}L230 ${R_T * .62}L${EX} ${R_T}Z" fill="url(#sombra)"/>`
   s += `<circle cx="${EX}" cy="0" r="${RO}" fill="none" stroke="color-mix(in srgb,var(--a) 55%,transparent)" stroke-width="1.1" stroke-dasharray="3 5"/>`
   /* mareas: dos «bultos» de agua, uno hacia la Luna y otro al lado contrario (más grandes si el Sol y la Luna están alineados) */
   s += `<ellipse cx="${EX}" cy="0" rx="${brx}" ry="${bry}" fill="#4fa3ff" opacity=".3" transform="rotate(${(-a * 180 / Math.PI).toFixed(1)} ${EX} 0)"/>`
-  s += `<image href="img/modelos/tierra.webp" x="${EX - R_T * 1.47}" y="${-R_T * 1.47}" width="${R_T * 2.94}" height="${R_T * 2.94}"/><path d="M${EX} ${-R_T}A${R_T} ${R_T} 0 0 1 ${EX} ${R_T}Z" fill="#02040e" opacity=".6"/>`
+  s += `<image href="/static/juegos/img/modelos/tierra.webp" x="${EX - R_T * 1.47}" y="${-R_T * 1.47}" width="${R_T * 2.94}" height="${R_T * 2.94}"/><path d="M${EX} ${-R_T}A${R_T} ${R_T} 0 0 1 ${EX} ${R_T}Z" fill="#02040e" opacity=".6"/>`
   /* sombra de la Luna sobre la Tierra en un eclipse de Sol */
   if (ec === 'sol') s += `<path d="M${mx} ${my - R_L}L${EX - R_T + 3} ${-3}L${EX - R_T + 3} 3L${mx} ${my + R_L}Z" fill="#000" opacity=".55"/>`
-  s += `<g class="luna"><image href="img/modelos/fase-6.webp" x="${(mx - R_L * 1.25).toFixed(1)}" y="${(my - R_L * 1.25).toFixed(1)}" width="${R_L * 2.5}" height="${R_L * 2.5}"/>${ec === 'luna' ? `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${R_L}" fill="#b5321e" opacity=".5"/>` : ''}<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${R_L + 9}" fill="transparent"/></g>`
+  s += `<g class="luna"><image href="/static/juegos/img/modelos/fase-6.webp" x="${(mx - R_L * 1.25).toFixed(1)}" y="${(my - R_L * 1.25).toFixed(1)}" width="${R_L * 2.5}" height="${R_L * 2.5}"/>${ec === 'luna' ? `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${R_L}" fill="#b5321e" opacity=".5"/>` : ''}<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${R_L + 9}" fill="transparent"/></g>`
   if (conPistas) s += `<text x="${EX}" y="${R_T + 18}" font-size="10" fill="#b9c9ff" font-family="system-ui" text-anchor="middle">${esc(T('Tierra'))}</text><text x="${mx.toFixed(1)}" y="${(my - R_L - 6).toFixed(1)}" font-size="10" fill="#e6ecff" font-family="system-ui" text-anchor="middle">${esc(T('Luna'))}</text>`
   return s
 }
@@ -71,7 +71,7 @@ VJ.simulador({
     const pinta = () => {
       const f = fase(a), ec = eclipse(a), ali = Math.abs(Math.sin(a)) < .35, cua = Math.abs(Math.cos(a)) < .35
       svg.innerHTML = escena(a, true)
-      $q('#lunaimg').src = 'img/modelos/fase-' + (Math.round(f * 8) % 8) + '.webp'
+      $q('#lunaimg').src = '/static/juegos/img/modelos/fase-' + (Math.round(f * 8) % 8) + '.webp'
       $q('#vista').classList.toggle('roja', ec === 'luna')
       $q('#fnom').textContent = T(nombreFase(f))
       $q('#datos').innerHTML = `<dt>${esc(T('Días desde la luna nueva'))}</dt><dd><b>${Math.round(f * 29.5)}</b></dd>
@@ -113,6 +113,6 @@ VJ.simulador({
 })
 </script>
 <script>vcI18n.mount(document.body)</script>
-<script src="/static/vero.js?v=31" defer></script>
+<script src="/static/vero.js?v=32" defer></script>
 </body>
 </html>
