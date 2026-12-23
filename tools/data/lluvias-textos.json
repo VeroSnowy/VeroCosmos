@@ -1,0 +1,682 @@
+{
+ "comun": {
+  "diurno": {
+   "es": " A esa hora no será de noche en España, así que esta es la noche más cercana para disfrutarlas.",
+   "en": " It won’t be night-time in Spain by then, so this is the closest night to enjoy them.",
+   "fr": " À cette heure-là, il ne fera pas nuit en Espagne : cette nuit est donc la plus proche pour en profiter."
+  },
+  "luna": {
+   "nueva": {
+    "es": "¡Y hay buenas noticias! La Luna estará casi nueva, así que no molestará.",
+    "en": "And there is good news! The Moon will be almost new, so it won’t get in the way.",
+    "fr": "Et bonne nouvelle ! La Lune sera presque nouvelle : elle ne gênera pas."
+   },
+   "sePone": {
+    "es": "¡Y hay buenas noticias! La Luna se pondrá hacia {h}, así que las mejores horas quedarán a oscuras.",
+    "en": "And there is good news! The Moon will set around {h}, leaving the best hours in the dark.",
+    "fr": "Et bonne nouvelle ! La Lune se couchera vers {h} : les meilleures heures resteront dans l’obscurité."
+   },
+   "saleTarde": {
+    "es": "¡Y hay buenas noticias! La Luna no saldrá hasta {h}, así que las mejores horas quedarán a oscuras.",
+    "en": "And there is good news! The Moon won’t rise until {h}, leaving the best hours in the dark.",
+    "fr": "Et bonne nouvelle ! La Lune ne se lèvera que vers {h} : les meilleures heures resteront dans l’obscurité."
+   },
+   "noEsta": {
+    "es": "¡Y hay buenas noticias! La Luna no estará en el cielo durante las mejores horas, así que no molestará.",
+    "en": "And there is good news! The Moon won’t be in the sky during the best hours, so it won’t get in the way.",
+    "fr": "Et bonne nouvelle ! La Lune ne sera pas dans le ciel pendant les meilleures heures : elle ne gênera pas."
+   },
+   "finaSale": {
+    "es": "¡Y hay buenas noticias! La Luna será solo una rodaja muy fina y no saldrá hasta {h}, así que apenas molestará.",
+    "en": "And there is good news! The Moon will be just a thin sliver and won’t rise until {h}, so it will barely get in the way.",
+    "fr": "Et bonne nouvelle ! La Lune ne sera qu’un très fin croissant et ne se lèvera que vers {h} : elle gênera à peine."
+   },
+   "fina": {
+    "es": "¡Y hay buenas noticias! La Luna será solo una rodaja fina, así que apenas molestará.",
+    "en": "And there is good news! The Moon will be just a thin sliver, so it will barely get in the way.",
+    "fr": "Et bonne nouvelle ! La Lune ne sera qu’un fin croissant : elle gênera à peine."
+   },
+   "mediaSale": {
+    "es": "La Luna, iluminada en torno al {pct} %, saldrá hacia {h}. Conviene aprovechar las horas anteriores, con el cielo más oscuro.",
+    "en": "The Moon, about {pct}% lit, will rise around {h}. It is worth making the most of the hours before that, while the sky is darker.",
+    "fr": "La Lune, éclairée à environ {pct} %, se lèvera vers {h}. Mieux vaut profiter des heures précédentes, quand le ciel est plus sombre."
+   },
+   "mediaPone": {
+    "es": "La Luna, iluminada en torno al {pct} %, se pondrá hacia {h}. Lo mejor llegará después, con el cielo ya a oscuras.",
+    "en": "The Moon, about {pct}% lit, will set around {h}. The best part comes after that, once the sky is dark.",
+    "fr": "La Lune, éclairée à environ {pct} %, se couchera vers {h}. Le meilleur viendra ensuite, une fois le ciel bien noir."
+   },
+   "media": {
+    "es": "La Luna, iluminada en torno al {pct} %, estará en el cielo durante las mejores horas y quitará algunas de las más débiles. Un pequeño truco: ponte de espaldas a ella.",
+    "en": "The Moon, about {pct}% lit, will be in the sky during the best hours and will hide some of the fainter ones. A little trick: keep your back to it.",
+    "fr": "La Lune, éclairée à environ {pct} %, sera dans le ciel pendant les meilleures heures et masquera certaines des plus faibles. Une petite astuce : tournez-lui le dos."
+   },
+   "casiLlena": {
+    "es": "Este año la Luna no lo pondrá fácil: estará prácticamente llena toda la noche y solo dejará ver las estrellas fugaces más brillantes. Un pequeño truco: ponte de espaldas a ella.",
+    "en": "This year the Moon won’t make it easy: it will be practically full all night long, so only the brightest shooting stars will show. A little trick: keep your back to it.",
+    "fr": "Cette année, la Lune ne facilitera pas les choses : elle sera pratiquement pleine toute la nuit et ne laissera voir que les étoiles filantes les plus brillantes. Une petite astuce : tournez-lui le dos."
+   },
+   "llena": {
+    "es": "Este año la Luna no lo pondrá fácil: estará en el cielo, muy iluminada (en torno al {pct} %), y solo dejará ver las estrellas fugaces más brillantes. Un pequeño truco: ponte de espaldas a ella.",
+    "en": "This year the Moon won’t make it easy: it will be up and very bright (about {pct}% lit), so only the brightest shooting stars will show. A little trick: keep your back to it.",
+    "fr": "Cette année, la Lune ne facilitera pas les choses : elle sera dans le ciel, très lumineuse (éclairée à environ {pct} %), et ne laissera voir que les étoiles filantes les plus brillantes. Une petite astuce : tournez-lui le dos."
+   }
+  }
+ },
+ "lluvias": {
+  "cuadrantidas": {
+   "horas": [
+    1,
+    7
+   ],
+   "d": {
+    "es": "¡Se avecina la primera gran lluvia de estrellas del año, las Cuadrántidas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "The first big meteor shower of the year is on the horizon: the Quadrantids! This time with up to {zhr} meteors per hour.",
+    "fr": "La première grande pluie d’étoiles filantes de l’année arrive : les Quadrantides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Empieza el año y con él damos la bienvenida a la primera gran lluvia de estrellas del calendario, las Cuadrántidas. Con un cielo bien oscuro, esta contará con hasta unos {zhr} meteoros por hora.",
+     "en": "The year begins, and with it we welcome the first big meteor shower on the calendar: the Quadrantids. Under a really dark sky, it will bring up to around {zhr} meteors per hour.",
+     "fr": "L’année commence, et avec elle nous accueillons la première grande pluie d’étoiles filantes du calendrier : les Quadrantides. Sous un ciel bien noir, elle offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Cuadrántidas?",
+     "en": "What are the Quadrantids?",
+     "fr": "Que sont les Quadrantides ?"
+    },
+    {
+     "es": "Las Cuadrántidas son una lluvia de estrellas que se produce cada año a principios del mes de enero. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces, pero en este caso esconde una sorpresa: viene del Cuadrante Mural, una constelación que ya no se usa. En el cielo actual, las estrellas parecen venir del norte de la constelación del Boyero, cerca de la cola de la Osa Mayor.",
+     "en": "The Quadrantids are a meteor shower that takes place every year in early January. Their name refers to the part of the sky from which the shooting stars seem to emerge, but in this case it hides a surprise: it comes from Quadrans Muralis, the Mural Quadrant, a constellation that is no longer used. In today’s sky, they appear to come from the north of the constellation Boötes, near the tail of the Great Bear.",
+     "fr": "Les Quadrantides sont une pluie d’étoiles filantes qui se produit chaque année au début du mois de janvier. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes, mais il cache ici une surprise : il vient du Quadrant mural, une constellation qui n’est plus utilisée. Dans le ciel actuel, elles paraissent venir du nord de la constellation du Bouvier, près de la queue de la Grande Ourse."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera una actividad de unos {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos). No obstante, es una lluvia muy cambiante: según el año puede quedarse en unos 60 o acercarse a los 200. Además, su pico dura solo unas pocas horas, así que aquí importa mucho acertar con la noche. {nota}",
+     "en": "This year we expect around {zhr} meteors per hour under ideal conditions (you will usually see fewer). However, this shower changes a lot: depending on the year, it can stay at about 60 or get close to 200. Its peak also lasts only a few hours, so picking the right night really matters. {nota}",
+     "fr": "Cette année, on s’attend à environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins). Cependant, c’est une pluie très changeante : selon les années, elle peut se limiter à une soixantaine ou approcher les 200. De plus, son pic ne dure que quelques heures : il est donc important de bien choisir la nuit. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). El momento de mayor actividad se calcula hacia {hmax} del {dmax}.{diurno}",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). The moment of greatest activity is expected around {hmax} on {dmax}.{diurno}",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Le moment de plus forte activité est attendu vers {hmax} le {dmax}.{diurno}"
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Cuadrántidas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Quadrantids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Quadrantides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en el Boyero, que irá ganando altura por el noreste durante la madrugada y estará en su mejor momento justo antes del amanecer. ¡Y mucho abrigo, que es enero!",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Boötes, which will climb in the north-east through the early hours and be at its best just before dawn. And wrap up warm: it’s January!",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter au Bouvier, qui montera au nord-est au fil de la nuit et sera au mieux juste avant l’aube. Et couvrez-vous bien : c’est janvier !"
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Cuadrántidas",
+     "en": "Quadrantid fun facts",
+     "fr": "Curiosités des Quadrantides"
+    },
+    {
+     "es": "El Cuadrante Mural lo ideó el astrónomo francés Jérôme Lalande en 1795, en honor al instrumento con el que se medía la posición de las estrellas. En 1922 se quedó fuera de la lista oficial de constelaciones, pero la lluvia conservó su nombre.",
+     "en": "Quadrans Muralis was devised by the French astronomer Jérôme Lalande in 1795, in honour of the instrument used to measure the positions of the stars. In 1922 it was left off the official list of constellations, but the shower kept its name.",
+     "fr": "Le Quadrant mural a été imaginé par l’astronome français Jérôme Lalande en 1795, en l’honneur de l’instrument qui servait à mesurer la position des étoiles. En 1922, il n’a pas été retenu dans la liste officielle des constellations, mais la pluie a gardé son nom."
+    },
+    {
+     "es": "Además, casi todas las lluvias de estrellas nacen de un cometa, pero esta parece venir de un asteroide, el 2003 EH1, que podría ser un cometa ya apagado.",
+     "en": "What’s more, almost all meteor showers come from a comet, but this one seems to come from an asteroid, 2003 EH1, which could be a comet that has gone quiet.",
+     "fr": "De plus, presque toutes les pluies d’étoiles filantes naissent d’une comète, mais celle-ci semble provenir d’un astéroïde, 2003 EH1, qui pourrait être une comète aujourd’hui éteinte."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/cuadrantidas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/"
+   ]
+  },
+  "liridas": {
+   "horas": [
+    0,
+    5.5
+   ],
+   "d": {
+    "es": "¡Se avecina nueva lluvia de estrellas en el horizonte, las Líridas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "A new meteor shower is on the horizon: the Lyrids! This time with up to {zhr} meteors per hour.",
+    "fr": "Une nouvelle pluie d’étoiles filantes se profile à l’horizon : les Lyrides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Se acerca finales de abril y con ello damos la bienvenida a las estrellas fugaces de la primavera, las Líridas. Con un cielo bien oscuro, esta lluvia contará con hasta unos {zhr} meteoros por hora.",
+     "en": "Late April is approaching, and with it we welcome the shooting stars of spring: the Lyrids. Under a really dark sky, this shower will bring up to around {zhr} meteors per hour.",
+     "fr": "La fin du mois d’avril approche, et avec elle nous accueillons les étoiles filantes du printemps : les Lyrides. Sous un ciel bien noir, cette pluie offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Líridas?",
+     "en": "What are the Lyrids?",
+     "fr": "Que sont les Lyrides ?"
+    },
+    {
+     "es": "Las Líridas son una lluvia de estrellas que se produce cada año en la segunda mitad del mes de abril. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Lira, muy cerca de Vega, una de las estrellas más brillantes del cielo.",
+     "en": "The Lyrids are a meteor shower that takes place every year in the second half of April. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Lyra, very close to Vega, one of the brightest stars in the sky.",
+     "fr": "Les Lyrides sont une pluie d’étoiles filantes qui se produit chaque année dans la seconde moitié du mois d’avril. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation de la Lyre, tout près de Véga, l’une des étoiles les plus brillantes du ciel."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera poder observar hasta unos {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos). No obstante, de vez en cuando dan una sorpresa y rondan los 100 por hora, como en 1982, aunque es muy difícil saber cuándo volverá a pasar. Son restos del cometa C/1861 G1 (Thatcher), que tarda unos 415 años en dar una vuelta al Sol. {nota}",
+     "en": "This year we expect up to around {zhr} meteors per hour under ideal conditions (you will usually see fewer). However, every now and then they spring a surprise and reach about 100 per hour, as in 1982, although it is very hard to know when it will happen again. They are debris from comet C/1861 G1 (Thatcher), which takes about 415 years to go around the Sun. {nota}",
+     "fr": "Cette année, on s’attend à observer jusqu’à environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins). Cependant, elles réservent parfois une surprise et atteignent une centaine par heure, comme en 1982, mais il est très difficile de savoir quand cela se reproduira. Ce sont des débris de la comète C/1861 G1 (Thatcher), qui met environ 415 ans à faire le tour du Soleil. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). El momento de mayor actividad se calcula hacia {hmax} del {dmax}.{diurno}",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). The moment of greatest activity is expected around {hmax} on {dmax}.{diurno}",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Le moment de plus forte activité est attendu vers {hmax} le {dmax}.{diurno}"
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Líridas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Lyrids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Lyrides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en Lira, que sale por el noreste al principio de la noche y estará alta de madrugada.",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Lyra, which rises in the north-east early in the night and will be high in the early hours.",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter à la Lyre, qui se lève au nord-est en début de nuit et sera haute dans le ciel avant l’aube."
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Líridas",
+     "en": "Lyrid fun facts",
+     "fr": "Curiosités des Lyrides"
+    },
+    {
+     "es": "Son una de las lluvias de estrellas más antiguas que se conocen: las crónicas chinas ya hablaban de ellas en el año 687 a. C., hace unos 2700 años.",
+     "en": "They are one of the oldest known meteor showers: Chinese chronicles already mentioned them in 687 BC, some 2,700 years ago.",
+     "fr": "C’est l’une des plus anciennes pluies d’étoiles filantes connues : les chroniques chinoises en parlaient déjà en 687 av. J.-C., il y a environ 2 700 ans."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/liridas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/lyrids/"
+   ]
+  },
+  "eta-acuaridas": {
+   "horas": [
+    4.5,
+    6
+   ],
+   "d": {
+    "es": "¡Vuelven las estrellas fugaces del cometa Halley, las Eta Acuáridas! Hasta {zhr} meteoros por hora en el hemisferio sur y unos 10 en el norte.",
+    "en": "The shooting stars of Halley’s Comet are back: the Eta Aquariids! Up to {zhr} meteors per hour in the southern hemisphere and about 10 in the northern.",
+    "fr": "Les étoiles filantes de la comète de Halley reviennent : les Êta Aquarides ! Jusqu’à {zhr} météores par heure dans l’hémisphère sud, une dizaine au nord."
+   },
+   "p": [
+    {
+     "es": "Empieza mayo y con él damos la bienvenida a las Eta Acuáridas, la lluvia de estrellas que nos regala cada primavera el cometa más famoso de todos, el Halley.",
+     "en": "May begins, and with it we welcome the Eta Aquariids, the meteor shower that the most famous comet of all, Halley, gives us every spring.",
+     "fr": "Le mois de mai commence, et avec lui nous accueillons les Êta Aquarides, la pluie d’étoiles filantes que nous offre chaque printemps la plus célèbre des comètes, celle de Halley."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Eta Acuáridas?",
+     "en": "What are the Eta Aquariids?",
+     "fr": "Que sont les Êta Aquarides ?"
+    },
+    {
+     "es": "Las Eta Acuáridas son una lluvia de estrellas que se produce cada año a principios del mes de mayo. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Acuario, cerca de su estrella Eta.",
+     "en": "The Eta Aquariids are a meteor shower that takes place every year in early May. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Aquarius, near its star Eta.",
+     "fr": "Les Êta Aquarides sont une pluie d’étoiles filantes qui se produit chaque année au début du mois de mai. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation du Verseau, près de son étoile Êta."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera una actividad de unos {zhr} meteoros por hora en condiciones ideales, pero eso solo se disfruta en el hemisferio sur. Desde España se ven bastantes menos, unos 10 por hora, porque Acuario sale muy poco antes que el Sol. Cuanto más al sur, mejor: las islas Canarias son un lugar estupendo. {nota}",
+     "en": "This year we expect around {zhr} meteors per hour under ideal conditions, but only the southern hemisphere gets to enjoy that. From Spain you see far fewer, about 10 per hour, because Aquarius rises only shortly before the Sun. The further south, the better: the Canary Islands are a wonderful place. {nota}",
+     "fr": "Cette année, on s’attend à environ {zhr} météores par heure dans des conditions idéales, mais seul l’hémisphère sud en profite vraiment. Depuis l’Espagne, on en voit bien moins, une dizaine par heure, car le Verseau se lève peu avant le Soleil. Plus on est au sud, mieux c’est : les îles Canaries sont un lieu formidable. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su mejor momento se dará este año en la madrugada del {noche}. Eso sí, toca madrugar: desde la península, Acuario no asoma hasta las 4:00, más o menos, así que lo bueno llega en la última hora antes del amanecer. Como su pico es ancho, las madrugadas de alrededor también son buenas.",
+     "en": "This year their best moment will be on the night of {noche}. You will have to get up early, though: from mainland Spain, Aquarius doesn’t appear until about 4:00, so the good part comes in the last hour before dawn. As their peak is broad, the mornings around it are good too.",
+     "fr": "Cette année, leur meilleur moment aura lieu dans la nuit du {noche}. En revanche, il faudra se lever tôt : depuis l’Espagne péninsulaire, le Verseau n’apparaît que vers 4 h, et le meilleur arrive dans la dernière heure avant l’aube. Comme leur pic est large, les fins de nuit voisines sont bonnes aussi."
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Eta Acuáridas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Eta Aquariids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Êta Aquarides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, con el horizonte este despejado. Son muy rápidas, de unos 66 km/s, y a veces dejan un rastro brillante que dura varios segundos.",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, with a clear eastern horizon. They are very fast, at about 66 km/s, and sometimes leave a glowing trail that lasts several seconds.",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, avec un horizon est bien dégagé. Elles sont très rapides, environ 66 km/s, et laissent parfois une traînée brillante qui dure plusieurs secondes."
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Eta Acuáridas",
+     "en": "Eta Aquariid fun facts",
+     "fr": "Curiosités des Êta Aquarides"
+    },
+    {
+     "es": "El cometa Halley tarda unos 76 años en dar una vuelta al Sol: pasó por última vez en 1986 y no volverá hasta 2061. Mientras tanto, nos deja dos lluvias de estrellas al año: esta y las Oriónidas de octubre.",
+     "en": "Halley’s Comet takes about 76 years to go around the Sun: it last passed by in 1986 and won’t be back until 2061. In the meantime, it leaves us two meteor showers a year: this one and the Orionids in October.",
+     "fr": "La comète de Halley met environ 76 ans à faire le tour du Soleil : son dernier passage date de 1986 et elle ne reviendra qu’en 2061. En attendant, elle nous laisse deux pluies d’étoiles filantes par an : celle-ci et les Orionides d’octobre."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/eta-acuaridas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/eta-aquarids/"
+   ]
+  },
+  "perseidas": {
+   "horas": [
+    0,
+    6
+   ],
+   "d": {
+    "es": "¡Llega la lluvia de estrellas más esperada del verano, las Perseidas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "The most awaited meteor shower of the summer is here: the Perseids! This time with up to {zhr} meteors per hour.",
+    "fr": "La pluie d’étoiles filantes la plus attendue de l’été arrive : les Perséides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Se acerca mediados de agosto y con ello damos la bienvenida a la lluvia de estrellas más querida del año, las Perseidas. Con un cielo bien oscuro, esta contará con hasta unos {zhr} meteoros por hora.",
+     "en": "Mid-August is approaching, and with it we welcome the best-loved meteor shower of the year: the Perseids. Under a really dark sky, it will bring up to around {zhr} meteors per hour.",
+     "fr": "La mi-août approche, et avec elle nous accueillons la pluie d’étoiles filantes la plus aimée de l’année : les Perséides. Sous un ciel bien noir, elle offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Perseidas?",
+     "en": "What are the Perseids?",
+     "fr": "Que sont les Perséides ?"
+    },
+    {
+     "es": "Las Perseidas son una lluvia de estrellas que se produce cada año a mediados del mes de agosto. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Perseo.",
+     "en": "The Perseids are a meteor shower that takes place every year in mid-August. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Perseus.",
+     "fr": "Les Perséides sont une pluie d’étoiles filantes qui se produit chaque année à la mi-août. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation de Persée."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera una actividad de hasta unos {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos), lo que las convierte en una de las lluvias más generosas del año. Son restos del cometa 109P/Swift-Tuttle, que tarda unos 133 años en dar una vuelta al Sol y pasó por última vez en 1992. {nota}",
+     "en": "This year we expect up to around {zhr} meteors per hour under ideal conditions (you will usually see fewer), which makes them one of the most generous showers of the year. They are debris from comet 109P/Swift-Tuttle, which takes about 133 years to go around the Sun and last passed by in 1992. {nota}",
+     "fr": "Cette année, on s’attend à une activité allant jusqu’à environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins), ce qui en fait l’une des pluies les plus généreuses de l’année. Ce sont des débris de la comète 109P/Swift-Tuttle, qui met environ 133 ans à faire le tour du Soleil et dont le dernier passage date de 1992. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). El momento de mayor actividad se calcula hacia {hmax} del {dmax}.{diurno}",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). The moment of greatest activity is expected around {hmax} on {dmax}.{diurno}",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Le moment de plus forte activité est attendu vers {hmax} le {dmax}.{diurno}"
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Perseidas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Perseids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Perséides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en Perseo, que se ve hacia el noreste y va subiendo durante toda la noche. Lo mejor llega de madrugada, pero desde las 22:00 ya puede verse alguna.",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Perseus, which sits towards the north-east and climbs all night long. The best comes in the early hours, but you may spot some from 22:00 onwards.",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter à Persée, qui se trouve vers le nord-est et monte toute la nuit. Le meilleur arrive en fin de nuit, mais on peut déjà en voir quelques-unes dès 22 h."
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Perseidas",
+     "en": "Perseid fun facts",
+     "fr": "Curiosités des Perséides"
+    },
+    {
+     "es": "También se las conoce como «lágrimas de San Lorenzo», porque llegan muy cerca del 10 de agosto, el día de este santo. Y el cometa del que nacen es enorme: su núcleo mide unos 26 kilómetros.",
+     "en": "In Spain they are also known as the “tears of Saint Lawrence”, because they arrive very close to 10 August, his feast day. And the comet they come from is huge: its nucleus is about 26 kilometres across.",
+     "fr": "On les appelle aussi « larmes de saint Laurent », car elles arrivent tout près du 10 août, jour de sa fête. Et la comète dont elles sont issues est énorme : son noyau mesure environ 26 kilomètres."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/perseidas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/"
+   ]
+  },
+  "orionidas": {
+   "horas": [
+    0,
+    6.5
+   ],
+   "d": {
+    "es": "¡Se avecina nueva lluvia de estrellas en el horizonte, las Oriónidas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "A new meteor shower is on the horizon: the Orionids! This time with up to {zhr} meteors per hour.",
+    "fr": "Une nouvelle pluie d’étoiles filantes se profile à l’horizon : les Orionides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Se acerca finales de octubre y con ello damos la bienvenida a las Oriónidas, la segunda lluvia de estrellas del año que nos deja el cometa Halley. Con un cielo bien oscuro, esta contará con hasta unos {zhr} meteoros por hora.",
+     "en": "Late October is approaching, and with it we welcome the Orionids, the second meteor shower of the year that Halley’s Comet leaves us. Under a really dark sky, it will bring up to around {zhr} meteors per hour.",
+     "fr": "La fin du mois d’octobre approche, et avec elle nous accueillons les Orionides, la seconde pluie d’étoiles filantes de l’année que nous laisse la comète de Halley. Sous un ciel bien noir, elle offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Oriónidas?",
+     "en": "What are the Orionids?",
+     "fr": "Que sont les Orionides ?"
+    },
+    {
+     "es": "Las Oriónidas son una lluvia de estrellas que se produce cada año en la segunda mitad del mes de octubre. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Orión, un poco al norte de Betelgeuse.",
+     "en": "The Orionids are a meteor shower that takes place every year in the second half of October. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Orion, a little to the north of Betelgeuse.",
+     "fr": "Les Orionides sont une pluie d’étoiles filantes qui se produit chaque année dans la seconde moitié du mois d’octobre. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation d’Orion, un peu au nord de Bételgeuse."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera poder observar hasta unos {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos). No son muchos, pero sí muy rápidos: entran en la atmósfera a unos 66 km/s y a veces dejan un rastro brillante que dura varios segundos. {nota}",
+     "en": "This year we expect up to around {zhr} meteors per hour under ideal conditions (you will usually see fewer). There aren’t many, but they are very fast: they enter the atmosphere at about 66 km/s and sometimes leave a glowing trail that lasts several seconds. {nota}",
+     "fr": "Cette année, on s’attend à observer jusqu’à environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins). Il n’y en a pas beaucoup, mais ils sont très rapides : ils entrent dans l’atmosphère à environ 66 km/s et laissent parfois une traînée brillante qui dure plusieurs secondes. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). Su máximo es bastante ancho, así que la noche siguiente también es buena.",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). Their maximum is fairly broad, so the following night is good too.",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Leur maximum est assez large : la nuit suivante est donc bonne aussi."
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Oriónidas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Orionids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Orionides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en Orión, que sale por el este hacia la medianoche y estará alto de madrugada.",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Orion, which rises in the east around midnight and will be high before dawn.",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter à Orion, qui se lève à l’est vers minuit et sera haut dans le ciel avant l’aube."
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Oriónidas",
+     "en": "Orionid fun facts",
+     "fr": "Curiosités des Orionides"
+    },
+    {
+     "es": "Cada Oriónida es un trocito del cometa Halley, el mismo que aparece bordado en el tapiz de Bayeux, que cuenta la batalla de Hastings de 1066. No volverá a visitarnos hasta 2061.",
+     "en": "Every Orionid is a tiny piece of Halley’s Comet, the same one embroidered on the Bayeux Tapestry, which tells the story of the Battle of Hastings in 1066. It won’t visit us again until 2061.",
+     "fr": "Chaque Orionide est un petit morceau de la comète de Halley, celle-là même qui est brodée sur la tapisserie de Bayeux, qui raconte la bataille d’Hastings de 1066. Elle ne nous rendra visite qu’en 2061."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/orionidas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/orionids/"
+   ]
+  },
+  "leonidas": {
+   "horas": [
+    1,
+    6.5
+   ],
+   "d": {
+    "es": "¡Se avecina nueva lluvia de estrellas en el horizonte, las Leónidas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "A new meteor shower is on the horizon: the Leonids! This time with up to {zhr} meteors per hour.",
+    "fr": "Une nouvelle pluie d’étoiles filantes se profile à l’horizon : les Léonides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Se acerca mediados de noviembre y con ello damos la bienvenida a la mítica lluvia de estrellas de las Leónidas. Con un cielo bien oscuro, esta contará con hasta unos {zhr} meteoros por hora.",
+     "en": "Mid-November is approaching, and with it we welcome the legendary Leonid meteor shower. Under a really dark sky, it will bring up to around {zhr} meteors per hour.",
+     "fr": "La mi-novembre approche, et avec elle nous accueillons la mythique pluie d’étoiles filantes des Léonides. Sous un ciel bien noir, elle offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Leónidas?",
+     "en": "What are the Leonids?",
+     "fr": "Que sont les Léonides ?"
+    },
+    {
+     "es": "Las Leónidas son una lluvia de estrellas que se produce cada año a mediados del mes de noviembre. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Leo.",
+     "en": "The Leonids are a meteor shower that takes place every year in mid-November. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Leo.",
+     "fr": "Les Léonides sont une pluie d’étoiles filantes qui se produit chaque année à la mi-novembre. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation du Lion."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Su actividad habitual ronda los {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos). No obstante, cada ~33 años pueden dar lugar a verdaderas tormentas de estrellas, debido a la visita del cometa 55P/Tempel-Tuttle al punto de su órbita más cercano al Sol. {nota}",
+     "en": "Their usual activity is around {zhr} meteors per hour under ideal conditions (you will usually see fewer). However, every ~33 years they can turn into true meteor storms, when comet 55P/Tempel-Tuttle passes the point of its orbit closest to the Sun. {nota}",
+     "fr": "Leur activité habituelle est d’environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins). Cependant, tous les ~33 ans, elles peuvent donner lieu à de véritables tempêtes d’étoiles filantes, lors du passage de la comète 55P/Tempel-Tuttle au point de son orbite le plus proche du Soleil. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). El momento de mayor actividad se calcula hacia {hmax} del {dmax}.{diurno}",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). The moment of greatest activity is expected around {hmax} on {dmax}.{diurno}",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Le moment de plus forte activité est attendu vers {hmax} le {dmax}.{diurno}"
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Leónidas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Leonids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Léonides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en Leo, que sale por el este hacia la medianoche y estará alto de madrugada.",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Leo, which rises in the east around midnight and will be high before dawn.",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter au Lion, qui se lève à l’est vers minuit et sera haut dans le ciel avant l’aube."
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Leónidas",
+     "en": "Leonid fun facts",
+     "fr": "Curiosités des Léonides"
+    },
+    {
+     "es": "En 1966, durante unos quince minutos, cayeron miles de meteoros por minuto: tantos que parecían lluvia de verdad. Fue una de las mayores tormentas de estrellas que se recuerdan.",
+     "en": "In 1966, for about fifteen minutes, thousands of meteors fell every minute: so many that they looked like real rain. It was one of the greatest meteor storms in memory.",
+     "fr": "En 1966, pendant une quinzaine de minutes, des milliers de météores sont tombés chaque minute : si nombreux qu’on aurait dit une vraie pluie. Ce fut l’une des plus grandes tempêtes d’étoiles filantes dont on se souvienne."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/leonidas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/leonids/"
+   ]
+  },
+  "geminidas": {
+   "horas": [
+    22,
+    6
+   ],
+   "d": {
+    "es": "¡Se avecina la lluvia de estrellas más intensa del año, las Gemínidas! Esta vez contando con hasta {zhr} meteoros por hora.",
+    "en": "The most intense meteor shower of the year is on the horizon: the Geminids! This time with up to {zhr} meteors per hour.",
+    "fr": "La pluie d’étoiles filantes la plus intense de l’année arrive : les Géminides ! Cette fois, avec jusqu’à {zhr} météores par heure."
+   },
+   "p": [
+    {
+     "es": "Se acerca mediados de diciembre y con ello damos la bienvenida a la lluvia de estrellas más generosa del año, las Gemínidas. Con un cielo bien oscuro, esta contará con hasta unos {zhr} meteoros por hora.",
+     "en": "Mid-December is approaching, and with it we welcome the most generous meteor shower of the year: the Geminids. Under a really dark sky, it will bring up to around {zhr} meteors per hour.",
+     "fr": "La mi-décembre approche, et avec elle nous accueillons la pluie d’étoiles filantes la plus généreuse de l’année : les Géminides. Sous un ciel bien noir, elle offrira jusqu’à environ {zhr} météores par heure."
+    },
+    {
+     "h": 1,
+     "es": "¿Qué son las Gemínidas?",
+     "en": "What are the Geminids?",
+     "fr": "Que sont les Géminides ?"
+    },
+    {
+     "es": "Las Gemínidas son una lluvia de estrellas que se produce cada año a mediados del mes de diciembre. Su nombre hace referencia al lugar del cielo del que parecen nacer las estrellas fugaces durante esta lluvia, es decir, las estrellas parecen venir desde la constelación de Géminis.",
+     "en": "The Geminids are a meteor shower that takes place every year in mid-December. Their name refers to the part of the sky from which the shooting stars seem to emerge during the shower: they appear to come from the constellation Gemini.",
+     "fr": "Les Géminides sont une pluie d’étoiles filantes qui se produit chaque année à la mi-décembre. Leur nom fait référence à la région du ciel d’où semblent naître les étoiles filantes pendant cette pluie : elles paraissent venir de la constellation des Gémeaux."
+    },
+    {
+     "h": 1,
+     "es": "¿Cuántas estrellas fugaces se podrán ver este año?",
+     "en": "How many shooting stars will we see this year?",
+     "fr": "Combien d’étoiles filantes pourra-t-on voir cette année ?"
+    },
+    {
+     "es": "Este año se espera una actividad de hasta unos {zhr} meteoros por hora en condiciones ideales (lo normal es ver menos). Además, son más lentas que otras (unos 35 km/s) y bastante brillantes, así que se disfrutan muy bien. {nota}",
+     "en": "This year we expect up to around {zhr} meteors per hour under ideal conditions (you will usually see fewer). They are also slower than others (about 35 km/s) and quite bright, so they are a joy to watch. {nota}",
+     "fr": "Cette année, on s’attend à une activité allant jusqu’à environ {zhr} météores par heure dans des conditions idéales (en pratique, on en voit souvent moins). De plus, elles sont plus lentes que d’autres (environ 35 km/s) et assez brillantes : un vrai plaisir à observer. {nota}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cuándo son este año?",
+     "en": "When are they this year?",
+     "fr": "Quand ont-elles lieu cette année ?"
+    },
+    {
+     "es": "Su pico máximo se dará este año en la madrugada del {noche}, tomando como referencia de inicio las 22:00 (hora peninsular española). El momento de mayor actividad se calcula hacia {hmax} del {dmax}.{diurno}",
+     "en": "This year their peak will be on the night of {noche}, starting from 22:00 (mainland Spain time). The moment of greatest activity is expected around {hmax} on {dmax}.{diurno}",
+     "fr": "Cette année, leur pic aura lieu dans la nuit du {noche}, à partir de 22 h (heure de l’Espagne péninsulaire). Le moment de plus forte activité est attendu vers {hmax} le {dmax}.{diurno}"
+    },
+    {
+     "es": "{luna}",
+     "en": "{luna}",
+     "fr": "{luna}"
+    },
+    {
+     "h": 1,
+     "es": "¿Cómo verlas?",
+     "en": "How to see them",
+     "fr": "Comment les observer ?"
+    },
+    {
+     "es": "Las Gemínidas son visibles a simple vista, sin telescopio ni prismáticos, pero se recomienda buscar un lugar con muy poca luminosidad para no perderse las estrellas fugaces de menor intensidad.",
+     "en": "The Geminids can be seen with the naked eye, with no telescope or binoculars, but it is best to find a place with very little light so you don’t miss the fainter shooting stars.",
+     "fr": "Les Géminides sont visibles à l’œil nu, sans télescope ni jumelles, mais il est conseillé de chercher un endroit très peu éclairé pour ne pas manquer les étoiles filantes les plus faibles."
+    },
+    {
+     "es": "Se recomienda buscar un sitio fuera de las ciudades, de carácter rural, dejar acostumbrarse al menos 20 minutos la vista a la oscuridad del lugar y mirar a una zona amplia del cielo, sin necesidad de fijarse solo en Géminis, que ya se ve al principio de la noche y estará en lo más alto hacia las 2:00. ¡Y mucho abrigo, que es diciembre!",
+     "en": "Look for a rural spot away from cities, give your eyes at least 20 minutes to get used to the darkness, and take in a wide area of the sky, without focusing only on Gemini, which is already up early in the night and will be at its highest around 2:00. And wrap up warm: it’s December!",
+     "fr": "Il est conseillé de choisir un lieu à la campagne, loin des villes, de laisser vos yeux s’habituer à l’obscurité pendant au moins 20 minutes et de regarder une large portion du ciel, sans vous limiter aux Gémeaux, déjà visibles en début de nuit et au plus haut vers 2 h. Et couvrez-vous bien : c’est décembre !"
+    },
+    {
+     "h": 1,
+     "es": "Curiosidades de las Gemínidas",
+     "en": "Geminid fun facts",
+     "fr": "Curiosités des Géminides"
+    },
+    {
+     "es": "Casi todas las lluvias de estrellas nacen de un cometa, pero las Gemínidas vienen de un asteroide, Faetón, descubierto en 1983 por el telescopio espacial IRAS. Se acerca tanto al Sol que lleva el nombre del hijo de Helios, que en la mitología griega condujo el carro de su padre.",
+     "en": "Almost all meteor showers come from a comet, but the Geminids come from an asteroid, Phaethon, discovered in 1983 by the IRAS space telescope. It gets so close to the Sun that it is named after the son of Helios, who drove his father’s chariot in Greek mythology.",
+     "fr": "Presque toutes les pluies d’étoiles filantes naissent d’une comète, mais les Géminides viennent d’un astéroïde, Phaéton, découvert en 1983 par le télescope spatial IRAS. Il s’approche tellement du Soleil qu’il porte le nom du fils d’Hélios, qui conduisit le char de son père dans la mythologie grecque."
+    }
+   ],
+   "fuente": [
+    "https://astronomia.ign.es/geminidas",
+    "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/"
+   ]
+  }
+ }
+}

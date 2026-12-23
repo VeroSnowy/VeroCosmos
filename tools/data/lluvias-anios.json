@@ -1,0 +1,54 @@
+{
+ "_leeme": "Repaso anual con el calendario de la IMO (imo.net/resources/calendar, sale en verano para el ano siguiente). Anadir un ano aqui significa que esta repasado; si falta, la revision semanal avisa. Por lluvia, solo si hace falta: maximo (UT), zhr y nota (es/en/fr) con lo especial de ese ano. En \"pausadas\" van las que no deben salir (p. ej. \"liridas-2028\").",
+ "pausadas": [],
+ "anios": {
+  "2027": {
+   "fuente": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "repasado": "2026-12-23",
+   "lluvias": {
+    "cuadrantidas": {
+     "maximo": "2027-01-04T03:25Z",
+     "zhr": 80,
+     "nota": {
+      "es": "Y hay un aliciente más: la corriente de polvo pasa un poco desplazada hacia el Sol y eso podría darle algo más de actividad, aunque no es seguro.",
+      "en": "And there is one more reason to look up: the stream of dust is shifted slightly towards the Sun, which might bring a little extra activity, although it is not certain.",
+      "fr": "Et il y a une raison de plus de lever les yeux : le courant de poussières est légèrement décalé vers le Soleil, ce qui pourrait apporter un peu plus d’activité, même si ce n’est pas certain."
+     }
+    },
+    "liridas": {
+     "maximo": "2027-04-23T01:40Z",
+     "zhr": 18
+    },
+    "eta-acuaridas": {
+     "maximo": "2027-05-06T09:00Z",
+     "zhr": 50
+    },
+    "perseidas": {
+     "maximo": "2027-08-13T09:00Z",
+     "zhr": 110,
+     "nota": {
+      "es": "La cifra de este año es algo mayor de lo habitual: Júpiter ha acercado a la Tierra parte de la corriente de polvo que dejó el cometa.",
+      "en": "This year’s figure is slightly higher than usual: Jupiter has nudged part of the comet’s stream of dust closer to the Earth.",
+      "fr": "Le chiffre de cette année est un peu plus élevé que d’habitude : Jupiter a rapproché de la Terre une partie du courant de poussières laissé par la comète."
+     }
+    },
+    "orionidas": {
+     "zhr": 20
+    },
+    "leonidas": {
+     "maximo": "2027-11-18T06:00Z",
+     "zhr": 15,
+     "nota": {
+      "es": "El cometa volverá a pasar cerca del Sol en mayo de 2031 y este año ya podría notarse: algunos cálculos hablan de hasta 40 o 50 meteoros por hora hacia las 23:00 del 17 de noviembre, aunque con Leo todavía bajo el horizonte.",
+      "en": "The comet will pass close to the Sun again in May 2031, and we might already notice it this year: some calculations suggest up to 40 or 50 meteors per hour around 23:00 on 17 November, although Leo will still be below the horizon then.",
+      "fr": "La comète repassera près du Soleil en mai 2031, et cela pourrait déjà se remarquer cette année : certains calculs évoquent jusqu’à 40 ou 50 météores par heure vers 23 h le 17 novembre, même si le Lion sera encore sous l’horizon."
+     }
+    },
+    "geminidas": {
+     "maximo": "2027-12-14T20:00Z",
+     "zhr": 150
+    }
+   }
+  }
+ }
+}

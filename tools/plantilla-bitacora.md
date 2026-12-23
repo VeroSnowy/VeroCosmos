@@ -29,7 +29,8 @@ INSTRUCCIONES (este bloque no se publica en la sección)
         "curiosidad" algo curioso que quieras contar
   Los viajes y curiosidades salen en la pestaña "Viajes y curiosidades". Solo los eventos llevan inicio, fin y hora.
 - LLUVIAS DE ESTRELLAS (Cuadrántidas, Líridas, Eta Acuáridas, Perseidas, Oriónidas, Leónidas y Gemínidas): la web
-  las calcula y publica solas cada año, con texto en es/en/fr. Solo hace falta nota si quieres añadir algo tuyo (foto,
+  las calcula y publica solas cada año, con texto en es/en/fr. Tres días antes del máximo, el aviso corto pasa a ser
+  una entrada completa (textos en tools/data/lluvias-textos.json; ver tools/lluvias-completas.mjs). Solo hace falta nota si quieres añadir algo tuyo (foto,
   texto, previsión especial): pon "lluvia: leonidas" (o el título "Leónidas 2026") y tu nota sustituye a la automática
   de ese año; si no pones inicio y fin, se usan las fechas calculadas.
 - fecha: el día en que se publica la entrada (AAAA-MM-DD).

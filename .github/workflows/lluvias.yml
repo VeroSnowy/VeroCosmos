@@ -1,0 +1,55 @@
+name: Lluvias de estrellas (Bitacora del Cielo)
+
+# Dos veces al dia mira si toca sacar la entrada completa de una lluvia (3 dias antes de su maximo) y, solo si falta en la
+# web, lanza el despliegue normal. Los lunes revisa las de los proximos 14 dias: el texto queda en el resumen de la
+# ejecucion y, si hay algo que mirar, la ejecucion falla y GitHub avisa por correo. No escribe nada en el repositorio.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+    - cron: '23 15 * * *'
+    - cron: '41 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # solo para lanzar deploy.yml
+
+concurrency:
+  group: lluvias
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event.schedule != '41 8 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: ¿Falta alguna en la web?
+        id: ver
+        run: node tools/lluvias-completas.mjs --comprobar
+      - name: Lanzar el despliegue
+        if: steps.ver.outputs.publicar == 'true'
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Avisar si lleva mas de un dia de retraso
+        if: steps.ver.outputs.tarde != ''
+        run: |
+          echo "::error::Tendria que estar ya en la web y no esta: ${{ steps.ver.outputs.tarde }}. Mira los ultimos despliegues."
+          exit 1
+
+  revisar:
+    if: github.event.schedule == '41 8 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Revision semanal
+        run: node tools/lluvias-completas.mjs --revisar 14

@@ -373,7 +373,7 @@
   var FIN = { cuadrantidas: .86, liridas: .85, 'eta-acuaridas': .92, perseidas: .94, orionidas: .86, leonidas: .95, geminidas: .82 }
   function hero(it, now) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'b-hero'
-    var im = pic(it), lam = !im && it.lluvia && data && data.temporadas && data.temporadas[it.lluvia]
+    var im = pic(it), lam = (!im || it.completa) && it.lluvia && data && data.temporadas && data.temporadas[it.lluvia]
     if (lam) { im = lam; b.classList.add('b-lam'); b.style.setProperty('--fd', FIN[it.lluvia] || .9) }
     b.innerHTML = (im ? '<img alt="" src="' + esc(im) + '" decoding="async">' : '<svg class="b-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="2.6" transform="rotate(-18 12 12)"/><path d="m4 4.5.5 1.2 1.2.5-1.2.5L4 7.9l-.5-1.2-1.2-.5 1.2-.5zM19.5 17l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/></svg>') +
       '<span class="b-hx"><span class="b-meta">' + metaHtml(it, now) + '</span><span class="b-tt"></span><span class="b-ds"></span></span>'

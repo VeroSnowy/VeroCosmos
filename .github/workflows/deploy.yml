@@ -32,6 +32,8 @@ jobs:
         run: npx quartz build
       - name: Completar las fichas para Google
         run: node tools/seo-fichas.mjs
+      - name: Entradas completas de las lluvias de estrellas (3 dias antes de cada maximo)
+        run: node tools/lluvias-completas.mjs --publicar public
       - name: Paginas en ingles y frances, hreflang y sitemap
         run: node tools/idiomas.mjs
       - name: Cerrar las notas internas (catalogos y telescopios)

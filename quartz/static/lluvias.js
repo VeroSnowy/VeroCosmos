@@ -83,9 +83,10 @@
       var mm = +s.act[0].slice(0, 2), aprox = Date.UTC(s.id === 'cuadrantidas' ? y : y, s.id === 'cuadrantidas' ? 0 : mm - 1, s.id === 'cuadrantidas' ? 3 : 15)
       var peak = whenLon(s.lon, aprox)
       var lp = madrid(peak)
-      /* si el maximo cae de dia o por la tarde (antes de las 12), cuenta la noche anterior; si no, la que empieza ese dia */
+      /* si el maximo cae antes de las 12, cuenta la noche anterior; si no, la que empieza ese dia. Las Eta Acuaridas (sur)
+         solo se ven justo antes de amanecer: la madrugada mas cercana es la anterior hasta las 6 de la tarde */
       var night = new Date(Date.UTC(lp.y, lp.m - 1, lp.d))
-      if (lp.h < 12) night = new Date(night.getTime() - 864e5)
+      if (lp.h < (s.sur ? 18 : 12)) night = new Date(night.getTime() - 864e5)
       var ny = night.getUTCFullYear(), nm = night.getUTCMonth() + 1, nd = night.getUTCDate()
       var next = new Date(night.getTime() + 864e5)
       var ini = atMadrid(ny, nm, nd, 22), fin = atMadrid(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), 7)
