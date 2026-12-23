@@ -957,6 +957,8 @@ const DICT={
     "Juegos interestelares":"Interstellar games",
     "Para profes":"For teachers",
     "Eclipse de 2027":"2027 eclipse",
+    "Total en el sur de España.":"Total in southern Spain.",
+    "Abrir Eclipse de 2027":"Open 2027 eclipse",
     "Guía para profes y ficha para imprimir":"Teachers’ guide and printable worksheet",
     "Aprende el cielo jugando.":"Learn the sky by playing.",
     "Abrir Juegos interestelares":"Open Interstellar games"
@@ -1932,6 +1934,8 @@ const DICT={
     "Juegos interestelares":"Jeux interstellaires",
     "Para profes":"Pour les profs",
     "Eclipse de 2027":"Éclipse de 2027",
+    "Total en el sur de España.":"Totale dans le sud de l’Espagne.",
+    "Abrir Eclipse de 2027":"Ouvrir Éclipse de 2027",
     "Guía para profes y ficha para imprimir":"Guide pour les profs et fiche à imprimer",
     "Aprende el cielo jugando.":"Apprenez le ciel en jouant.",
     "Abrir Juegos interestelares":"Ouvrir Jeux interstellaires"

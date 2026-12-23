@@ -8,22 +8,26 @@
 <link rel="icon" href="/static/favicon.png">
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
-<script src="/static/vc-i18n.js?v=82"></script>
+<script src="/static/vc-i18n.js?v=83"></script>
+<link rel="preload" as="image" href="/static/eclipse/corona.webp">
+<link rel="preload" as="image" href="/static/eclipse/luna.webp">
 <link rel="stylesheet" href="/static/juegos/comun.css?v=48">
 <style>
 /* página de lectura: aquí sí se desplaza (en vertical) y la cabecera se queda fija arriba */
-html{height:auto;overflow-x:hidden;overflow-y:auto;scroll-padding-top:72px}
+html{scroll-behavior:smooth;height:auto;overflow-x:hidden;overflow-y:auto;scroll-padding-top:72px}
 html::before,html::after{display:none!important}
 body{display:block;height:auto;min-height:100%;overflow:visible;padding-top:58px;font-size:16px;line-height:1.55}
 #cab{position:fixed;top:0;left:0;right:0;height:58px!important;min-height:58px!important;padding:0!important;background:#070a17;border-bottom:1px solid #232846}
 #cab .tt{left:62px;right:176px!important}
-#atras,#sonido{display:none!important}
+#atras{display:none!important}
+@media (min-width:521px){#cab .tt{right:216px!important}}
+@media (max-width:520px){#sonido{top:66px;right:12px}}
 #menu-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body>.vc-lang{position:fixed}
 @media (max-width:420px){#cab .tt{right:164px!important}#cab h1{font-size:18px}}
 @media (max-width:350px){#cab .tt{left:56px;right:152px!important}#cab h1{font-size:14px;letter-spacing:0}}
-#ec{max-width:1160px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 56px;display:grid;gap:18px}
-#ec>*{min-width:0}
+.cuerpo{max-width:1160px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 56px;display:grid;gap:18px}
+.cuerpo>*{min-width:0}
 #ec h2{font-size:clamp(23px,2.6vw,30px);line-height:1.2;color:#fff;text-wrap:balance}
 #ec h3{font-size:19px;line-height:1.3;color:#fff}
 #ec a{color:#8ab4ff;text-underline-offset:3px}
@@ -31,20 +35,146 @@ body>.vc-lang{position:fixed}
 .sua{color:#b8c4e6}
 .peq{font-size:14px;line-height:1.5}
 .caja{border:1px solid #343d63;border-radius:14px;background:linear-gradient(160deg,#0f1530,#090c1e);padding:clamp(14px,2vw,22px)}
-.cab-ec{display:grid;gap:4px}
-.cab-ec p{color:#b8c4e6;max-width:78ch}
-.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-/* cuenta atrás */
-.cuenta{display:flex;flex-direction:column;gap:10px;justify-content:center;text-align:center}
-.cuenta .rot{font:400 19px/1.3 var(--serif);color:#f8d874}
-.fichas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.fichas div{border:1px solid #343d63;border-radius:12px;background:#0b1025;padding:10px 2px 8px}
-.fichas b{display:block;font:400 clamp(30px,4.4vw,50px)/1.05 var(--serif);color:#fff;font-variant-numeric:tabular-nums lining-nums}
-.fichas span{font-size:13px;color:#b8c4e6}
-.cuenta.fin .fichas{display:none}
-.cuenta strong{color:#fff;font-weight:600}
+/* ===== Totalidad: Sol negro con el contador dentro, corona, cielo y horizonte (piezas en /static/eclipse/) ===== */
+.sn{position:relative;flex:none;width:var(--d);height:var(--d)}
+.sn>*{position:absolute}
+.sn>i{display:block;pointer-events:none}
+.sn .co{left:50%;top:50%;width:calc(var(--d)*3.2);height:calc(var(--d)*3.2);max-width:none;margin:calc(var(--d)*-1.6) 0 0 calc(var(--d)*-1.6);pointer-events:none;user-select:none}
+.sn .di{inset:0;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #fff6d8,0 0 34px 6px #b9c9ff66}
+.sn .lu{inset:0;width:100%;height:100%;border-radius:50%;opacity:.55;pointer-events:none;user-select:none}
+/* cromosfera: un hilo rosado, a trozos, pegado al borde */
+.sn .cr{inset:-2.5px;border-radius:50%;opacity:.85;background:conic-gradient(from 12deg,#ff9ec400,#ff9ec4 5%,#ff8fa8 9%,#ff9ec400 16%,#ff9ec400 27%,#ff9ec4cc 33%,#ff9ec400 40%,#ff9ec400 55%,#ff8fa8 61%,#ff9ec4 66%,#ff9ec400 74%,#ff9ec400 84%,#ff9ec499 90%,#ff9ec400 96%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+.hero .c1{animation:ec-resp 13s ease-in-out infinite alternate}
+.hero .c2{opacity:.26;transform:rotate(9deg);animation:ec-resp2 19s ease-in-out infinite alternate}
+@keyframes ec-resp{to{opacity:.82;transform:scale(.985)}}
+@keyframes ec-resp2{to{opacity:.12;transform:rotate(5deg) scale(1.05)}}
+/* --hz: alto del horizonte · --pie: sitio reservado abajo · --d: diámetro del disco, lo que quede entre el título y las montañas */
+.hero{--hz:clamp(190px,18.75vw,40vh);--hz:clamp(190px,18.75vw,40svh);--su:calc(var(--hz)*-.05);--pie:max(var(--hz)*.67 + var(--su),var(--mt));--mt:132px;--ca:84px;
+  --d:clamp(206px,min(74vw,100vh - 102px - var(--ca) - var(--pie)),600px);--d:clamp(206px,min(74vw,100svh - 102px - var(--ca) - var(--pie)),600px);
+  position:relative;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;margin-top:-58px;padding:calc(58px + clamp(12px,2.4vh,26px)) clamp(12px,3vw,32px) 0;text-align:center;overflow:hidden;isolation:isolate;background:#02030a}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(90% 62% at 50% 40%,#141b42 0,#0a0f28 46%,#04061300 100%)}
+.hero .est{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.hero .tit{position:absolute;inset:0;z-index:-2}
+.tit i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #b9c9ff88;animation:ec-tit var(--t) ease-in-out var(--l) infinite alternate}
+@keyframes ec-tit{from{opacity:.95}to{opacity:.18}}
+.tit b{position:absolute;left:var(--x);top:var(--y);width:120px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#dfe8ff);opacity:0;rotate:var(--g);animation:ec-fug 47s linear var(--l) infinite}
+@keyframes ec-fug{0%,97.6%{opacity:0;transform:translateX(0)}98.1%{opacity:.9}99.4%{opacity:0;transform:translateX(330px)}to{opacity:0;transform:translateX(330px)}}
+/* el crepúsculo que rodea todo el horizonte durante la totalidad */
+.cre{position:absolute;left:0;right:0;bottom:calc(var(--hz)*.6 + var(--su));height:calc(var(--hz)*.8 + 9vh);background:linear-gradient(0deg,#f0b368 0,#dd8f66 14%,#9a5a78 32%,#4d3f7c 54%,#232c5e80 76%,#1a214a00);opacity:.8;-webkit-mask:linear-gradient(90deg,#000,#0009 34%,#0009 66%,#000);mask:linear-gradient(90deg,#000,#0009 34%,#0009 66%,#000)}
+.hero .cre{z-index:-1}
+.hor{position:absolute;left:0;bottom:var(--su);width:101%;height:var(--hz);background:url(/static/eclipse/horizonte.svg) 50% 100%/100% 100% no-repeat;box-shadow:0 90px 0 #02030a;pointer-events:none}
+.hero .hor{z-index:1}
+/* nubes: de noche, detrás de las montañas, derivan muy despacio */
+.nub{position:absolute;left:50%;bottom:calc(var(--su) + var(--hz)*.4);width:max(116%,1000px);aspect-ratio:1600/440;translate:-50% 0;background:url(/static/eclipse/nubes.webp) 50% 100%/100% 100% no-repeat;pointer-events:none}
+.hero .nub{z-index:-1;opacity:.72;filter:saturate(.7) brightness(.55) hue-rotate(-14deg);animation:ec-nub 70s ease-in-out infinite alternate}
+@keyframes ec-nub{from{transform:translateX(-2.2%)}to{transform:translateX(2.2%)}}
+.hero h2{position:relative;z-index:2;font-size:clamp(23px,2.9vw,36px)!important;text-shadow:0 0 3px #02030a,0 0 14px #02030a,0 1px 22px #02030a}
+.hero h2::before{content:"";position:absolute;z-index:-1;inset:-14px -34px -12px;background:radial-gradient(closest-side,#02030ad9,#02030a8c 60%,transparent)}
+.hero .sn{z-index:0;margin:auto}
+.num{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.num .rot{max-width:74%;font:400 max(15px,calc(var(--d)*.052))/1.2 var(--serif);color:#f8d874;text-wrap:balance}
+.fichas{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:calc(var(--d)*.022) calc(var(--d)*.07)}
+.fichas b{display:block;min-width:2ch;font:400 calc(var(--d)*.12)/1.05 var(--serif);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 0 calc(var(--d)*.05) #000}
+.fichas span{display:block;font-size:clamp(12.5px,calc(var(--d)*.038),18px);line-height:1.2;color:#ccd6f4}
+.fichas>:first-child{grid-column:1/-1}
+.fichas>:first-child b{font-size:calc(var(--d)*.29);line-height:.98}
+.sd .fichas>:first-child,.sh .fichas>:nth-child(2){display:none}
+.sd .fichas{margin-top:calc(var(--d)*.03)}.sd .fichas b{font-size:calc(var(--d)*.17)}
+.sh .fichas{grid-template-columns:repeat(2,auto)}.sh .fichas b{font-size:calc(var(--d)*.25)}
+.hero.fin .fichas{display:none}
+.hero.fin .rot{font-size:calc(var(--d)*.1)}
+.pie{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:var(--pie);max-width:64ch;font-size:clamp(16px,1.9vh,19px);text-shadow:0 0 3px #0b1025,0 0 12px #0b1025}
+.pie #c-txt{position:relative;color:#eef2ff;text-wrap:balance}
+.baja{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+.baja a{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#a9c6ff!important}
+.baja a+a{color:#ffc0ce!important}
+.baja a:first-child::before{content:"";width:8px;height:8px;margin-top:-5px;border:solid #a9c6ff;border-width:0 2px 2px 0;transform:rotate(45deg);animation:ec-baja 3.6s ease-in-out infinite}
+@keyframes ec-baja{0%,60%,to{translate:0 0}80%{translate:0 4px}}
+/* del suelo del horizonte al resto de la página, sin escalón */
+.cuerpo{position:relative}
+#ec::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:100vh;top:100svh;height:300px;background:linear-gradient(#02030a,#02030a00);pointer-events:none}
+#ec{position:relative;margin-top:0}
+.cab-ec{max-width:78ch;color:#dfe6ff;font-size:17px}
+/* Vero, cuando se asoma en el móvil, lo hace por encima del disco: ni el contador ni los textos quedan debajo */
+/* el globo de Vero, al abrirlo en pantallas anchas, cabe a la derecha del título (la flecha sigue bajo su icono) */
+@media (min-width:1260px){#vc-vero .vv-b{width:290px!important;right:12px!important;--vv-ax:113px!important}}
+@media (max-width:700px){#vc-peek.s-l,#vc-peek.s-r{top:var(--pk,96px)!important}}
+/* ===== entrada: el telón solo existe mientras dura (lo pone y lo quita el script) ===== */
+@media screen{
+html.sal .en,html.sal #cab,html.sal body>.vc-lang,html.sal #vc-vero,html.sal #logo-btn{transition:opacity .75s ease var(--r,0s),translate .75s cubic-bezier(.2,.7,.2,1) var(--r,0s)}
+html.ent .en,html.ent #cab,html.ent body>.vc-lang,html.ent #vc-vero,html.ent #logo-btn{opacity:0}
+html.ent .en{translate:0 12px}html.ent .num{translate:0 0}
+html.ent .hero .co,html.ent .tit *{animation-play-state:paused}
+html.ent{background:#02030a}
+}
+#telon{position:fixed;inset:0;margin:0!important;z-index:200000;overflow:hidden;contain:strict;background:#02030a;--hz:clamp(190px,18.75vw,40vh);--hz:clamp(190px,18.75vw,40svh);--su:calc(var(--hz)*-.05)}
+#telon i{display:block}
+#telon>*{position:absolute}
+#telon .sn{--d:min(48vw,42vh);left:calc(50vw - var(--d)/2);top:calc(50vh - var(--d)/2)}
+#telon .t-s,#telon .t-n,#telon canvas{inset:0;width:100%;height:100%}
+#telon .t-s{background:linear-gradient(#0a1034,#1f2760 28%,#4c3f80 48%,#87537f 62%,#c47a6e 73%,#efb267 83%,#f8d874 92%)}
+#telon .t-n{background:radial-gradient(90% 62% at 50% 40%,#0d1330,#060919 50%,#02030a);animation:t-ve 1s .72s ease-in both}
+#telon .nub{animation:t-nub 1.9s ease-out both}
+#telon .nb{--d:min(48vw,42vh);--w:calc(var(--d)*var(--k));left:calc(50vw + var(--d)*var(--dx));top:calc(50vh + var(--d)*var(--dy));width:var(--w);height:calc(var(--w)*.489);margin:calc(var(--w)*-.2445) 0 0 calc(var(--w)/-2);--x:calc(var(--d)*var(--dx)*-1);--y:calc(var(--d)*var(--dy)*-1);animation:t-traga .72s cubic-bezier(.45,0,.75,.6) var(--t) both}
+#telon .nb div{position:absolute;inset:0;animation:t-nb 1.5s .1s cubic-bezier(.2,.6,.3,1) both}
+#telon .nb img{position:absolute;inset:0;width:100%;height:100%}
+#telon .nb img+img{filter:saturate(.62) brightness(.42) hue-rotate(-18deg);animation:t-ve .55s .98s linear both}
+@keyframes t-nub{from{opacity:0;transform:translateY(22%)}}
+@keyframes t-nb{from{opacity:0;transform:translateX(calc(var(--e)*1px))}}
+#telon .cre{animation:t-ve .7s 1.1s linear both;--o:.8}
+#telon .t-h{position:absolute;inset:0;background:#02030a;animation:t-ve .8s .9s both}
+/* las tarjetas de la portada */
+#telon .tp{left:var(--px);top:var(--py);width:min(264px,45vw);transform:translate(-50%,-50%)}
+#telon .tp>div{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #343d63;border-radius:13px;background:linear-gradient(120deg,#111a35f2,#0b1025f2);box-shadow:0 12px 34px #0006,inset 0 1px 0 #f8d87422;text-align:left;animation:t-traga .78s cubic-bezier(.5,0,.75,.6) var(--t) both}
+#telon .tp span{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border:1px solid #414e7a;border-radius:10px;background:#192443;color:#b9c9ff}
+#telon .tp svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#telon .tp p{min-width:0;margin:0;font:400 12.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#aeb9dd}
+#telon .tp b{display:block;margin-bottom:3px;font:400 17px/1.2 "Iowan Old Style",Georgia,serif;color:#f5f7ff}
+/* el Sol se pone, la Luna lo tapa de arriba abajo, perlas, anillo de diamante y corona */
+#telon.dir .sn{animation:t-baja 1.05s cubic-bezier(.25,.55,.3,1) both}
+#telon .t-g{inset:-95%;background:radial-gradient(closest-side,#ffe3a0 33%,#f8c46a80 40%,#f0a45a38 58%,#f0a45a14 78%,transparent);animation:t-va .75s .9s ease-in both}
+#telon .t-o{inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(#ffeeb4,#f8d874 60%,#e9a43c);box-shadow:0 0 0 1px #ffe9a6;animation:t-va .01s 1.7s both}
+#telon .t-o>*{position:absolute;inset:0;width:100%;height:100%}
+#telon .t-o i{inset:-1.2%;width:auto;height:auto;border-radius:50%;background:#000;animation:t-tapa 1.12s .56s cubic-bezier(.4,.05,.5,1) both}
+#telon.dir .co{animation:t-abre .62s 1.72s cubic-bezier(.2,.6,.3,1) both}
+#telon.dir .di{animation:t-ve .16s 1.6s linear both}
+#telon.dir .lu{animation:t-ve .5s 1.72s linear both;--o:.55}
+#telon .per{inset:-6%;width:112%;height:112%;overflow:visible;animation:t-per .5s 1.5s linear both}
+#telon .dia{left:32.3%;top:96.6%;width:0;height:0;animation:t-dia .62s 1.62s ease-out both}
+#telon .dia::before,#telon .dia::after{content:"";position:absolute;border-radius:50%}
+#telon .dia::before{inset:calc(var(--d)*-.5);background:radial-gradient(closest-side,#fff 0 6%,#fff6d8 10%,#f8d87470 22%,#f8d8741c 52%,transparent)}
+#telon .dia::after{inset:calc(var(--d)*-.008) calc(var(--d)*-.62);background:linear-gradient(90deg,transparent,#fffbe8,transparent);rotate:-18deg}
+#telon.esp *{animation-play-state:paused!important}
+@keyframes t-ve{from{opacity:0}to{opacity:var(--o,1)}}
+@keyframes t-va{to{opacity:0}}
+@keyframes t-baja{from{transform:translateY(calc(-50vh - 78%))}}
+@keyframes t-tapa{from{transform:translate(37%,-97%)}}
+@keyframes t-abre{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes t-per{0%{opacity:0}30%,55%{opacity:1}to{opacity:0}}
+@keyframes t-dia{0%{opacity:0;transform:scale(.2)}32%{opacity:1;transform:none}to{opacity:0;transform:scale(.55)}}
+@keyframes t-traga{42%{opacity:.95;transform:translate(calc(var(--x)*.24 + var(--y)*.12),calc(var(--y)*.24 - var(--x)*.12)) rotate(calc(var(--s)*6deg)) scale(.78)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(calc(var(--s)*24deg)) scale(.06)}}
+@media (max-width:560px){#telon .tp>div{gap:9px;padding:9px 10px}#telon .tp span{width:32px;height:32px}#telon .tp svg{width:19px;height:19px}#telon .tp b{font-size:12.3px;margin:0}#telon .tp>div{gap:8px}#telon .tp em{display:none}}
+#telon .tp em{font-style:normal}
+@media (max-width:720px){.hero{--mt:150px;--ca:84px}.hero,#telon{--su:58px}.hor{background-position:82% 100%;background-size:auto 100%}.lar .hor{background-position:40% 100%}}
+@media (max-width:380px){.hero{--mt:164px;--ca:70px}.hero,#telon{--hz:162px;--su:84px}}
+/* en papel: texto oscuro sobre blanco, sin cielo */
+@media print{
+#telon,#cab,body>.vc-lang,#vc-vero,#vc-peek,#logo-btn,#cielo,.est,.tit,.cre,.nub,.hor,.sn>:not(.num),.baja,.busca,#copia,.jue,.caja:has(>details:not([open])){display:none!important}
+html,body,.hero,.hero::before,.caja,.hoja,#ec::after{background:#fff!important}
+html::before,html::after,body::before{display:none!important}
+body{padding:0!important}
+.hero{min-height:0;margin:0;padding:0}.hero .sn{width:auto;height:auto;margin:10px 0}.num{position:static}.fichas>:first-child b,.fichas b{font-size:30pt!important}
+.pie{min-height:0}.hero h2::before{display:none}
+#ec *{color:#111!important;text-shadow:none!important}
+#ec .caja,#ec .hoja{border:1px solid #999;break-inside:avoid}
+#ec{font-size:11pt;line-height:1.4}
+.dib svg,.pasos-ec svg,#mapa svg,#ec .hoja li::before,.ley i,.tipo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#ec .segura{break-inside:auto;break-before:page}#ec::after{display:none}.cuerpo{padding:0}html,body{height:auto!important;min-height:0!important}.segura .regla{break-inside:avoid}#ec .hoja,.agu,.pasos-ec li{break-inside:avoid}
+#mapa svg{background:#fff!important}#mapa svg>g:first-child{fill:#e3e8f8}#mapa text{stroke:#fff!important;fill:#111!important}.agu text{fill:#111!important}
+}
 /* buscador */
-.busca{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.busca{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 28px;align-items:center}
+.busca>div{display:grid;gap:10px;min-width:0}
 .busca h2{font-size:clamp(20px,2.2vw,25px)!important}
 .combo{position:relative}
 .combo input{width:100%;min-height:48px;padding:10px 14px;border:1px solid #5b6bb4;border-radius:12px;background:#070b1c;color:#fff;font:inherit;font-size:17px}
@@ -124,43 +254,115 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1000px){.pasos-ec{grid-template-columns:1fr}.pasos-ec li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:start}.pasos-ec svg{grid-row:1/span 3}.tres{grid-template-columns:1fr}}
 @media (max-width:720px){
-  #ec{padding-top:10px;gap:12px}.dos{grid-template-columns:minmax(0,1fr);gap:12px}
-  .cab-ec h2{font-size:21px!important}.cab-ec p{font-size:14.5px;line-height:1.4}
+  .cuerpo{padding-top:10px;gap:12px}.busca{grid-template-columns:minmax(0,1fr)}.cab-ec{font-size:16px}.pie{font-size:15.5px;line-height:1.42}
   .caja{padding:14px}.res{grid-template-columns:minmax(0,1fr)}.dib svg{max-width:220px}
-  .cuenta{gap:7px}.fichas b{font-size:29px}.fichas div{padding:7px 2px 6px}
   .agu{grid-template-columns:minmax(0,1fr)}.segura .regla{align-items:flex-start;gap:12px}.segura .regla svg{width:42px;height:42px}
 }
-@media (max-width:380px){.fichas{gap:5px}.fichas b{font-size:25px}.fichas span{font-size:12px}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.bt,details summary::before{transition:none}}
+@media (max-width:380px){.hero h2{font-size:21px!important}.pasos-ec li{grid-template-columns:76px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.nub,.sn>*,.tit *,.baja a::before{animation:none!important}.tit b{display:none}.bt,details summary::before{transition:none}}
 </style>
+<script src="/static/eclipse/sonido.js?v=1"></script>
+<script>
+/* Entrada, primera parte: antes de pintar. Si se viene de la tarjeta de la portada (marca de menos de 10 s) se empieza en su último
+   fotograma; si se entra directamente, puesta de sol una vez por sesión. La segunda, en eclipse-2027.js (§10). Si algo falla, el telón se quita solo. */
+;(function(){
+  var d=document,H=d.documentElement,S,m=0,v
+  try{S=sessionStorage;m=+S.getItem('vc-eclipse-entra')||0;S.removeItem('vc-eclipse-entra');v=S.getItem('vc-eclipse-visto')}catch(e){v=1}
+  var casa=m&&Math.abs(Date.now()-m)<1e4
+  if(d.hidden||(!casa&&(v||location.hash))||matchMedia('(prefers-reduced-motion: reduce)').matches||!H.animate)return
+  try{S.setItem('vc-eclipse-visto','1')}catch(e){}
+  var B='/static/eclipse/',t=d.createElement('div'),W=innerWidth,V=innerHeight,ver=W<=V,L=[],h=''
+  var im=function(n,c){return '<img class="'+c+'" src="'+B+n+'.webp" alt="" decoding="sync">'}
+  /* nube suelta: sitio respecto al Sol, tamaño, de dónde viene, cuándo se la traga la oscuridad y hacia qué lado mira */
+  var nb=function(x,y,k,e,T,g){return '<div class="nb" style="--dx:'+x+';--dy:'+y+';--k:'+k+';--e:'+e.toFixed()+';--s:'+g+';--t:'+T+'s"><div>'+[0,0].map(function(){return im('nube','').replace('>',g<0?' style="scale:-1 1">':'>')}).join('')+'</div></div>'}
+  if(!casa){
+    var tr=function(s){try{return vcI18n.t(s)||s}catch(e){return s}},q='<path d="',C=[
+      ['Atlas Astrofotográfico','Descubrir el universo por catálogos.',q+'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>'],
+      ['Guía Astronómica','Para aquellos que empiezan desde cero.','<circle cx="12" cy="12" r="9"/>'+q+'m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>'],
+      ['Bitácora del Cielo','Noticias y eventos astronómicos.',q+'M12 8.6C10.2 7 7.9 6.4 5.8 6.7 4.3 10 3 14.2 2.2 18.4c3.6-.9 7.1-.3 9.8 1.8 2.7-2.1 6.2-2.7 9.8-1.8-.8-4.2-2.1-8.4-3.6-11.7-2.1-.3-4.4.3-6.2 1.9zM12 8.6v11.6M6.6 9.8c1.4-.1 2.8.3 4 1M5.6 13c1.7-.3 3.3 0 4.9.9M13.4 10.8c1.2-.7 2.6-1.1 4-1M13.5 13.9c1.6-.9 3.2-1.2 4.9-.9"/>'],
+      ['Juegos interestelares','Aprende el cielo jugando.',q+'M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.2 2.2L14 14.5h-4l-.8 1.2A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4zM7.5 11v3M6 12.5h3M15.5 11.5h.1M17.5 13.3h.1"/>'],
+      ['Eclipse de 2027','Total en el sur de España.','<circle cx="12" cy="12" r="5"/>'+q+'M12 7a5 5 0 0 1 0 10 6.6 6.6 0 0 0 0-10z" fill="currentColor"/>'+q+'M12 2.2v1.6M12 20.2v1.6M2.2 12h1.6M20.2 12h1.6M5.1 5.1l1.1 1.1M17.8 17.8l1.1 1.1M5.1 18.9l1.1-1.1M17.8 6.2l1.1-1.1"/>'],
+      ['¿Quiénes somos?','',q+'M8.5 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM2.8 19.4c.3-3.4 2.6-5.4 5.7-5.4s5.4 2 5.7 5.4M15.4 5a3 3 0 0 1 0 5.8M17 14.3c2.4.5 4 2.3 4.2 5.1"/>']]
+    C.forEach(function(c,i){
+      var x=ver?(i%2?.765:.235):(i%2?.835:.165),y=ver?[.17,.29,.76][i>>1]:[.25,.49,.73][i>>1],X=(.5-x)*W,Y=(.5-y)*V,T=.98+.55*Math.hypot(X,Y)/Math.hypot(W,V)*1.6+(i%2)*.05
+      L.push([x*W,y*V,T*1e3])
+      h+='<div class="tp" style="--px:'+x*100+'%;--py:'+y*100+'%;--x:'+X.toFixed()+'px;--y:'+Y.toFixed()+'px;--s:'+(X>0?-1:1)+';--t:'+T.toFixed(2)+'s"><div><span><svg viewBox="0 0 24 24">'+c[2]+'</svg></span><p><b>'+tr(c[0])+'</b>'+(c[1]?'<em>'+tr(c[1])+'</em>':'')+'</p></div></div>'
+    })
+  }
+  t.id='telon';t.setAttribute('aria-hidden','true');if(!casa)t.className='dir esp'
+  /* perlas de Baily: abajo a la izquierda, por donde se va el último rayo visto desde el Estrecho */
+  var per='';[78,86,93,101,108,116,125,133].forEach(function(g,i){var a=g*Math.PI/180,r=[.7,1.1,.8,1.5,1,1.3,.9,.6][i],p='cx="'+(50+44.6*Math.cos(a)).toFixed(2)+'" cy="'+(50+44.6*Math.sin(a)).toFixed(2)+'"';per+='<circle '+p+' r="'+r*2.4+'" fill="#f8d874" opacity=".3"/><circle '+p+' r="'+r+'" fill="#fffbe8"/>'})
+  t.innerHTML=casa?'<div class="sn">'+im('corona','co')+'<i class="di"></i>'+im('luna','lu')+'</div>'
+    :'<i class="t-s"></i><i class="nub"></i><i class="t-n"></i><i class="cre"></i><i class="hor"></i>'+h+'<canvas></canvas><div class="sn">'+im('corona','co')+'<i class="t-g"></i><div class="t-o">'+im('sol','')+'<i></i></div><i class="di"></i>'+im('luna','lu')+'<svg class="per" viewBox="0 0 100 100">'+per+'</svg><i class="dia"></i></div>'+nb(-.81,.31,1.75,-W*.3,1.62,1)+nb(.75,-.25,1.45,W*.3,1.54,-1)
+  H.classList.add('ent','sal');H.appendChild(t)
+  var E=window.ecEntrada={telon:t,dir:!casa,an:[]},EV=['pointerdown','keydown','wheel','touchmove'],pintado=0
+  requestAnimationFrame(function(){requestAnimationFrame(function(){pintado=1})})
+  /* una pieza que llega tarde entra con un fundido, sin hueco */
+  ;[].forEach.call(t.querySelectorAll('img'),function(g){if(g.complete)return;g.style.visibility='hidden';g.onload=function(){g.style.visibility='';if(pintado&&casa)g.animate([{opacity:0},{}],240)}})
+  /* fin: al acabar o al saltarla (clic, tecla, rueda o dedo) */
+  E.fin=function(suave){if(!E.telon)return;E.telon=null;clearTimeout(T);EV.forEach(function(e){removeEventListener(e,salta,true)})
+    if(suave!==false)E.an.forEach(function(a){try{a.cancel()}catch(e){}})
+    H.classList.remove('ent');setTimeout(function(){H.classList.remove('sal')},1500)
+    if(suave===false||!t.isConnected){t.remove();return}
+    try{t.animate([{opacity:getComputedStyle(t).opacity},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=function(){t.remove()}}catch(e){}setTimeout(function(){t.remove()},280)}
+  function salta(){E.fin();try{vcEclipseSon.para()}catch(e){}}
+  var T=setTimeout(salta,7000)
+  EV.forEach(function(e){addEventListener(e,salta,{capture:true,passive:true})})
+  if(casa)return
+  /* arranca con el Sol y el horizonte cargados (o a los 0,6 s, con el Sol de degradado) y suelta el polvo de estrellas de las tarjetas */
+  var ya=0,sol=t.querySelector('.t-o img'),go=function(){if(ya)return;ya=1;t.classList.remove('esp');polvo()
+    try{vcEclipseSon.escena({luna:.56,fugaz:0,gema:1.62,corona:1.72,fin:2.5,perlas:[1.5,1.53,1.56,1.58,1.6],cartas:L.map(function(l){return{t:l[2]/1e3,pan:l[0]/W*1.6-.8}})})}catch(e){}}
+  var hz=t.querySelector('.hor'),mon=new Image(),n=0,lista=function(){if(++n===2)requestAnimationFrame(go)},sale=function(){hz.style.opacity='';if(pintado)hz.animate([{opacity:0},{}],220);lista()}
+  mon.src=B+'horizonte.svg';if(mon.complete&&mon.naturalWidth)lista();else{hz.style.opacity=0;mon.onload=sale}
+  if(sol.complete)lista();else sol.addEventListener('load',lista)
+  setTimeout(go,600)
+  function polvo(){
+    var c=t.querySelector('canvas'),k=c.getContext('2d'),r=Math.min(devicePixelRatio||1,2),P=[],t0=performance.now(),cx=W/2,cy=V/2;if(!k)return;c.width=W*r;c.height=V*r;k.scale(r,r);k.globalCompositeOperation='lighter'
+    L.forEach(function(l){for(var i=0;i<46;i++){var f=Math.random();P.push({x:l[0]+(Math.random()-.5)*200*(1-f*.6)+(cx-l[0])*f*.62,y:l[1]+(Math.random()-.5)*62*(1-f*.4)+(cy-l[1])*f*.62,t:l[2]+90+f*520+Math.random()*90,d:420+Math.random()*560,s:.5+Math.random()*1.5,c:['#f8d874','#b9c9ff','#fff6d8','#8ab4ff'][i%4],g:(Math.random()-.5)*.5})}})
+    ;(function paso(){if(!t.isConnected||!E.telon)return;var n=performance.now()-t0;k.clearRect(0,0,W,V)
+      for(var i=0,p;p=P[i++];){var u=(n-p.t)/p.d;if(u<=0||u>=1)continue;var e=u*u,X=cx-p.x,Y=cy-p.y,x=p.x+X*e*.9-Y*p.g*u*(1-u),y=p.y+Y*e*.9+X*p.g*u*(1-u),a=Math.sin(Math.PI*Math.min(1,u*1.15))*.95;if(a<=0)continue
+        k.globalAlpha=a*.28;k.strokeStyle=k.fillStyle=p.c;k.lineWidth=p.s*.8;k.beginPath();k.moveTo(x,y);k.lineTo(x-X*.05*u,y-Y*.05*u);k.stroke();k.globalAlpha=a;k.beginPath();k.arc(x,y,p.s,0,7);k.fill()}
+      if(n<2700)requestAnimationFrame(paso);else k.clearRect(0,0,W,V)})()
+  }
+})()
+</script>
 </head>
 <body>
 <main id="ec" data-no-i18n>
-  <header class="cab-ec">
-    <h2 data-t="h">El eclipse total de Sol del 2 de agosto de 2027</h2>
-    <p data-t="intro">Por la mañana, la Luna tapará el Sol por completo en el extremo sur de España, en Ceuta y en Melilla. En el resto del país lo tapará más del 70 %.</p>
-  </header>
-
-  <div class="dos">
-    <section class="caja cuenta" id="cuenta">
-      <p class="rot" id="c-rot">Faltan</p>
-      <div class="fichas" role="timer" aria-labelledby="c-rot" id="fichas"><div><b id="c-d">–</b><span id="u-d">días</span></div><div><b id="c-h">–</b><span id="u-h">horas</span></div><div><b id="c-m">–</b><span id="u-m">min</span></div><div><b id="c-s">–</b><span id="u-s">s</span></div></div>
-      <p id="c-txt"></p>
-      <p class="sua peq" id="c-nota"></p>
-    </section>
-
-    <section class="caja busca">
-      <h2 id="b-h" data-t="bh">¿Cómo se verá desde tu municipio?</h2>
-      <div class="combo">
-        <input id="q" type="text" role="combobox" aria-labelledby="b-h" aria-autocomplete="list" aria-expanded="false" aria-controls="lista" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Escribe tu municipio">
-        <ul id="lista" role="listbox" aria-labelledby="b-h" hidden></ul>
+  <section class="hero" id="cuenta">
+    <canvas class="est" aria-hidden="true"></canvas><div class="tit" aria-hidden="true"></div><i class="cre"></i><i class="nub"></i><i class="hor"></i>
+    <h2 class="en" style="--r:.28s" data-t="h">El eclipse total de Sol del 2 de agosto de 2027</h2>
+    <div class="sn" id="sn"><img class="co c2" src="/static/eclipse/corona.webp" width="1500" height="1500" alt="" decoding="async"><img class="co c1" src="/static/eclipse/corona.webp" width="1500" height="1500" alt="" decoding="async"><i class="di"></i><img class="lu" src="/static/eclipse/luna.webp" width="900" height="900" alt="" decoding="async"><i class="cr"></i>
+      <div class="num en" style="--r:.1s">
+        <p class="rot" id="c-rot">Faltan</p>
+        <div class="fichas" role="timer" aria-labelledby="c-rot" id="fichas"><div><b id="c-d">–</b><span id="u-d">días</span></div><div><b id="c-h">–</b><span id="u-h">horas</span></div><div><b id="c-m">–</b><span id="u-m">min</span></div><div><b id="c-s">–</b><span id="u-s">s</span></div></div>
       </div>
-      <div class="fila" id="rapidos"></div>
-      <div class="fila"><button class="bt" type="button" id="ubi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span data-t="ubi">Usar mi ubicación</span></button></div>
-      <p class="peq aviso-ubi" id="msg" role="status"></p>
-      <p class="sua peq" data-t="priv">Tu ubicación solo se usa en tu navegador: ni se envía ni se guarda.</p>
-    </section>
-  </div>
+    </div>
+    <div class="pie en" style="--r:.42s">
+      <p id="c-txt"></p>
+      <p class="baja"><a href="#buscar" data-t="bj">Busca tu municipio</a> <a href="#seguridad" data-t="bs">Cómo mirarlo sin peligro</a></p>
+    </div>
+  </section>
+
+  <div class="cuerpo en" style="--r:.5s">
+  <p class="cab-ec" data-t="intro">Por la mañana, la Luna tapará el Sol por completo en el extremo sur de España, en Ceuta y en Melilla. En el resto del país lo tapará más del 70 %.</p>
+
+  <section class="caja busca" id="buscar">
+    <div>
+    <h2 id="b-h" data-t="bh">¿Cómo se verá desde tu municipio?</h2>
+    <div class="combo">
+      <input id="q" type="text" role="combobox" aria-labelledby="b-h" aria-autocomplete="list" aria-expanded="false" aria-controls="lista" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Escribe tu municipio">
+      <ul id="lista" role="listbox" aria-labelledby="b-h" hidden></ul>
+    </div>
+    <p class="sua peq" id="c-nota"></p>
+    </div>
+    <div>
+    <div class="fila" id="rapidos"></div>
+    <div class="fila"><button class="bt" type="button" id="ubi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span data-t="ubi">Usar mi ubicación</span></button></div>
+    <p class="peq aviso-ubi" id="msg" role="status"></p>
+    <p class="sua peq" data-t="priv">Tu ubicación solo se usa en tu navegador: ni se envía ni se guarda.</p>
+    </div>
+  </section>
 
   <section class="caja res" id="res"></section>
   <p class="oculto" id="voz" role="status"></p>
@@ -236,15 +438,17 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
       <p data-t="f2">Las hemos comparado con las <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tablas del Instituto Geográfico Nacional</a> para más de 8.000 municipios: las horas suelen coincidir con menos de 2 segundos de diferencia, y los municipios con totalidad son los mismos.</p>
       <p data-t="f3">Cada municipio se calcula para un solo punto, a nivel del mar y sin contar las montañas que haya alrededor ni el relieve del borde de la Luna.</p>
       <p data-t="f4">Costas y fronteras del mapa: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (dominio público). Duración máxima y comparación con otros eclipses: <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">catálogo de la NASA</a>. Próximos eclipses en España: <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.</p>
+      <p data-t="f5">Imágenes: la textura de la Luna es una foto propia de Vero Cosmos; el Sol, la corona y el horizonte son dibujos, no fotos.</p>
     </details>
   </section>
+  </div>
 </main>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<!-- esta página no lleva ni música ni sonidos: comun.js los encuentra ya silenciados (sin tocar lo que haya guardado la persona) -->
+<!-- aquí no suena la música de los juegos: comun.js la encuentra ya silenciada (sin tocar lo que haya guardado la persona). La entrada tiene su propio sonido: eclipse/sonido.js -->
 <script>var ecLee=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='vj-sonido'?'0':ecLee.call(this,k)}</script>
 <script src="/static/juegos/comun.js?v=44"></script>
 <script>Storage.prototype.getItem=ecLee</script>
-<script src="/static/eclipse-2027.js?v=1"></script>
+<script src="/static/eclipse-2027.js?v=3"></script>
 <script>vcI18n.mount(document.body)</script>
 <script src="/static/vero.js?v=33" defer></script>
 </body>

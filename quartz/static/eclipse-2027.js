@@ -160,7 +160,7 @@
   const FIJOS = {
     en: {
       h: 'The total solar eclipse of 2 August 2027', intro: 'In the morning, the Moon will completely cover the Sun in the far south of Spain, in Ceuta and in Melilla. In the rest of the country it will cover more than 70%.',
-      bh: 'What will it look like from your town?', ubi: 'Use my location', priv: 'Your location is only used in your browser: it is never sent or stored.',
+      bj: 'Find your town', bs: 'How to watch it safely', bh: 'What will it look like from your town?', ubi: 'Use my location', priv: 'Your location is only used in your browser: it is never sent or stored.',
       sh: 'How to watch it safely', sr: '<b>Never look at the Sun without a certified solar filter, not even for a second.</b> It can damage your sight for good and you will feel no pain. Even when only a sliver of the Sun is left, it is still dangerous.',
       s1: 'Yes', s1a: 'Eclipse glasses that meet the <b>ISO 12312-2</b> standard, bought from a trusted seller.', s1b: 'Check them first: if they are scratched, pierced or creased, throw them away.', s1c: 'Put them on before you look up, and look for only a few seconds at a time.', s1d: 'Children should always have an adult beside them.',
       s2: 'No', s2a: 'Sunglasses, X-ray films, smoked glass, CDs or anything home-made.', s2b: 'A camera, phone zoom, binoculars or telescope without a solar filter firmly fixed <b>over the front lens</b>.', s2c: 'Eclipse glasses to look through binoculars or a telescope: the concentrated light goes through them.',
@@ -172,12 +172,12 @@
       con: 'With eclipse glasses', sin: 'The only moment without a filter', con2: 'Glasses on before the flash',
       eh: 'Why it is special', e1: '<b>It is very long.</b> In Egypt, totality will last up to 6 minutes and 23 seconds. This century, only the eclipse of July 2009 beats it.', e2: '<b>It is close to Europe.</b> In Europe, the path only touches southern Spain and Gibraltar. The Spanish city with the longest totality will be Ceuta: almost 5 minutes.', e3: '<b>It will be a while until the next one.</b> There will be an annular eclipse on 26 January 2028, but the next total one in Spain will not come until 12 September 2053.',
       jh: 'Make your own eclipse', jp: 'In the game “Eclipses and tides” you move the Moon with your finger and see why there is not an eclipse every month.', jb: 'Play “Eclipses and tides”',
-      fh: 'How it is calculated, and sources', f1: 'The times are calculated in your browser from the Besselian elements of the eclipse published by NASA: <a href="https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html" target="_blank" rel="noopener">Eclipse Predictions by Fred Espenak, NASA’s GSFC</a>. We use ΔT = 69.2 s and a solar radius of 959.95″.', f2: 'We have compared them with the <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tables of Spain’s National Geographic Institute (IGN)</a> for more than 8,000 municipalities: the times usually agree to within 2 seconds, and the municipalities with totality are the same.', f3: 'Each municipality is calculated for a single point, at sea level, ignoring any mountains around it and the relief of the Moon’s edge.', f4: 'Coastlines and borders on the map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Maximum duration and comparison with other eclipses: <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">NASA catalogue</a>. Next eclipses in Spain: <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.',
+      fh: 'How it is calculated, and sources', f5: 'Images: the texture of the Moon is one of Vero Cosmos’s own photos; the Sun, the corona and the horizon are drawings, not photos.', f1: 'The times are calculated in your browser from the Besselian elements of the eclipse published by NASA: <a href="https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html" target="_blank" rel="noopener">Eclipse Predictions by Fred Espenak, NASA’s GSFC</a>. We use ΔT = 69.2 s and a solar radius of 959.95″.', f2: 'We have compared them with the <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tables of Spain’s National Geographic Institute (IGN)</a> for more than 8,000 municipalities: the times usually agree to within 2 seconds, and the municipalities with totality are the same.', f3: 'Each municipality is calculated for a single point, at sea level, ignoring any mountains around it and the relief of the Moon’s edge.', f4: 'Coastlines and borders on the map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Maximum duration and comparison with other eclipses: <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">NASA catalogue</a>. Next eclipses in Spain: <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.',
       pa: 'pinhole', pb: 'image'
     },
     fr: {
       h: 'L’éclipse totale de Soleil du 2 août 2027', intro: 'Le matin, la Lune cachera entièrement le Soleil dans l’extrême sud de l’Espagne, à Ceuta et à Melilla. Dans le reste du pays, elle en cachera plus de 70 %.',
-      bh: 'Que verrez-vous depuis votre commune ?', ubi: 'Utiliser ma position', priv: 'Votre position est utilisée uniquement dans votre navigateur : elle n’est ni envoyée ni enregistrée.',
+      bj: 'Cherchez votre commune', bs: 'Comment l’observer sans danger', bh: 'Que verrez-vous depuis votre commune ?', ubi: 'Utiliser ma position', priv: 'Votre position est utilisée uniquement dans votre navigateur : elle n’est ni envoyée ni enregistrée.',
       sh: 'Comment l’observer sans danger', sr: '<b>Ne regardez jamais le Soleil sans filtre solaire certifié, pas même une seconde.</b> Il peut abîmer votre vue pour toujours, sans aucune douleur. Même s’il ne reste qu’un petit morceau de Soleil, c’est toujours dangereux.',
       s1: 'Oui', s1a: 'Des lunettes d’éclipse conformes à la norme <b>ISO 12312-2</b>, achetées chez un vendeur de confiance.', s1b: 'Vérifiez-les avant : si elles sont rayées, percées ou pliées, jetez-les.', s1c: 'Mettez-les avant de lever les yeux et regardez quelques secondes à la fois.', s1d: 'Les enfants, toujours avec un adulte à côté d’eux.',
       s2: 'Non', s2a: 'Lunettes de soleil, radiographies, verres fumés, CD et autres bricolages.', s2b: 'Appareil photo, zoom du téléphone, jumelles ou télescope sans filtre solaire bien fixé <b>devant l’objectif</b>.', s2c: 'Des lunettes d’éclipse pour regarder dans des jumelles ou un télescope : la lumière concentrée les traverse.',
@@ -189,7 +189,7 @@
       con: 'Avec des lunettes d’éclipse', sin: 'Le seul moment sans filtre', con2: 'Lunettes remises avant l’éclat',
       eh: 'Pourquoi elle est exceptionnelle', e1: '<b>Elle est très longue.</b> En Égypte, la totalité durera jusqu’à 6 minutes et 23 secondes. Ce siècle-ci, seule l’éclipse de juillet 2009 la dépasse.', e2: '<b>Elle passe tout près.</b> En Europe, la bande ne touche que le sud de l’Espagne et Gibraltar. La ville espagnole où la totalité durera le plus longtemps sera Ceuta : presque 5 minutes.', e3: '<b>Il faudra attendre la suivante.</b> Il y aura une éclipse annulaire le 26 janvier 2028, mais la prochaine éclipse totale en Espagne n’arrivera que le 12 septembre 2053.',
       jh: 'Provoquez votre propre éclipse', jp: 'Dans le jeu « Éclipses et marées », vous déplacez la Lune du doigt et vous comprenez pourquoi il n’y a pas d’éclipse tous les mois.', jb: 'Jouer à « Éclipses et marées »',
-      fh: 'Méthode de calcul et sources', f1: 'Les heures sont calculées dans votre navigateur à partir des éléments besséliens de l’éclipse publiés par la NASA : <a href="https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html" target="_blank" rel="noopener">Eclipse Predictions by Fred Espenak, NASA’s GSFC</a>. Nous utilisons ΔT = 69,2 s et un rayon du Soleil de 959,95″.', f2: 'Nous les avons comparées aux <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tables de l’Institut géographique national d’Espagne (IGN)</a> pour plus de 8 000 communes : l’écart est le plus souvent inférieur à 2 secondes, et les communes où l’éclipse est totale sont les mêmes.', f3: 'Chaque commune est calculée en un seul point, au niveau de la mer, sans tenir compte des montagnes alentour ni du relief du bord de la Lune.', f4: 'Côtes et frontières de la carte : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public). Durée maximale et comparaison avec d’autres éclipses : <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">catalogue de la NASA</a>. Prochaines éclipses en Espagne : <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.',
+      fh: 'Méthode de calcul et sources', f5: 'Images : la texture de la Lune est une photo prise par Vero Cosmos ; le Soleil, la couronne et l’horizon sont des dessins, pas des photos.', f1: 'Les heures sont calculées dans votre navigateur à partir des éléments besséliens de l’éclipse publiés par la NASA : <a href="https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html" target="_blank" rel="noopener">Eclipse Predictions by Fred Espenak, NASA’s GSFC</a>. Nous utilisons ΔT = 69,2 s et un rayon du Soleil de 959,95″.', f2: 'Nous les avons comparées aux <a href="https://eclipses.ign.es/eclipse-total-sol-de-2-de-agosto-2027.html" target="_blank" rel="noopener">tables de l’Institut géographique national d’Espagne (IGN)</a> pour plus de 8 000 communes : l’écart est le plus souvent inférieur à 2 secondes, et les communes où l’éclipse est totale sont les mêmes.', f3: 'Chaque commune est calculée en un seul point, au niveau de la mer, sans tenir compte des montagnes alentour ni du relief du bord de la Lune.', f4: 'Côtes et frontières de la carte : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public). Durée maximale et comparaison avec d’autres éclipses : <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" target="_blank" rel="noopener">catalogue de la NASA</a>. Prochaines éclipses en Espagne : <a href="https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html" target="_blank" rel="noopener">IGN</a>.',
       pa: 'petit trou', pb: 'image'
     }
   }
@@ -259,21 +259,24 @@
   /* ===== 5. DIBUJOS ===== */
   /* Sol y Luna: u = radio del Sol en unidades del dibujo; el cenit, arriba */
   const arco = (R, u) => { const q = v => (Math.cos(v) * R).toFixed(1) + ' ' + (Math.sin(v) * R).toFixed(1); return 'M' + q(u - .6) + 'A' + R + ' ' + R + ' 0 0 1 ' + q(u + .6) }   /* hilo de Sol: casi no se vería a escala */
+  const pieza = (n, x, y, r, o) => '<image href="/static/eclipse/' + n + '.webp" x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'   /* sol, luna y corona (lado = 6,4 radios) de /static/eclipse/ */
   function dibujo(a, total, alt) {
     const R = 74, k = a.k * R, x = (a.x * R).toFixed(1), y = (a.y * R).toFixed(1)
-    const luces = total ? '<circle r="' + (R * 2.1) + '" fill="url(#ec-cor)"/><g fill="#e8efff" fill-opacity=".09">' + Array.from({ length: 26 }, (_, i) => { const an = i * 13.85 * RAD, r = R * (1.45 + .5 * Math.abs(Math.sin(i * 2.4))), w = .17, q = (v, u) => (Math.cos(u) * v).toFixed(1) + ' ' + (Math.sin(u) * v).toFixed(1); return '<path d="M' + q(R, an - w) + 'L' + q(r, an) + 'L' + q(R, an + w) + 'Z"/>' }).join('') + '</g>' : ''
-    return '<svg viewBox="-160 -160 320 320" role="img" aria-label="' + esc(alt) + '"><defs><radialGradient id="ec-cor"><stop offset=".44" stop-color="#fff" stop-opacity=".95"/><stop offset=".56" stop-color="#cfdcff" stop-opacity=".5"/><stop offset="1" stop-color="#8ab4ff" stop-opacity="0"/></radialGradient><radialGradient id="ec-sol"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#f3b93d"/></radialGradient></defs>' +
-      (total ? luces : '<circle r="' + R + '" fill="url(#ec-sol)"/>') + '<circle cx="' + x + '" cy="' + y + '" r="' + k.toFixed(1) + '" fill="' + (total ? '#05060f' : '#0a0f24') + '" stroke="' + (total ? '#05060f' : '#5b6bb4') + '" stroke-width="1.5"/>' + (!total && a.osc > .985 ? '<path d="' + arco(R, Math.atan2(-a.y, -a.x)) + '" fill="none" stroke="#ffd76a" stroke-width="3" stroke-linecap="round"/>' : '') + '</svg>'
+    const luna = '<circle cx="' + x + '" cy="' + y + '" r="' + k.toFixed(1) + '" '
+    return '<svg viewBox="-160 -160 320 320" role="img" aria-label="' + esc(alt) + '">' + (total
+      ? pieza('corona', 0, 0, R * 3.2) + luna + 'fill="#000" stroke="#ff9ec4" stroke-width="1.2" stroke-opacity=".75"/>' + pieza('luna', x, y, k, .8)
+      : '<circle r="' + (R * 1.5) + '" fill="url(#ec-hal)"/><defs><radialGradient id="ec-hal"><stop offset=".6" stop-color="#f8b85a" stop-opacity=".34"/><stop offset="1" stop-color="#f8b85a" stop-opacity="0"/></radialGradient></defs>' + pieza('sol', 0, 0, R) + luna + 'fill="#05070f"/>') +
+      (!total && a.osc > .985 ? '<path d="' + arco(R, Math.atan2(-a.y, -a.x)) + '" fill="none" stroke="#ffd76a" stroke-width="3" stroke-linecap="round"/>' : '') + '</svg>'
   }
   /* los cinco momentos, con la orientación con que se verán desde el Estrecho: el mordisco entra por arriba y el último destello sale por abajo */
   function momento(i) {
-    const S = '<svg viewBox="-60 -60 120 120" aria-hidden="true">', L = '<circle r="31" fill="#05060f"/>', cor = '<circle r="58" fill="url(#ec-m' + i + ')"/><defs><radialGradient id="ec-m' + i + '"><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset=".64" stop-color="#cfdcff" stop-opacity=".45"/><stop offset="1" stop-color="#8ab4ff" stop-opacity="0"/></radialGradient></defs>'
-    const aro = '<circle r="31.5" fill="none" stroke="#dfe8ff" stroke-width="1.6" opacity=".8"/>', dia = (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><circle r="13" fill="#fff" opacity=".22"/><circle r="6.5" fill="#fff"/><path d="M-19 0H19M0-19V19" stroke="#fff" stroke-width="1.4" opacity=".75"/></g>'
-    if (i === 0) return S + '<circle r="30" fill="#f8c64f"/><circle cx="6" cy="-24" r="32" fill="#03040b"/></svg>'
-    if (i === 1) return S + aro.replace('.8', '.35') + L + [65, 79, 90, 102, 115, 124, 138, 150].map((g, n) => { const a = g * RAD; return '<circle cx="' + (31 * Math.cos(a)).toFixed(1) + '" cy="' + (31 * Math.sin(a)).toFixed(1) + '" r="' + [1.8, 2.6, 2, 3.2, 2.2, 2.9, 2.3, 1.6][n] + '" fill="#fff4cf"/>' }).join('') + '</svg>'
-    if (i === 2) return S + aro + L + dia(-11, 29) + '</svg>'
-    if (i === 3) return S + cor + L + '</svg>'
-    return S + aro + L + dia(1, -31) + '</svg>'
+    const S = '<svg viewBox="-60 -60 120 120" aria-hidden="true">', L = '<circle r="31" fill="#000"/>' + pieza('luna', 0, 0, 31, .8), cor = o => pieza('corona', 0, 0, 31 * 3.2, o)
+    const aro = '<circle r="31.4" fill="none" stroke="#ffb3cc" stroke-width="1.1" opacity=".75"/>', dia = (x, y) => '<defs><radialGradient id="ec-d' + i + '"><stop offset=".1" stop-color="#fff"/><stop offset=".3" stop-color="#fff6d8" stop-opacity=".75"/><stop offset=".6" stop-color="#f8d874" stop-opacity=".22"/><stop offset="1" stop-color="#f8d874" stop-opacity="0"/></radialGradient></defs><g transform="translate(' + x + ' ' + y + ')"><circle r="19" fill="url(#ec-d' + i + ')"/><path d="M-24 0Q0 1.1 24 0Q0-1.1-24 0ZM0-24Q1.1 0 0 24Q-1.1 0 0-24Z" fill="#fff" opacity=".85"/></g>'
+    if (i === 0) return S + pieza('sol', 0, 0, 30) + '<circle cx="6" cy="-24" r="32" fill="#03040b"/></svg>'
+    if (i === 1) return S + cor(.3) + aro + L + [65, 79, 90, 102, 115, 124, 138, 150].map((g, n) => { const a = g * RAD, x = (31 * Math.cos(a)).toFixed(1), y = (31 * Math.sin(a)).toFixed(1), r = [1.5, 2.3, 1.7, 2.8, 1.9, 2.5, 2, 1.3][n]; return '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 2.1).toFixed(1) + '" fill="#f8d874" opacity=".28"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fffbe8"/>' }).join('') + '</svg>'
+    if (i === 2) return S + cor(.45) + aro + L + dia(-11, 29) + '</svg>'
+    if (i === 3) return S + cor(1) + aro + L + '</svg>'
+    return S + cor(.45) + aro + L + dia(1, -31) + '</svg>'
   }
 
   /* mapa: costa de Natural Earth simplificada (dominio público), en 1/400 de grado, cada punto respecto al anterior */
@@ -365,6 +368,7 @@
   /* ===== 7. CUENTA ATRÁS ===== */
   const MAXIMO = Date.UTC(2027, 7, 2, 10, 6, 40)               /* máximo del eclipse (NASA: 10:07:49,4 TT) */
   let rotulo = ''
+  const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches
   function reloj(ahora) {
     if (!C) return
     const t = ahora || Date.now(), n = '<span>' + esc(nombre(lugar)) + '</span>', ve = C.tipo === 'total' || C.tipo === 'parcial'
@@ -378,11 +382,12 @@
     }
     const ya = t >= fin; if (ya) { rot = T('fin'); tx = T('finTxt') }
     $('#cuenta').classList.toggle('fin', ya)
-    if (rotulo !== rot + tx) { rotulo = rot + tx; $('#c-rot').textContent = rot; $('#c-txt').innerHTML = tx }
+    if (rotulo !== rot + tx) { rotulo = rot + tx; $('#c-rot').textContent = rot; $('#c-txt').innerHTML = tx; document.documentElement.classList.toggle('lar', $('#c-txt').offsetHeight > 72) }
     const nt = !elegido && t < C.c1 ? T('nota') : ''; if ($('#c-nota').textContent !== nt) $('#c-nota').textContent = nt
     if (ya) return
     const s = Math.max(0, Math.ceil((fin - t) / 1000)), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
-    ;['d', 'h', 'm', 's'].forEach((k, i) => { const e = $('#c-' + k), x = i ? String(v[i]).padStart(2, '0') : String(v[i]); if (e.textContent !== x) e.textContent = x })
+    ;['d', 'h', 'm', 's'].forEach((k, i) => { const e = $('#c-' + k), x = i ? String(v[i]).padStart(2, '0') : String(v[i]); if (e.textContent !== x) { const v0 = e.textContent; e.textContent = x; if (i > 1 && v0 !== '–' && QUIETO === false && e.animate) e.animate([{ opacity: .72, transform: 'translateY(-.05em)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }) } })
+    $('#cuenta').classList.toggle('sd', !v[0]); $('#cuenta').classList.toggle('sh', !v[0] && !v[1])   /* sin días, y sin horas: los demás números crecen */
     $('#u-d').textContent = T('d')[v[0] === 1 ? 0 : 1]; $('#u-h').textContent = T('h')[v[1] === 1 ? 0 : 1]; $('#u-m').textContent = T('m'); $('#u-s').textContent = T('s')
   }
 
@@ -432,6 +437,16 @@
   VJ.cielo(); VJ.tema('eclipse'); VJ.barra(T('sub'), T('cab'), '')
   document.title = T('titulo')
   document.body.classList.remove('con-sonido')
+  /* botón del sonido de la entrada: el mismo ajuste que en los juegos. Al activarlo suena el acorde de la corona */
+  {
+    const viejo = $('#sonido'), S = window.vcEclipseSon, TS = { es: ['Silenciar el sonido', 'Activar el sonido'], en: ['Mute the sound', 'Turn the sound on'], fr: ['Couper le son', 'Activer le son'] }[LANG]
+    if (viejo) {
+      const b = viejo.cloneNode(false); viejo.replaceWith(b)
+      const pinta = () => { const si = S.on(), t = TS[si ? 0 : 1]; b.classList.toggle('mudo', !si); b.title = t; b.setAttribute('aria-label', t); b.removeAttribute('aria-pressed')
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>' + (si ? '<path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + '</svg>' }
+      if (S) { pinta(); b.addEventListener('click', () => { S.pon(!S.on()); pinta(); if (S.on()) S.llega() }); addEventListener('storage', e => { if (e.key === 'vj-sonido') pinta() }) } else b.remove()
+    }
+  }
   if (LANG !== 'es') {
     const F = FIJOS[LANG]; $$('[data-t]').forEach(e => { if (F[e.dataset.t]) e.innerHTML = tipo(F[e.dataset.t]) })
     $('#p-a').textContent = F.pa; $('#p-b').textContent = F.pb
@@ -453,4 +468,50 @@
     if (l) pon(l); else if (enl) $('#msg').textContent = T('noLugar')
   })()
   window.VCEclipse = { circunstancias, reloj, pon }
+
+  /* ===== 10. CIELO DE LA TOTALIDAD ===== */
+  const hero = $('#cuenta'), disco = $('#sn')
+  let anchoCielo = 0, altoCielo = 0
+  function estrellas() {
+    const c = $('.est'), W = hero.clientWidth, H = hero.clientHeight; if (!W || (W === anchoCielo && Math.abs(H - altoCielo) < 90)) return
+    anchoCielo = W; altoCielo = H
+    let s = 2027; const r = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+    const b = disco.getBoundingClientRect(), h = hero.getBoundingClientRect(), cx = b.left + b.width / 2 - h.left, cy = b.top + b.height / 2 - h.top, R = b.width / 2, tope = $('.hor').offsetTop + $('.hor').offsetHeight * .3
+    /* cerca de la corona, y junto al resplandor del horizonte, se ven menos */
+    const luz = (x, y) => Math.min(1, Math.max(0, (Math.hypot((x - cx) * .8, y - cy) - R * 1.35) / (R * 1.1))) * Math.min(1, Math.max(0, (tope - y) / (H * .2)))
+    const d = Math.min(devicePixelRatio || 1, 2), k = c.getContext('2d'); c.width = W * d; c.height = H * d
+    if (k) { k.scale(d, d); for (let i = 0, n = Math.min(420, W * H / 3600); i < n; i++) { const x = r() * W, y = r() * H, a = luz(x, y) * (.2 + .7 * Math.pow(r(), 2)), z = .35 + Math.pow(r(), 3) * 1.05, q = r(); if (a < .04) continue; k.globalAlpha = a; k.fillStyle = q < .14 ? '#f8d874' : q < .5 ? '#b9c9ff' : '#fff'; k.beginPath(); k.arc(x, y, z, 0, 7); k.fill() } }
+    let t = ''; for (let i = 0, v = 0; i < 160 && v < (W < 720 ? 11 : 22); i++) { const x = r() * W, y = r() * tope; if (luz(x, y) < .55) continue; v++; const z = (1.2 + r() * 1.3).toFixed(1); t += '<i style="left:' + (x / W * 100).toFixed(2) + '%;top:' + y.toFixed() + 'px;width:' + z + 'px;height:' + z + 'px;--t:' + (2.8 + r() * 4).toFixed(1) + 's;--l:-' + (r() * 6).toFixed(1) + 's' + (v % 5 ? '' : ';background:#ffe9b0') + '"></i>' }
+    $('.tit').innerHTML = t + '<b style="--x:' + (W < 720 ? 4 : 9) + '%;--y:13%;--g:24deg;--l:-36s"></b><b style="--x:71%;--y:19%;--g:152deg;--l:-14s"></b>'
+    document.documentElement.style.setProperty('--pk', Math.round(Math.max(64, b.top + scrollY - 104)) + 'px')
+  }
+  estrellas(); addEventListener('resize', estrellas)
+  $$('#sn img').forEach(g => { if (g.complete) return; g.style.visibility = 'hidden'; const ver = () => { g.style.visibility = ''; if (!QUIETO && g.animate && !(window.ecEntrada && ecEntrada.telon)) g.animate([{ opacity: 0 }, {}], 400) }; g.addEventListener('load', ver); g.addEventListener('error', () => { g.style.display = 'none' }) })
+
+  /* ===== 11. ENTRADA (segunda parte; la primera, en el <head>) ===== */
+  /* desde el Sol negro del centro de la pantalla: crece hasta su sitio, sube el horizonte y salen estrellas, contador y textos */
+  ;(async () => {
+    const E = window.ecEntrada; if (!E || !E.telon) return
+    try {
+      const t = E.telon, a0 = t.querySelector('.sn'), H = document.documentElement
+      if (E.dir) await t.querySelector('.co').getAnimations()[0].finished
+      await Promise.race([Promise.all($$('#sn img').map(g => g.decode ? g.decode().catch(() => { }) : 0)), new Promise(r => setTimeout(r, E.dir ? 500 : 900))])
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+      if (!E.telon) return
+      if (scrollY > 4) return E.fin()
+      const a = a0.getBoundingClientRect(), b = disco.getBoundingClientRect(), k = a.width / b.width
+      const X = a.left + a.width / 2 - b.left - b.width / 2, Y = a.top + a.height / 2 - b.top - b.height / 2
+      const an = (e, f, d, w, g) => { const x = e.animate(f, { duration: d, delay: w || 0, easing: g || 'ease-out', fill: 'backwards' }); E.an.push(x); return x }
+      try { vcEclipseSon.llega() } catch (e) { }
+      const crece = an(disco, [{ transform: 'translate(' + X + 'px,' + Y + 'px) scale(' + k + ')' }, { transform: 'none' }], 1050, 90, 'cubic-bezier(.5,0,.15,1)')
+      an($('.c2'), [{ opacity: 0 }, {}], 900, 300); an($('.cr'), [{ opacity: 0 }, {}], 700, 200)
+      an($('.est'), [{ opacity: 0 }, { opacity: 1 }], 1000, 350); an($('.tit'), [{ opacity: 0 }, { opacity: 1 }], 900, 700)
+      an($('.nub'), [{ opacity: 0 }, {}], 1300, 420)
+      if (!E.dir) { an($('.hor'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], 1050, 160, 'cubic-bezier(.25,.6,.2,1)'); an($('.cre'), [{ opacity: 0, transform: 'translateY(45%)' }, {}], 1100, 260) }
+      an(t, [{ opacity: 1 }, { opacity: 0 }], 130).onfinish = () => t.remove()
+      setTimeout(() => H.classList.remove('ent'), 620)
+      await crece.finished; await new Promise(r => setTimeout(r, 500))
+    } catch (e) { return E.fin() }
+    E.fin(false)
+  })()
 })()

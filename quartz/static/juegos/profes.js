@@ -50,7 +50,7 @@
       jH: 'Los 13 juegos', jE: 'Los cursos y los tiempos son orientativos: nadie conoce a tu grupo como tú. Los seis que llevan la estrella se crearon pensando en Ciencias de la Naturaleza de 5.º de Primaria.',
       todos: 'Todos', conClase: 'Con modo clase', filtra: 'Filtrar los juegos',
       temas: { sol: 'Sistema solar y distancias', tierra: 'Tierra y Luna', cielo: 'Estrellas, nebulosas y galaxias', explora: 'Exploración espacial y cuidado del planeta', memoria: 'Memoria y atención' },
-      eApr: 'Se aprende', eCurso: 'Curso', eDura: 'Dura', eModos: 'Modos', quinto: '★ Creado para 5.º de Primaria', comenta: 'Para comentar después', abrir: 'Abrir el juego',
+      eApr: 'Se aprende', eCurso: 'Curso', eDura: 'Dura', eModos: 'Modos', quinto: '★ Creado para 5.º de Primaria', comenta: 'Para comentar después', temasF: { sol: 'Sistema solar', tierra: 'Tierra y Luna', cielo: 'Estrellas y galaxias', explora: 'Exploración', memoria: 'Memoria' }, ver: ['Ver respuesta', 'Ocultar respuesta'], grande: ['Ver en grande', 'Cerrar'], abrir: 'Abrir el juego',
       j: {
         'sistema-solar': ['El orden de los ocho planetas desde el Sol y cómo se comparan sus tamaños.', '5.º y 6.º de Primaria', 'Unos 5 min', '«Desde el Sol» o «Por tamaño». 4 rondas, de 4 a 8 planetas.',
           '¿Qué tienen en común los cuatro planetas más cercanos al Sol?', 'Son rocosos y más pequeños que los otros cuatro, que son gigantes y no tienen un suelo firme como el nuestro.'],
@@ -99,8 +99,8 @@
       fH: 'Ficha para imprimir', fE: 'Una hoja A4 para el alumnado y otra con las soluciones. Se imprimen por separado y se leen bien en blanco y negro. Encaja con la primera sesión.',
       f1: 'Ficha del alumnado', f2: 'Soluciones', bSol: 'Imprimir las soluciones',
       fi: {
-        t: 'Mi cuaderno del cielo', ts: 'Soluciones de la ficha', web: 'Vero Cosmos · verocosmos.com', d: ['Nombre', 'Curso', 'Fecha'],
-        e1: 'Los planetas', p1: 'Numera los planetas del 1 al 8: el 1 es el más cercano al Sol. Después, rodea los cuatro rocosos.',
+        t: 'Mi cuaderno del cielo', hola: '¡Hola! Soy Vero. ¿Me ayudas a ordenar el cielo?', casa: 'Sigue jugando en casa', dib: 'Dibuja lo que más te ha gustado', ts: 'Soluciones de la ficha', web: 'Vero Cosmos · verocosmos.com', d: ['Nombre', 'Curso', 'Fecha'],
+        e1: 'Los planetas', n1: 'Los dibujos no están a escala.', p1: 'Numéralos del 1 al 8: el 1 es el más cercano al Sol. Después, colorea los cuatro planetas rocosos.',
         pl: ['Saturno', 'Venus', 'Neptuno', 'Tierra', 'Júpiter', 'Mercurio', 'Urano', 'Marte'],
         s1: 'Rocosos: Mercurio, Venus, Tierra y Marte.',
         e2: 'Las fases de la Luna', p2: 'Escribe el nombre de cada fase: luna nueva, cuarto creciente, luna llena o cuarto menguante. En la casilla, numéralas en orden empezando por la luna nueva.',
@@ -112,9 +112,8 @@
           ['La Luna tiene luz propia.', 0, 'Refleja la luz del Sol.'],
           ['Cuando en España es invierno, en Argentina es verano.', 1, 'Los dos hemisferios tienen las estaciones al revés.'],
           ['La Tierra tarda 24 horas en dar una vuelta alrededor del Sol.', 0, 'Tarda 365 días y unas 6 horas. En unas 24 horas gira sobre sí misma.'],
-          ['En verano hace calor porque la Tierra está más cerca del Sol.', 0, 'Es por la inclinación del eje. En julio la Tierra está en su punto más lejano.'],
-          ['Los eclipses de Sol solo ocurren en luna nueva.', 1, 'La Luna tiene que estar entre el Sol y la Tierra.']],
-        e5: 'Lo que he aprendido', p5: 'Cuenta con tus palabras algo que hoy no sabías.', s5: 'Respuesta abierta. Valora que lo explique con sus palabras y que la idea sea correcta.'
+          ['En verano hace calor porque la Tierra está más cerca del Sol.', 0, 'Es por la inclinación del eje. En julio la Tierra está en su punto más lejano.']],
+        e5: 'Lo que he aprendido', p5: 'Cuenta con tus palabras algo que antes no sabías.', s5: 'Respuesta y dibujo libres. Valora que lo explique con sus palabras y que la idea sea correcta.'
       }
     },
 
@@ -153,7 +152,7 @@
       jH: 'The 13 games', jE: 'Ages and times are only a guide: nobody knows your group like you do. The six games with a star were created with 10–11-year-olds’ science lessons in mind.',
       todos: 'All', conClase: 'With classroom mode', filtra: 'Filter the games',
       temas: { sol: 'Solar system and distances', tierra: 'Earth and Moon', cielo: 'Stars, nebulae and galaxies', explora: 'Space exploration and caring for the planet', memoria: 'Memory and attention' },
-      eApr: 'What it teaches', eCurso: 'Ages', eDura: 'Time', eModos: 'Modes', quinto: '★ Created for ages 10–11', comenta: 'To discuss afterwards', abrir: 'Open the game',
+      eApr: 'What it teaches', eCurso: 'Ages', eDura: 'Time', eModos: 'Modes', quinto: '★ Created for ages 10–11', comenta: 'To discuss afterwards', temasF: { sol: 'Solar system', tierra: 'Earth and Moon', cielo: 'Stars and galaxies', explora: 'Exploration', memoria: 'Memory' }, ver: ['Show answer', 'Hide answer'], grande: ['View larger', 'Close'], abrir: 'Open the game',
       j: {
         'sistema-solar': ['The order of the eight planets from the Sun, and how their sizes compare.', '10–12', 'About 5 min', '“From the Sun” or “By size”. 4 rounds, with 4 to 8 planets.',
           'What do the four planets closest to the Sun have in common?', 'They’re rocky, and smaller than the other four, which are giants without a solid surface like ours.'],
@@ -202,8 +201,8 @@
       fH: 'Printable worksheet', fE: 'One A4 sheet for pupils and another with the answers. They print separately and are easy to read in black and white. It goes with the first lesson.',
       f1: 'Pupil worksheet', f2: 'Answers', bSol: 'Print the answers',
       fi: {
-        t: 'My sky notebook', ts: 'Worksheet answers', web: 'Vero Cosmos · verocosmos.com', d: ['Name', 'Class', 'Date'],
-        e1: 'The planets', p1: 'Number the planets from 1 to 8: number 1 is the closest to the Sun. Then circle the four rocky ones.',
+        t: 'My sky notebook', hola: 'Hi! I’m Vero. Can you help me put the sky in order?', casa: 'Keep playing at home', dib: 'Draw the part you liked best', ts: 'Worksheet answers', web: 'Vero Cosmos · verocosmos.com', d: ['Name', 'Class', 'Date'],
+        e1: 'The planets', n1: 'The drawings are not to scale.', p1: 'Number them from 1 to 8: number 1 is the closest to the Sun. Then colour in the four rocky planets.',
         pl: ['Saturn', 'Venus', 'Neptune', 'Earth', 'Jupiter', 'Mercury', 'Uranus', 'Mars'],
         s1: 'Rocky: Mercury, Venus, Earth and Mars.',
         e2: 'The phases of the Moon', p2: 'Write the name of each phase: new moon, first quarter, full moon or last quarter. In the box, number them in order, starting with the new moon.',
@@ -215,9 +214,8 @@
           ['The Moon makes its own light.', 0, 'It reflects light from the Sun.'],
           ['When it is winter in Britain, it is summer in Australia.', 1, 'The two hemispheres have opposite seasons.'],
           ['The Earth takes 24 hours to go around the Sun.', 0, 'It takes 365 days and about 6 hours. In about 24 hours it spins once.'],
-          ['Summer is hot because the Earth is closer to the Sun.', 0, 'It is because of the tilt of its axis. In July the Earth is at its farthest point.'],
-          ['Solar eclipses only happen at new moon.', 1, 'The Moon has to be between the Sun and the Earth.']],
-        e5: 'What I have learned', p5: 'In your own words, write something you didn’t know before today.', s5: 'Open answer. Look for an explanation in their own words and a correct idea.'
+          ['Summer is hot because the Earth is closer to the Sun.', 0, 'It is because of the tilt of its axis. In July the Earth is at its farthest point.']],
+        e5: 'What I have learned', p5: 'Write about something you didn’t know before today.', s5: 'Open answer and drawing. Look for an explanation in their own words and a correct idea.'
       }
     },
 
@@ -256,7 +254,7 @@
       jH: 'Les 13 jeux', jE: 'Les âges et les durées sont indicatifs : personne ne connaît votre groupe mieux que vous. Les six jeux marqués d’une étoile ont été créés pour les cours de sciences des 10–11 ans.',
       todos: 'Tous', conClase: 'Avec mode classe', filtra: 'Filtrer les jeux',
       temas: { sol: 'Système solaire et distances', tierra: 'Terre et Lune', cielo: 'Étoiles, nébuleuses et galaxies', explora: 'Exploration spatiale et protection de la planète', memoria: 'Mémoire et attention' },
-      eApr: 'On y apprend', eCurso: 'Âge', eDura: 'Durée', eModos: 'Modes', quinto: '★ Créé pour les 10–11 ans', comenta: 'Pour en parler ensuite', abrir: 'Ouvrir le jeu',
+      eApr: 'On y apprend', eCurso: 'Âge', eDura: 'Durée', eModos: 'Modes', quinto: '★ Créé pour les 10–11 ans', comenta: 'Pour en parler ensuite', temasF: { sol: 'Système solaire', tierra: 'Terre et Lune', cielo: 'Étoiles et galaxies', explora: 'Exploration', memoria: 'Mémoire' }, ver: ['Voir la réponse', 'Masquer la réponse'], grande: ['Voir en grand', 'Fermer'], abrir: 'Ouvrir le jeu',
       j: {
         'sistema-solar': ['L’ordre des huit planètes depuis le Soleil et la comparaison de leurs tailles.', '10–12 ans', 'Environ 5 min', '« Depuis le Soleil » ou « Par taille ». 4 manches, de 4 à 8 planètes.',
           'Qu’ont en commun les quatre planètes les plus proches du Soleil ?', 'Elles sont rocheuses et plus petites que les quatre autres, des géantes sans sol ferme comme le nôtre.'],
@@ -305,8 +303,8 @@
       fH: 'Fiche à imprimer', fE: 'Une feuille A4 pour les élèves et une autre avec le corrigé. Elles s’impriment séparément et restent lisibles en noir et blanc. La fiche va avec la première séance.',
       f1: 'Fiche des élèves', f2: 'Corrigé', bSol: 'Imprimer le corrigé',
       fi: {
-        t: 'Mon carnet du ciel', ts: 'Corrigé de la fiche', web: 'Vero Cosmos · verocosmos.com', d: ['Nom', 'Classe', 'Date'],
-        e1: 'Les planètes', p1: 'Numérotez les planètes de 1 à 8 : la 1 est la plus proche du Soleil. Entourez ensuite les quatre planètes rocheuses.',
+        t: 'Mon carnet du ciel', hola: 'Bonjour ! Je suis Vero. Vous m’aidez à mettre de l’ordre dans le ciel ?', casa: 'Continuez à jouer à la maison', dib: 'Dessinez ce que vous avez préféré', ts: 'Corrigé de la fiche', web: 'Vero Cosmos · verocosmos.com', d: ['Nom', 'Classe', 'Date'],
+        e1: 'Les planètes', n1: 'Les dessins ne sont pas à l’échelle.', p1: 'Numérotez-les de 1 à 8 : la numéro 1 est la plus proche du Soleil. Coloriez ensuite les quatre planètes rocheuses.',
         pl: ['Saturne', 'Vénus', 'Neptune', 'Terre', 'Jupiter', 'Mercure', 'Uranus', 'Mars'],
         s1: 'Rocheuses : Mercure, Vénus, la Terre et Mars.',
         e2: 'Les phases de la Lune', p2: 'Écrivez le nom de chaque phase : nouvelle lune, premier quartier, pleine lune ou dernier quartier. Dans la case, numérotez-les dans l’ordre, en commençant par la nouvelle lune.',
@@ -318,9 +316,8 @@
           ['La Lune produit sa propre lumière.', 0, 'Elle réfléchit la lumière du Soleil.'],
           ['Quand c’est l’hiver en France, c’est l’été en Argentine.', 1, 'Les deux hémisphères ont des saisons opposées.'],
           ['La Terre met 24 heures à faire le tour du Soleil.', 0, 'Elle met 365 jours et environ 6 heures. En 24 heures environ, elle tourne sur elle-même.'],
-          ['Il fait chaud en été parce que la Terre est plus proche du Soleil.', 0, 'C’est à cause de l’inclinaison de son axe. En juillet, la Terre est au plus loin du Soleil.'],
-          ['Les éclipses de Soleil n’ont lieu qu’à la nouvelle lune.', 1, 'La Lune doit être entre le Soleil et la Terre.']],
-        e5: 'Ce que j’ai appris', p5: 'Racontez avec vos mots quelque chose que vous ne saviez pas avant aujourd’hui.', s5: 'Réponse libre. Vérifiez que l’explication est personnelle et l’idée correcte.'
+          ['Il fait chaud en été parce que la Terre est plus proche du Soleil.', 0, 'C’est à cause de l’inclinaison de son axe. En juillet, la Terre est au plus loin du Soleil.']],
+        e5: 'Ce que j’ai appris', p5: 'Racontez ce que vous ne saviez pas avant aujourd’hui.', s5: 'Réponse et dessin libres. Vérifiez que l’explication est personnelle et l’idée correcte.'
       }
     }
   }
@@ -332,6 +329,7 @@
   const enl = s => s.replace(/\{([a-z-]+)\}/g, (m, id) => NOM[id] ? `<a href="${esc(juegoUrl(id))}">${esc(NOM[id])}</a>` : m)
   const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
   const I_IMP = sv('<path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>')
+  const I_FLE = sv('<path d="M6 9l6 6 6-6"/>'), I_LUPA = sv('<path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/>'), I_X = sv('<path d="M5 5l14 14M19 5L5 19"/>')
   const I_ENL = sv('<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.600l-1.300 1.300"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.600l1.300-1.300"/>')
 
   /* esquema de la pantalla del modo clase con 2 y con 4 equipos (mismos colores y sitios que en los juegos) */
@@ -346,7 +344,7 @@
     return `<article class="jg" data-id="${id}" style="${colores(id)}"><header><span class="ico" aria-hidden="true">${ICO[id]}</span><h3>${esc(NOM[id])}</h3></header>
       <p><small class="ap">${esc(L.eApr)}</small>${esc(j[0])}</p>${QUINTO.includes(id) ? `<span class="sello">${esc(L.quinto)}</span>` : ''}
       <dl><dt>${esc(L.eCurso)}</dt><dd>${esc(j[1])}</dd><dt>${esc(L.eDura)}</dt><dd>${esc(j[2])}</dd><dt>${esc(L.eModos)}</dt><dd>${esc(j[3])}</dd></dl>
-      <details><summary><small>${esc(L.comenta)}</small>${esc(j[4])}</summary><p>${esc(j[5])}</p></details>
+      <details><summary><small>${esc(L.comenta)}</small><span>${esc(j[4])}</span><b class="ver"><i>${esc(L.ver[0])}</i><i>${esc(L.ver[1])}</i>${I_FLE}</b></summary><p>${esc(j[5])}</p></details>
       <a class="bt" href="${esc(juegoUrl(id))}" aria-label="${esc(L.abrir + ': ' + NOM[id])}">${esc(L.abrir)}</a></article>` }
 
   /* ===== la ficha: hoja(false) para el alumnado, hoja(true) con las respuestas. Los dibujos no usan id para poder repetirse en la página ===== */
@@ -356,11 +354,30 @@
     /* desde el hemisferio norte: en cuarto creciente se ve iluminada la derecha; en menguante, la izquierda */
     const luz = f === .5 ? `<circle r="${r}" fill="${claro}"/>` : f === .25 ? `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}Z" fill="${claro}"/>` : f === .75 ? `<path d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z" fill="${claro}"/>` : ''
     return `<svg viewBox="-44 -44 88 88" aria-hidden="true"><circle r="${r}" fill="${osc}"/>${luz}<circle r="${r}" fill="none" stroke="#1b2140" stroke-width="2"/></svg>` }
+  /* planetas en línea, para colorear; en las soluciones, los rocosos van sombreados. Mismo orden que fi.pl */
+  const banda = (R, y, c) => { const m = Math.sqrt(R * R - y * y); return `M${(-m).toFixed(1)} ${y}Q0 ${y + c} ${m.toFixed(1)} ${y}` }
+  const aro = (R, r) => `M${-R} 0A${R} ${R * .3} 0 0 0 ${R} 0H${r}A${r} ${r * .3} 0 0 1 ${-r} 0Z`
+  const PLAN = [
+    [17, `<path d="${banda(17, -9, 3)}${banda(17, -3.5, 3)}"/><g transform="rotate(-14)"><path d="${aro(29, 21.5)}" fill="#fff"/><path d="M-29 0A29 8.7 0 0 1 -16.400 -7M29 0A29 8.700 0 0 0 16.400 -7M-21.500 0A21.500 6.450 0 0 1 -16.800 -4M21.500 0A21.500 6.450 0 0 0 16.800 -4"/></g>`],
+    [20, `<path d="M-18.800 -7C-10 -12 -3 -3 6 -7S16 -11 18.500 -7.500M-20 1C-12 -3 -6 6 3 2S14 -1 19.900 2M-18 9C-10 6 -5 13 3 10S12 8 17 10.500"/>`],
+    [21, `<path d="${banda(21, -13, 4)}${banda(21, 13, 4)}M-20.500 -4C-13 -1 -9 -8 -1 -6.500S8 -2 20.700 -3.500M3 6.500H13M8 10H16"/><ellipse cx="-7" cy="4.500" rx="6.500" ry="3.400"/>`],
+    [21, `<path d="M-14 -15.600C-9 -12 -3 -15 -4 -9S-9 -5 -7 0S-13 3 -15 -2S-20 -4 -20.500 -4.500M-9 3C-4 3 -1 7 -4 11S-7 17 -8 19.400M4 -20.600C3 -15 7 -14 6 -9S10 -4 13 -7S17 -11 17.500 -11.600M6 0C10 -3 16 0 15 5S10 14 8 12S7 6 5 5S4 1 6 0Z"/>`],
+    [27, `<path d="${banda(27, -17, 3)}${banda(27, -9, 3)}${banda(27, -3, 3)}${banda(27, 14, 3)}${banda(27, 20, 3)}"/><ellipse cx="9" cy="8" rx="7" ry="4"/>`],
+    [14, `<circle cx="-5" cy="-5" r="3.200"/><circle cx="5" cy="-1" r="2.200"/><circle cx="-3" cy="6" r="2.600"/><circle cx="6" cy="7.500" r="1.500"/><circle cx="4" cy="-9" r="1.500"/>`],
+    [20, `<path d="${banda(20, -7, 3)}${banda(20, 6, 3)}"/><g transform="rotate(76)"><path d="M-28 0A28 6 0 0 0 28 0" /><path d="M-28 0A28 6 0 0 1 -19 -4.400M28 0A28 6 0 0 0 19 -4.400"/></g>`],
+    [16, `<path d="M-10.500 -12C-7 -8.500 -4 -10.500 0 -8.500S7 -10 10.500 -12M-15.900 -1.500C-10 -3.500 -8 1 -3 .5S5 -3 9 -1S13 1.500 15.900 1M-13.500 8.500C-9 5.500 -4 9.500 1 8"/><circle cx="8" cy="7.500" r="2.800"/><circle cx="8" cy="7.500" r=".7"/><circle cx="-7" cy="4" r="1.200"/>`]]
+  const planeta = (i, sol) => `<svg viewBox="-31 -31 62 62" fill="none" stroke="#1b2140" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle r="${PLAN[i][0]}" fill="${sol && ORDEN[i] < 5 ? '#d3dcf7' : '#fff'}" stroke-width="1.900"/>${PLAN[i][1]}</svg>`
+  /* código QR de los juegos (versión 3, nivel L), uno por idioma: /juegos-interestelares, /en/interstellar-games y /fr/jeux-interstellaires */
+  const QR = {
+    es: 'M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h5v1h-5zM14 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM14 3h2v1h-2zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM15 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM12 7h1v1h-1zM16 7h2v1h-2zM19 7h2v1h-2zM0 8h2v1h-2zM3 8h1v1h-1zM6 8h2v1h-2zM10 8h1v1h-1zM13 8h2v1h-2zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h2v1h-2zM0 9h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h3v1h-3zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h2v1h-2zM13 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM23 10h1v1h-1zM25 10h3v1h-3zM0 11h4v1h-4zM5 11h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM15 11h2v1h-2zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h3v1h-3zM26 11h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h2v1h-2zM16 12h2v1h-2zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h5v1h-5zM17 13h1v1h-1zM19 13h3v1h-3zM0 14h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h4v1h-4zM3 15h2v1h-2zM7 15h3v1h-3zM12 15h2v1h-2zM15 15h4v1h-4zM20 15h1v1h-1zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h9v1h-9zM10 16h2v1h-2zM16 16h2v1h-2zM20 16h2v1h-2zM23 16h1v1h-1zM27 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM8 17h2v1h-2zM13 17h2v1h-2zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h3v1h-3zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h2v1h-2zM22 18h3v1h-3zM27 18h2v1h-2zM2 19h2v1h-2zM5 19h1v1h-1zM8 19h4v1h-4zM14 19h1v1h-1zM17 19h3v1h-3zM27 19h2v1h-2zM0 20h1v1h-1zM2 20h2v1h-2zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h7v1h-7zM20 20h5v1h-5zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h5v1h-5zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM8 22h5v1h-5zM14 22h1v1h-1zM16 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h7v1h-7zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h4v1h-4zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM10 24h4v1h-4zM15 24h3v1h-3zM20 24h5v1h-5zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM17 25h4v1h-4zM22 25h6v1h-6zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM18 26h3v1h-3zM24 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM13 27h8v1h-8zM22 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h2v1h-2zM23 28h2v1h-2zM27 28h1v1h-1z',
+    en: 'M0 0h7v1h-7zM8 0h3v1h-3zM12 0h7v1h-7zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM13 1h2v1h-2zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM14 2h2v1h-2zM17 2h2v1h-2zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h2v1h-2zM16 3h1v1h-1zM18 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h2v1h-2zM14 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h4v1h-4zM0 8h2v1h-2zM4 8h3v1h-3zM11 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM25 8h4v1h-4zM0 9h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h1v1h-1zM14 9h5v1h-5zM22 9h7v1h-7zM0 10h5v1h-5zM6 10h2v1h-2zM11 10h2v1h-2zM14 10h2v1h-2zM18 10h1v1h-1zM20 10h3v1h-3zM24 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM3 11h2v1h-2zM7 11h1v1h-1zM10 11h2v1h-2zM14 11h2v1h-2zM17 11h1v1h-1zM19 11h1v1h-1zM24 11h2v1h-2zM27 11h2v1h-2zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM17 12h5v1h-5zM27 12h1v1h-1zM0 13h3v1h-3zM5 13h1v1h-1zM8 13h2v1h-2zM13 13h6v1h-6zM22 13h7v1h-7zM3 14h2v1h-2zM6 14h2v1h-2zM9 14h1v1h-1zM13 14h4v1h-4zM18 14h1v1h-1zM23 14h4v1h-4zM28 14h1v1h-1zM4 15h1v1h-1zM7 15h2v1h-2zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h4v1h-4zM23 15h1v1h-1zM27 15h2v1h-2zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h6v1h-6zM16 16h2v1h-2zM20 16h2v1h-2zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM4 17h2v1h-2zM9 17h2v1h-2zM12 17h7v1h-7zM20 17h6v1h-6zM27 17h2v1h-2zM2 18h3v1h-3zM6 18h3v1h-3zM11 18h2v1h-2zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h3v1h-3zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h4v1h-4zM7 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h4v1h-4zM27 19h2v1h-2zM0 20h3v1h-3zM4 20h1v1h-1zM6 20h3v1h-3zM12 20h1v1h-1zM16 20h2v1h-2zM19 20h7v1h-7zM28 20h1v1h-1zM8 21h3v1h-3zM14 21h5v1h-5zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h7v1h-7zM9 22h1v1h-1zM14 22h3v1h-3zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h2v1h-2zM16 24h2v1h-2zM19 24h7v1h-7zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h2v1h-2zM12 25h5v1h-5zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h3v1h-3zM14 26h2v1h-2zM17 26h5v1h-5zM25 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM14 27h2v1h-2zM17 27h1v1h-1zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h2v1h-2zM0 28h7v1h-7zM8 28h1v1h-1zM17 28h1v1h-1zM20 28h2v1h-2zM23 28h2v1h-2zM27 28h1v1h-1z',
+    fr: 'M0 0h7v1h-7zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h6v1h-6zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM14 5h4v1h-4zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h3v1h-3zM15 7h2v1h-2zM18 7h3v1h-3zM0 8h5v1h-5zM6 8h4v1h-4zM11 8h1v1h-1zM13 8h3v1h-3zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM19 9h6v1h-6zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM14 10h2v1h-2zM17 10h2v1h-2zM20 10h2v1h-2zM23 10h1v1h-1zM0 11h1v1h-1zM2 11h4v1h-4zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h3v1h-3zM18 11h2v1h-2zM22 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM6 12h2v1h-2zM9 12h2v1h-2zM12 12h7v1h-7zM25 12h2v1h-2zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM8 13h2v1h-2zM13 13h1v1h-1zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h7v1h-7zM14 14h2v1h-2zM17 14h1v1h-1zM22 14h1v1h-1zM25 14h2v1h-2zM3 15h3v1h-3zM7 15h5v1h-5zM16 15h1v1h-1zM19 15h2v1h-2zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM4 16h4v1h-4zM11 16h4v1h-4zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM9 17h2v1h-2zM12 17h2v1h-2zM16 17h4v1h-4zM22 17h3v1h-3zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h2v1h-2zM9 18h2v1h-2zM14 18h5v1h-5zM20 18h2v1h-2zM23 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h4v1h-4zM7 19h1v1h-1zM11 19h2v1h-2zM15 19h1v1h-1zM18 19h2v1h-2zM22 19h3v1h-3zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM13 20h2v1h-2zM17 20h1v1h-1zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM10 21h2v1h-2zM16 21h1v1h-1zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h2v1h-2zM15 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM12 24h3v1h-3zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM13 25h1v1h-1zM19 25h2v1h-2zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM12 26h1v1h-1zM15 26h1v1h-1zM19 26h9v1h-9zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h3v1h-3zM13 28h2v1h-2zM16 28h2v1h-2zM19 28h1v1h-1zM23 28h4v1h-4z'
+  }
   /* medio disco oscuro: el lado de la noche, el que no mira al Sol (que está a la izquierda) */
   const astro = (x, r, c, todo) => `<circle cx="${x}" cy="36" r="${r}" fill="${todo ? '#7b819c' : c}" stroke="#1b2140" stroke-width="1.2"/>${todo ? '' : `<path d="M${x} ${36 - r}A${r} ${r} 0 0 1 ${x} ${36 + r}Z" fill="#3a4060"/>`}`
   const rot = (x, t) => `<text x="${x}" y="78" text-anchor="middle" font-size="11" fill="#1b2140" font-family="system-ui,sans-serif">${esc(t)}</text>`
   const eclipse = deSol => { const F = L.fi.as, X1 = 175, X2 = 252
-    let s = '<svg viewBox="0 0 300 84" aria-hidden="true">'
+    let s = '<svg viewBox="0 4 300 76" aria-hidden="true">'
     for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<path d="M${(34 + 25 * Math.cos(a)).toFixed(1)} ${(36 + 25 * Math.sin(a)).toFixed(1)}L${(34 + 31 * Math.cos(a)).toFixed(1)} ${(36 + 31 * Math.sin(a)).toFixed(1)}" stroke="#1b2140" stroke-width="1.3" stroke-linecap="round"/>` }
     s += '<circle cx="34" cy="36" r="20" fill="#fff3c4" stroke="#1b2140" stroke-width="1.4"/>'
     /* la sombra de la Luna llega a la Tierra muy estrecha; la de la Tierra cubre la Luna entera */
@@ -370,14 +387,16 @@
 
   function hoja(sol) {
     const F = L.fi, raya = r => sol ? `<span class="raya r">${esc(r)}</span>` : '<span class="raya"></span>', caja = n => `<span class="caja1${sol ? ' r' : ''}">${sol ? n : ''}</span>`
-    const ej = (n, t, p, h, junto) => `<div class="ej"><div class="ej-t"><i>${n}.</i>${esc(t)}${junto ? ` <small>${esc(p)}</small>` : ''}</div>${junto ? '' : `<div class="ej-p">${esc(p)}</div>`}${h}</div>`
-    return `<div class="hoja${sol ? ' sol' : ''}"><div class="h-cab"><span class="h-t">${esc(sol ? F.ts : F.t)}</span><span class="h-web">${esc(F.web)}</span></div>` +
-      (sol ? '' : `<div class="h-dat">${F.d.map(t => `<span>${esc(t)}<i class="raya"></i></span>`).join('')}</div>`) +
-      ej(1, F.e1, F.p1, `<div class="plts">${F.pl.map((p, i) => `<span>${caja(ORDEN[i])}${esc(p)}</span>`).join('')}</div>${sol ? `<div class="nota r">${esc(F.s1)}</div>` : ''}`) +
+    const ej = (n, t, p, h, junto, peq) => `<div class="ej"><div class="ej-t"><i>${n}.</i>${esc(t)}${junto || peq ? ` <small>${esc(junto ? p : peq)}</small>` : ''}</div>${junto ? '' : `<div class="ej-p">${esc(p)}</div>`}${h}</div>`
+    return `<div class="hoja${sol ? ' sol' : ''}">` + (sol ? `<div class="h-cab"><span class="h-t">${esc(F.ts)}</span><span class="h-web">${esc(F.web)}</span></div>`
+      : `<div class="h-top"><img src="/static/vero/g-chibi.webp" alt=""><div class="h-med"><div class="h-t">${esc(F.t)}</div><p class="h-boc">${esc(F.hola)}</p>
+        <div class="h-dat">${F.d.map(t => `<span>${esc(t)}<i class="raya"></i></span>`).join('')}</div></div>
+        <div class="h-qr"><svg viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="${esc(F.casa)}"><path fill="#fff" d="M-4 -4h37v37h-37z"/><path fill="#000" d="${QR[LANG] || QR.es}"/></svg><b>${esc(F.casa)}</b><span>verocosmos.com</span></div></div>`) +
+      ej(1, F.e1, F.p1, `<div class="plts">${F.pl.map((p, i) => `<div>${planeta(i, sol)}<span>${esc(p)}</span>${caja(ORDEN[i])}</div>`).join('')}</div>${sol ? `<div class="nota r">${esc(F.s1)}</div>` : ''}`, false, F.n1) +
       ej(2, F.e2, F.p2, `<div class="lunas">${FASES.map((f, i) => `<div>${luna(f[0])}<div class="l2">${caja(f[1])}${raya(F.fa[i])}</div></div>`).join('')}</div><div class="nota">${esc(F.n2)}</div>`) +
-      ej(3, F.e3, F.p3, `<div class="ecl">${[true, false].map((s, i) => `<div>${eclipse(s)}<div class="l2">${esc(F.ecl)} ${raya(F.r3[i][0])}</div><div class="l2">${esc(F.fas)} ${raya(F.r3[i][1])}</div></div>`).join('')}</div><div class="nota">${esc(F.n3)}</div>`) +
-      ej(4, F.e4, F.p4, `<ol class="vof">${F.vf.map(([t, v, x], i) => `<li><span>${'abcdef'[i]}.</span><span>${esc(t)}${sol ? `<em>${esc(x)}</em>` : ''}</span><span class="o"><span${sol ? ` class="${v ? 'si' : 'no'}"` : ''}>${F.v}</span><span${sol ? ` class="${v ? 'no' : 'si'}"` : ''}>${F.f}</span></span></li>`).join('')}</ol>`, true) +
-      ej(5, F.e5, sol ? F.s5 : F.p5, sol ? '' : '<div class="lin"></div><div class="lin"></div>') + '</div>'
+      ej(3, F.e3, F.p3, `<div class="ecl">${[true, false].map((s, i) => `<div>${eclipse(s)}<div class="l2">${esc(F.ecl)} ${raya(F.r3[i][0])}${esc(F.fas)} ${raya(F.r3[i][1])}</div></div>`).join('')}</div><div class="nota">${esc(F.n3)}</div>`) +
+      ej(4, F.e4, F.p4, `<ol class="vof">${F.vf.map(([t, v, x], i) => `<li><span>${'abcde'[i]}.</span><span>${esc(t)}${sol ? `<em>${esc(x)}</em>` : ''}</span><span class="o"><span${sol ? ` class="${v ? 'si' : 'no'}"` : ''}>${F.v}</span><span${sol ? ` class="${v ? 'no' : 'si'}"` : ''}>${F.f}</span></span></li>`).join('')}</ol>`, true) +
+      (sol ? ej(5, F.e5, F.s5, '') : `<div class="cierre">${ej(5, F.e5, F.p5, '<div class="lin"></div><div class="lin"></div><div class="lin"></div>')}<div class="dibujo">${esc(F.dib)}</div></div>`) + '</div>'
   }
 
   /* ===== página ===== */
@@ -395,14 +414,14 @@
         <ul class="trucos">${L.trucos.slice(0, 4).map(t => `<li>${t}</li>`).join('')}</ul></div></div></section>
 
     <section class="sec" id="juegos"><h2>${esc(L.jH)}</h2><p class="ent">${esc(L.jE)}</p>
-      <div class="filtro" role="group" aria-label="${esc(L.filtra)}">${[['', L.todos], ['clase', L.conClase]].concat(TEMAS.map(t => [t[0], L.temas[t[0]]])).map(([k, t], i) => `<button type="button" data-f="${k}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>
-      ${TEMAS.map(([k, ids]) => `<div class="tema" data-t="${k}"><h3>${esc(L.temas[k])}</h3><div class="jgs">${ids.map(tarjeta).join('')}</div></div>`).join('')}</section>
+      <div class="filtro" role="group" aria-label="${esc(L.filtra)}">${[['', L.todos], ['clase', L.conClase]].concat(TEMAS.map(t => [t[0], L.temasF[t[0]]])).map(([k, t], i) => `<button type="button" data-f="${k}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>
+      ${TEMAS.map(([k, ids]) => `<div class="tema" data-t="${k}"><h3>${esc(L.temas[k])}</h3><div class="jgs" data-n="${ids.length}">${ids.map(tarjeta).join('')}</div></div>`).join('')}</section>
 
     <section class="sec" id="sesiones"><h2>${esc(L.sH)}</h2><p class="ent">${esc(L.sE)}</p>
       <div class="sesiones">${L.ses.map(([t, c, p]) => `<div><h3>${esc(t)}</h3><p class="cu">${esc(c)}</p><ol class="plan">${p.map(([m, x]) => `<li><b>${m} ${L.min}</b><span>${enl(esc(x))}</span></li>`).join('')}</ol></div>`).join('')}</div></section>
 
     <section class="sec" id="ficha"><h2>${esc(L.fH)}</h2><p class="ent">${esc(L.fE)}</p>
-      <div class="papeles">${[['ficha', L.f1, L.bImp, false], ['soluciones', L.f2, L.bSol, true]].map(([k, t, b, s]) => `<figure><figcaption><h3>${esc(t)}</h3><button type="button" class="bt${s ? '' : ' fuerte'}" data-imp="${k}">${I_IMP}${esc(b)}</button></figcaption><div class="papel">${hoja(s)}</div></figure>`).join('')}</div></section>
+      <div class="papeles">${[['ficha', L.f1, L.bImp, false], ['soluciones', L.f2, L.bSol, true]].map(([k, t, b, s]) => `<figure><figcaption><h3>${esc(t)}</h3><div class="dosb"><button type="button" class="bt${s ? '' : ' fuerte'}" data-imp="${k}">${I_IMP}${esc(b)}</button><button type="button" class="bt" data-ver="${k}" aria-label="${esc(L.grande[0] + ': ' + t)}">${I_LUPA}${esc(L.grande[0])}</button></div></figcaption><div class="papel" data-papel="${k}">${hoja(s)}</div></figure>`).join('')}</div></section>
   </div>`
   $('#imp-ficha').innerHTML = hoja(false); $('#imp-soluciones').innerHTML = hoja(true)
 
@@ -411,11 +430,24 @@
   $$('[data-imp]').forEach(b => b.onclick = () => { H.dataset.imprime = b.dataset.imp; window.print() })
   addEventListener('afterprint', () => { delete H.dataset.imprime })
 
+  /* ver en grande: la hoja a pantalla completa, para leerla en el móvil. <dialog> se ocupa del foco y de Esc */
+  const G = document.createElement('dialog'); G.id = 'grande'; G.dataset.noI18n = ''; G.setAttribute('aria-labelledby', 'g-t')
+  G.innerHTML = `<div class="g-cab"><h2 id="g-t"></h2><button type="button" class="bt" id="g-imp">${I_IMP}<span></span></button><button type="button" class="bt" id="g-x" aria-label="${esc(L.grande[1])}">${I_X}</button></div><div class="g-ver" tabindex="0"><div class="papel"></div></div>`
+  document.body.append(G)
+  const abre = k => { const s = k === 'soluciones'
+    $('#g-t').textContent = s ? L.f2 : L.f1; $('#g-imp span').textContent = s ? L.bSol : L.bImp; $('#g-imp').setAttribute('aria-label', s ? L.bSol : L.bImp)
+    $('#g-imp').onclick = () => { H.dataset.imprime = k; window.print() }
+    G.querySelector('.papel').innerHTML = hoja(s); G.showModal(); const v = G.querySelector('.g-ver'); v.scrollTo(0, 0); $('#g-x').focus({ preventScroll: true }) }
+  $$('[data-ver]').forEach(b => b.onclick = () => abre(b.dataset.ver))
+  $$('[data-papel]').forEach(p => p.onclick = () => { $(`[data-ver=${p.dataset.papel}]`).focus({ preventScroll: true }); abre(p.dataset.papel) })
+  $('#g-x').onclick = () => G.close()
+
   /* filtro por tema o por modo clase */
   $$('.filtro button').forEach(b => b.onclick = () => {
     const f = b.dataset.f
     $$('.filtro button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))
     $$('.jg').forEach(c => { c.hidden = f === 'clase' && !CLASE.includes(c.dataset.id) })
+    $$('.jgs').forEach(g => { g.dataset.n = $$('.jg', g).filter(c => !c.hidden).length })
     $$('.tema').forEach(t => { t.hidden = f && f !== 'clase' ? t.dataset.t !== f : !t.querySelector('.jg:not([hidden])') })
   })
 
