@@ -8,16 +8,16 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
-<link rel="stylesheet" href="/static/juegos/ordenar.css?v=4">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
+<link rel="stylesheet" href="/static/juegos/ordenar.css?v=5">
 <style>.dist-regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px}.dist-regla em{flex:1;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}</style>
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script src="/static/juegos/dibujos.js?v=4"></script>
-<script src="/static/juegos/ordenar.js?v=5"></script>
+<script src="/static/juegos/ordenar.js?v=6"></script>
 <script>
 /* «Línea del tiempo espacial»: ordenar grandes momentos de la exploración del espacio */
 const { T, esc, mezcla } = VJ
@@ -58,10 +58,10 @@ VJ.ordenar({
     return {
       preg: T('Ordena estos momentos de la exploración espacial del más antiguo al más reciente.'),
       izq: T('Más antiguo'), der: T('Más reciente'),
-      items: g.map(e => ({ id: e[0], cara: VJD.icono(e[0]), nombre: T(e[2]), quien: e[4] ? T(e[4]) : '', dato: `<b style="font:400 18px var(--serif);color:var(--y)">${e[1]}</b>` })),
+      items: g.map(e => ({ id: e[0], cara: VJD.icono(e[0]), nombre: T(e[2]), quien: e[4] ? T(e[4]) : '', breve: e[1], dato: `<b style="font:400 18px var(--serif);color:var(--y)">${e[1]}</b>` })),
       /* todos con su año; la historia completa, de los que no estaban en su sitio (o de uno al azar si estaban todos bien) */
       explica: (todo, bien, malos) => { const cuenta = malos.length ? g.filter(e => malos.includes(e[0])).slice(0, 2) : [mezcla(g)[0]]
-        return `<p class="mut" style="font-size:14px;margin:0">${g.map(e => `<b style="color:var(--y)">${e[1]}</b> ${esc(T(e[2]))}`).join(' · ')}</p>${cuenta.map(e => `<p style="font-size:14.5px;margin:6px 0 0"><b>${esc(T(e[2]))}</b> (${e[1]}): ${esc(T(e[3]))}</p>`).join('')}` }
+        return `<p class="mut solo-ancho" style="font-size:14px;margin:0">${g.map(e => `<b style="color:var(--y)">${e[1]}</b> ${esc(T(e[2]))}`).join(' · ')}</p>${cuenta.map(e => `<p class="hist" style="font-size:14.5px;margin:6px 0 0"><b>${esc(T(e[2]))}</b> (${e[1]}): ${esc(T(e[3]))}</p>`).join('')}` }
     }
   }
 })

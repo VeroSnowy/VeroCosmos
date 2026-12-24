@@ -332,16 +332,64 @@
   /* que ninguna pantalla de ningún juego necesite desplazarse: se prueba de menos a más recorte (cp1…cp5) hasta que cabe.
      Se vuelve a mirar cada vez que cambia lo que hay en pantalla y al cambiar el tamaño de la ventana (la portada de juegos tiene el suyo) */
   const CORTES = ['cp1', 'cp2', 'cp3', 'cp4', 'cp5']
+  /* móvil (o móvil tumbado): el reparto de la pantalla lo decide comun.css en su bloque «MÓVIL» */
+  const movil = () => innerWidth <= 760 || innerHeight <= 480
+  /* pregunta contestada en el móvil: se prueba la foto arriba y, si al lado de la pregunta sale más grande, se pone al lado */
+  const ajustaPar = () => {
+    const j = document.querySelector('.juego'); if (!j) return
+    j.classList.remove('par'); j.style.gridTemplateColumns = ''; if (!j.querySelector('.lado.hecho') || innerWidth > 760 || innerHeight <= 480) return
+    const a = document.getElementById('app'), m = j.querySelector('.marco'), lado = () => Math.min(m.clientWidth, m.clientHeight)
+    const arriba = a.scrollHeight > a.clientHeight + 1 ? 0 : lado()
+    j.classList.add('par')
+    /* si sobra alto entre las respuestas y la explicación, la foto se ensancha a costa de las respuestas mientras todo siga cabiendo */
+    const H0 = a.scrollHeight, borde = j.getBoundingClientRect().right + 1, bien = () => a.scrollHeight <= Math.max(H0, a.clientHeight) && [...j.querySelectorAll('.preg,.frase,.op')].every(e => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= borde)
+    let mejor = '', l = lado()
+    if (!bien()) for (const p of [41, 38, 35]) { mejor = j.style.gridTemplateColumns = `minmax(0,${p}fr) minmax(0,${100 - p}fr)`; if (bien()) { l = lado(); break } }   /* una respuesta con una palabra muy larga no cabía a lo ancho */
+    else for (const p of [47, 50, 53, 56]) { j.style.gridTemplateColumns = `minmax(0,${p}fr) minmax(0,${100 - p}fr)`; if (lado() > l + 3 && bien()) { l = lado(); mejor = j.style.gridTemplateColumns } }
+    j.style.gridTemplateColumns = mejor
+    if (arriba >= lado()) { j.classList.remove('par'); j.style.gridTemplateColumns = '' }
+  }
+  /* juegos de ordenar en el móvil: el reparto en filas y columnas que deja las tarjetas (de imagen cuadrada) más grandes. El texto de debajo ocupa
+     más líneas cuanto más estrecha es la tarjeta, así que se mide con cada reparto. Y un alto mínimo, para que la explicación nunca las aplaste */
+  const rejilla = (mesa, sel) => {
+    const cs = [...mesa.children], n = cs.length, gp = 8, W = mesa.clientWidth
+    /* seis tarjetas corregidas no caben en una fila: dos filas de tres, con el dibujo a la izquierda y la corrección a la derecha */
+    const echada = mesa.classList.contains('hecho') && (n === 5 || n === 6) && W <= 500 && (innerHeight < 800 || !!mesa.closest('.cp1')); mesa.classList.toggle('echada', echada)
+    if (echada) { mesa.style.gap = '6px'; mesa.style.minHeight = ''; mesa.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; mesa.style.minHeight = mesa.scrollHeight + 'px'; return }
+    const pon = (c, l) => { mesa.style.gridTemplateColumns = `repeat(${c}, ${l}px)`; mesa.classList.toggle('chica', l < (movil() && innerWidth > innerHeight ? 104 : 92)) }
+    const pie = (c, l) => { pon(c, l); return Math.max(...cs.map(e => e.offsetHeight - e.querySelector(sel).offsetHeight)) }
+    mesa.style.gap = gp + 'px'
+    const c0 = n <= 4 ? (mesa.classList.contains('hecho') || W > 500 ? n : 2) : n <= 6 && W <= 500 ? 3 : n <= 6 ? n : W > 500 ? n : 4
+    const r0 = Math.ceil(n / c0), l0 = Math.floor(Math.min((W - (c0 - 1) * gp) / c0, 92 - 7 * CORTES.filter(k => mesa.closest('.' + k)).length))
+    mesa.style.minHeight = r0 * (l0 + pie(c0, l0)) + (r0 - 1) * gp + 'px'
+    const H = mesa.clientHeight; let mejor = { c: c0, l: 0 }
+    for (let c = 1; c <= n; c++) {
+      const r = Math.ceil(n / c), w = Math.floor((W - (c - 1) * gp) / c); if (w < 50) break
+      let l = Math.min(w, 230)
+      for (let k = 0; k < 4; k++) { const q = Math.floor(Math.min(w, 230, (H - (r - 1) * gp) / r - pie(c, l))); if (q >= l) break; l = q; if (l < 50) break }
+      if (l > mejor.l) mejor = { c, l }
+    }
+    pon(mejor.c, Math.max(50, mejor.l || l0))
+  }
+  /* en el modo por equipos, el centro recorta lo que no cabe en vez de desplazar la pantalla: también se mira */
+  const cabe = a => { const c = movil() && a.querySelector('.escena .centro'); return a.scrollHeight <= a.clientHeight + 1 && !(c && c.scrollHeight > c.clientHeight + 1) }
   const cabePantalla = () => {
     const a = document.getElementById('app'); if (!a || ['portada', 'profes', 'eclipse'].includes(document.documentElement.dataset.juego)) return   /* la portada tiene su ajuste; las otras dos son para leer y se desplazan */
-    a.classList.remove(...CORTES)
-    for (const k of CORTES) { if (a.scrollHeight <= a.clientHeight + 1) break; a.classList.add(k) }
+    a.classList.remove(...CORTES); ajustaPar(); if (movil() && VJ.alCaber) VJ.alCaber()
+    for (const k of CORTES) { if (cabe(a)) break; a.classList.add(k); if (movil() && VJ.alCaber) VJ.alCaber() }
+    if (movil()) ajustaPar()
   }
   let cabeT = 0, cabeT2 = 0
-  const pideCabe = () => { clearTimeout(cabeT); clearTimeout(cabeT2); cabeT = setTimeout(cabePantalla, 60); cabeT2 = setTimeout(cabePantalla, 950) }   /* otra vez al acabar las animaciones de entrada */
-  addEventListener('DOMContentLoaded', () => { const a = document.getElementById('app'); if (a) new MutationObserver(m => { if (m.some(x => x.type === 'childList')) pideCabe() }).observe(a, { childList: true, subtree: true }) })
+  const pideCabe = () => { if (movil()) cabePantalla(); clearTimeout(cabeT); clearTimeout(cabeT2); cabeT = setTimeout(cabePantalla, 60); cabeT2 = setTimeout(cabePantalla, 950) }   /* otra vez al acabar las animaciones de entrada */
+  addEventListener('DOMContentLoaded', () => { const a = document.getElementById('app'); if (a && movil()) {
+    pideCabe(); a.addEventListener('click', pideCabe)
+    /* con la conexión lenta, una imagen que llega tarde (Vero en su bocadillo) estrecha el texto y añade líneas: se vuelve a mirar, una vez por fotograma */
+    let pend = 0; a.addEventListener('load', e => { if (e.target.tagName === 'IMG' && !pend) pend = requestAnimationFrame(() => { pend = 0; ajustaIntro(); cabePantalla() }) }, true)
+  } if (a) new MutationObserver(m => { if (m.some(x => x.type === 'childList')) pideCabe() }).observe(a, { childList: true, subtree: true }) })
+  /* si la letra termina de cargar después de la primera medida, los textos cambian de tamaño: se vuelve a mirar */
+  if (document.fonts) { const f = () => { if (movil()) pideCabe() }; document.fonts.ready.then(f); document.fonts.addEventListener('loadingdone', f) }
   addEventListener('resize', () => { clearTimeout(ajustaIntro.t); ajustaIntro.t = setTimeout(() => { ajustaIntro(); cabePantalla() }, 120) })
-  const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); setTimeout(ajustaIntro, 400); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
+  const barra = (etq, titulo, der) => { entradaPantalla(); setTimeout(ajustaIntro, 0); setTimeout(() => { ajustaIntro(); if (movil()) cabePantalla() }, 400); const c = cabecera(); c.querySelector('h1').innerHTML = titulo; c.querySelector('.sub').innerHTML = etq || ''; c.querySelector('.der').innerHTML = der || ''; requestAnimationFrame(() => { const d = c.querySelector('.der'); c.style.setProperty('--derw', (d.offsetWidth ? d.offsetWidth + 12 : 0) + 'px') }); document.title = c.querySelector('h1').textContent + ' · Vero Cosmos'; return '' }
   /* al cambiar de idioma con la bandera, la página se vuelve a cargar ya en el idioma nuevo */
   addEventListener('vc-lang', () => location.reload())
   const volverJuegos = '<a class="btn peq volver" href="' + juegoUrl() + '">' + T('← Juegos') + '</a>'
@@ -427,7 +475,7 @@
         if (reduce || Math.abs(h1 - h0) < 1) { el.style.transition = ''; el.style.overflow = ''; return }
         el.style.height = h0 + 'px'; el.style.overflow = 'hidden'; void el.offsetHeight
         el.style.transition = 'height .45s cubic-bezier(.2,.8,.2,1)'; el.style.height = h1 + 'px'
-        el._estira = setTimeout(() => { el.style.height = ''; el.style.transition = ''; el.style.overflow = '' }, 480)
+        el._estira = setTimeout(() => { el.style.height = ''; el.style.transition = ''; el.style.overflow = ''; if (movil()) cabePantalla() }, 480)
       }
       $$('[data-m]', app).forEach(b => b.onclick = () => {
         const pan = b.closest('.panel'), h0 = pan ? pan.offsetHeight : 0
@@ -457,11 +505,11 @@
       st.ya = false; st.elec = Array(cfg.equipos).fill(null)
       if (!cfg.clase) {
         app.innerHTML = cab() + `<div class="juego llena"><div class="marco"><div class="visual" id="vis">${q.visual}</div></div>
-          <div class="lado"><p class="preg">${q.enunciado}</p><div class="ops">${q.opciones.map((x, k) => `<button class="btn op${x.icono ? ' con-ico' : ''}" data-v="${esc(x.v)}"><kbd>${k + 1}</kbd>${x.icono ? `<span class="ico">${x.icono}</span>` : ''}<span>${esc(x.t)}</span></button>`).join('')}</div><div id="expl"></div></div></div>`
+          <div class="lado"><p class="preg">${q.enunciado}</p><div class="ops${q.opciones.some(x => x.icono) ? ' dib' : ''}">${q.opciones.map((x, k) => `<button class="btn op${x.icono ? ' con-ico' : ''}" data-v="${esc(x.v)}"><kbd>${k + 1}</kbd>${x.icono ? `<span class="ico">${x.icono}</span>` : ''}<span>${esc(x.t)}</span></button>`).join('')}</div><div id="expl"></div></div></div>`
         /* el confeti sale del punto donde se pulsa (con el teclado, del centro del botón) */
         $$('.op', app).forEach(b => b.onclick = e => responde(b.dataset.v, e && e.detail ? { x: e.clientX, y: e.clientY } : null))
       } else {
-        const zona = k => { const e = EQ[k]; return `<section class="zona z${k}${q.opciones.length <= 2 ? ' pocas' : ''}" style="--c:${e[1]}" data-z="${k}"><h3><i></i>${quien(k)}<small>${T(st.puntos[k] === 1 ? '{0} punto' : '{0} puntos', st.puntos[k])}</small></h3>
+        const zona = k => { const e = EQ[k]; return `<section class="zona z${k}${q.opciones.length <= 2 ? ' pocas' : ''}" style="--c:${e[1]}" data-z="${k}"><h3><i></i>${quien(k)}<span class="pt">${st.puntos[k]}</span><small>${T(st.puntos[k] === 1 ? '{0} punto' : '{0} puntos', st.puntos[k])}</small></h3>
           <div class="zops">${q.opciones.map((x, j) => `<button class="zop" data-v="${esc(x.v)}" aria-label="${esc(x.t)}"><span class="zl">${'ABCD'[j]}</span><span class="zt">${x.icono ? `<span class="ico">${x.icono}</span>` : ''}${esc(x.t)}</span></button>`).join('')}</div></section>` }
         app.innerHTML = cab() + `<div class="escena llena${cfg.equipos === 2 ? ' e2' : ''}">
           ${EQ.slice(0, cfg.equipos).map((e, k) => zona(k)).join('')}
@@ -494,6 +542,7 @@
           const k = +z.dataset.z, e = st.elec[k], acierta = e === bien
           if (acierta) { st.puntos[k]++; z.classList.add('gana') }
           $$('.zop', z).forEach(b => { b.disabled = true; if (b.dataset.v === bien) b.classList.add('ok'); else if (b.dataset.v === e) b.classList.add('ko') })
+          $('h3 .pt', z).textContent = st.puntos[k]
           const r = $('h3 small', z); r.className = acierta ? 'bien' : 'mal'
           r.textContent = T(acierta ? '✓ ¡Acierto! +1' : e == null ? 'Sin respuesta' : '✗ Esta vez no')
         })
@@ -509,6 +558,7 @@
       const ult = st.i + 1 >= st.lista.length
       $('#expl').innerHTML = `<div class="expl">${vero(cara, `<b class="t">${T(cfg.clase ? '¡Solución!' : ok ? '¡Muy bien! 🎉' : '¡Casi!')}</b>${q.explica(ok)}`)}
         <div class="sigue"><button class="btn pri" id="sig">${T(ult ? 'Ver el resultado' : 'Siguiente')}</button></div></div>`
+      ajustaPar()
       $('#sig').onclick = () => { st.i++; st.i < st.lista.length ? pregunta() : fin() }
       try { $('#sig').focus({ preventScroll: true }) } catch (e) { }
     }
@@ -549,5 +599,5 @@
   const ART = { Sol: 'el Sol', Luna: 'la Luna', Saturno: 'Saturno' }
   const nombre = o => T(ART[o.n] || o.n)
 
-  window.VJ = { musica, T, LANG, ruta, juegoUrl, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
+  window.VJ = { movil, rejilla, musica, T, LANG, ruta, juegoUrl, fichaUrl, sonido, falla, suavemente, introPantalla, pasos, mosaico, pantallaFin, medImg, CELEBRA, cabecera, tema, fiesta, colores, $, $$, esc, mezcla, VERO, EQ, MEDALLA, ICO, JUEGOS, marca, cielo, barra, volverJuegos, vero, tarjeta, otros, seg, quiz, datos, fallo, nombre, reduce }
 })()

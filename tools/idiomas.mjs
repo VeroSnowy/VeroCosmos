@@ -316,7 +316,10 @@ fs.writeFileSync(smF, xml)
 /* ---------------- 5) 404: entradas o fichas que ya no estan -> su seccion; /en/... o /fr/... desconocido -> su portada ---------------- */
 const f404 = path.join(OUT, '404.html'), h404 = leer(f404)
 if (h404 && !h404.includes('data-vc-404')) {
-  escribir(f404, h404.replace('</head>', '<script src="/static/rutas.js" data-vc-404></script><script>(function(){try{var R=vcRutas,r=R.parse(location.pathname);if(r.key&&r.rest)location.replace(R.path(r.key,r.lang));else if(!r.key&&r.lang!=="es")location.replace(R.path("principal",r.lang))}catch(e){}})()</script></head>'))
+  /* si solo sobra la barra del final (/bitacora-del-cielo/), va a la pagina buena; si no existe, sigue con lo de abajo */
+  const guion = '(function(){function otra(){try{var R=vcRutas,r=R.parse(location.pathname);if(r.key&&r.rest)location.replace(R.path(r.key,r.lang));else if(!r.key&&r.lang!=="es")location.replace(R.path("principal",r.lang))}catch(e){}}' +
+    'var q=location,s=q.pathname.replace(/[/]+$/,"");if(!s||s===q.pathname)return otra();fetch(s,{method:"HEAD"}).then(function(x){x.ok?q.replace(s+q.search+q.hash):otra()}).catch(otra)})()'
+  escribir(f404, h404.replace('</head>', () => '<script src="/static/rutas.js" data-vc-404></script><script>' + guion + '</script></head>'))
 }
 
 console.log(`Paginas: ${contador.principales} principales (en/fr), ${contador.fichas} de fichas, ${contador.entradas} de la Bitacora · sitemap con ${grupos.length * 3} direcciones por idioma`)

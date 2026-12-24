@@ -8,7 +8,7 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
 <style>
 .orb{width:100%;height:100%;display:block;background:radial-gradient(circle at 50% 50%,#101a3d 0%,#070b1d 55%,#03040b 100%)}
 .orb text{font:600 10.5px system-ui,sans-serif;fill:#c9d3f5;letter-spacing:.02em}
@@ -31,7 +31,7 @@
 <body>
 <div class="app" id="app" data-no-i18n></div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script src="/static/juegos/tierra.js?v=2"></script>
 <script src="/static/juegos/esferas.js?v=2"></script>
 <script src="/static/juegos/dibujos.js?v=4"></script>
@@ -68,7 +68,7 @@ const DIB = VJD.SAT
 const icoSat = (col, k, c) => DIB[c] ? `<g transform="scale(${k || 1})">${DIB[c]()}</g>` : `<g transform="scale(${k || 1})"><rect x="-3.6" y="-3" width="7.2" height="6" rx="1.2" fill="#e6ecff"/><rect x="-14.5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><rect x="5" y="-2.4" width="9.5" height="4.8" rx=".6" fill="${col}" opacity=".9"/><path d="M-14.5 0h9.5M5 0h9.5" stroke="#0b1025" stroke-width=".5" opacity=".6"/><path d="M0 -3v-3.2" stroke="#e6ecff" stroke-width=".9"/><circle cy="-6.6" r="1" fill="#e6ecff"/></g>`
 /* etiqueta con fondo: nombre de la órbita y su altura */
 const eti = (x, y, t, sub, col) => { const w = Math.max(t.length * 5.9, sub.length * 4.7) + 16
-  return `<g class="eti" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-12" width="${w}" height="${sub ? 26 : 17}" rx="8" stroke="${col}" stroke-opacity=".55"/><text text-anchor="middle" y="0" fill="${col}" style="fill:${col}">${t}</text>${sub ? `<text class="peq" text-anchor="middle" y="10">${sub}</text>` : ''}</g>` }
+  return `<g class="eti" transform="translate(${x} ${y})"><g class="gr"><rect x="${-w / 2}" y="-12" width="${w}" height="${sub ? 26 : 17}" rx="8" stroke="${col}" stroke-opacity=".55"/><text text-anchor="middle" y="0" fill="${col}" style="fill:${col}">${t}</text>${sub ? `<text class="peq" text-anchor="middle" y="10">${sub}</text>` : ''}</g></g>` }
 function svg(s) {
   let est = ''; for (let i = 0; i < 90; i++) est += `<circle cx="${(Math.random() * 400).toFixed(1)}" cy="${(Math.random() * 400).toFixed(1)}" r="${(.25 + Math.random() * .8).toFixed(2)}" fill="#dfe8ff" opacity="${(.12 + Math.random() * .45).toFixed(2)}"/>`
   /* tráfico de fondo: muchos satélites pequeños en la órbita baja, unos pocos en la media y los geoestacionarios */
@@ -83,7 +83,7 @@ function svg(s) {
       <radialGradient id="bMedia"><stop offset=".88" stop-color="${COL.media}" stop-opacity="0"/><stop offset=".95" stop-color="${COL.media}" stop-opacity=".14"/><stop offset="1" stop-color="${COL.media}" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="400" height="400" fill="url(#luzSol)"/>${est}
-    <g id="dib-sol"></g><text x="8" y="396" class="peq" style="font-size:9.5px">${T('Sol · 150 millones de km')}</text><text x="214" y="396" text-anchor="middle" class="peq" style="font-size:9px;opacity:.8">${T('Distancias no a escala')}</text>
+    <g id="dib-sol"></g><text x="8" y="396" class="peq ab1" style="font-size:9.5px">${T('Sol · 150 millones de km')}</text><text x="214" y="396" text-anchor="middle" class="peq ab2" style="font-size:9px;opacity:.8">${T('Distancias no a escala')}</text>
     <path d="M200 200 L386 26" stroke="#ff9ec4" stroke-opacity=".45" stroke-dasharray="2 5" fill="none"/>
     <g id="dib-luna"></g>${eti(330, 66, T('Luna'), T('384.400 km'), '#c9ccd6')}
     <g transform="translate(382 30) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="none" stroke="${COL.lejos}" stroke-width="1.4"/></g>${eti(316, 22, 'L2 · James Webb', '', COL.lejos)}

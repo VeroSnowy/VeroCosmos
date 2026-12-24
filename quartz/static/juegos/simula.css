@@ -6,22 +6,22 @@
 .sim-lado{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
 .sim-info{flex:none;display:flex;flex-direction:column;gap:8px}
 .sim-reto{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.sim-reto .rt{font:400 clamp(16px,2.4vh,19px)/1.35 var(--serif);color:#fff;margin:0}
-.sim-reto .vero>img{--vh:clamp(60px,10vh,90px)}
+.sim-reto .rt{font:400 clamp(16px,calc(2.4*var(--V)),19px)/1.35 var(--serif);color:#fff;margin:0}
+.sim-reto .vero>img{--vh:clamp(60px,calc(10*var(--V)),90px)}
 .sim-ops{display:grid;gap:8px}
 .datos{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
 .datos dt{color:var(--mut)}.datos dd{margin:0;color:#fff}
 .datos dd b{color:var(--y);font-weight:600}
 .mini-sim{display:flex;gap:12px;align-items:center}
-.mini-sim svg{width:clamp(90px,15vh,130px);height:auto;flex:none}
+.mini-sim svg{width:clamp(90px,calc(15*var(--V)),130px);height:auto;flex:none}
 .mini-sim .txt{font-size:13.5px;line-height:1.4;color:var(--soft)}
 .sim-zona input[type=range]{accent-color:var(--a);width:min(240px,60%)}
 .arrastra-pista{position:absolute;left:12px;top:10px;font-size:12.5px;color:var(--mut);pointer-events:none}
-@media (max-width:860px){.sim{grid-template-columns:1fr;grid-template-rows:minmax(230px,44vh) auto}.sim-reto{overflow:visible}}
+@media (max-width:860px){.sim{grid-template-columns:1fr;grid-template-rows:minmax(230px,calc(44*var(--V))) auto}.sim-reto{overflow:visible}}
 
 /* móvil: cada momento enseña solo lo que hace falta, para que no haya que desplazarse */
 @media (max-width:860px){
-  .sim{grid-template-rows:minmax(200px,38vh) auto;gap:8px}
+  .sim{grid-template-rows:minmax(200px,calc(38*var(--V))) auto;gap:8px}
   .sim.quiz{grid-template-rows:auto}.sim.quiz .sim-zona,.sim.quiz .sim-info{display:none}
   .sim.exito .sim-info{display:none}
   .sim-reto{padding:10px 12px;gap:8px}.sim-reto .vero>img{display:none}.sim-reto .boca::before{display:none}
@@ -31,5 +31,27 @@
   .sim-zona .ctrl{padding:4px 8px 6px}.sim-zona .ctrl .btn{padding:5px 10px;font-size:13px}
   .arrastra-pista{display:none}
 }
-@media (max-width:860px) and (max-height:700px){.sim{grid-template-rows:minmax(170px,31vh) auto}.sim.quiz{grid-template-rows:auto}}
+@media (max-width:860px) and (max-height:700px){.sim{grid-template-rows:minmax(170px,calc(31*var(--V))) auto}.sim.quiz{grid-template-rows:auto}}
+/* móvil: el dibujo se queda con todo el alto que dejan los textos, con rótulos que se lean, y la barra de la hora es fácil de coger */
+@media (max-width:760px){
+  .app .sim{grid-template-rows:minmax(170px,1fr) auto}.app .sim.quiz{grid-template-rows:auto;align-content:start}
+  .app .sim .sim-reto{flex:none}
+  .mundo text{font-size:calc(11.5px*var(--u,1.5))}   /* --u (simula.js): cuánto mide un píxel de la pantalla en el dibujo */
+  .mini-sim svg{width:96px}.mini-sim svg text{font-size:14.5px}.mini-sim svg text:first-of-type{text-anchor:start;transform:translate(-5px,-25px)}
+  .mundo.mini .est{display:none}   /* dibujo pequeño: solo las fechas (la estación ya está en los datos), y por fuera de la órbita para no pisar el Sol */
+  .mundo.mini{overflow:visible}
+  .mundo.mini .f0{text-anchor:start;transform:translate(74px,calc(5px*var(--u)))}.mundo.mini .f2{text-anchor:end;transform:translate(-74px,calc(5px*var(--u)))}
+  .mundo.mini .f3{text-anchor:start;transform:translate(46px,calc(-32px - 9px*var(--u)))}.mundo.mini .f1{text-anchor:start;transform:translate(46px,calc(32px + 20px*var(--u)))}
+  .app .sim-reto>.etq{display:none}.app .sim-reto{padding:8px 10px}.app .sim-reto .boca{padding:9px 13px;margin:0}.app .sim-info{padding:7px 12px;gap:5px}.app .sim-lado{gap:8px}
+
+  .app .sim-info input[type=range]{height:40px;margin:0;vertical-align:middle;width:min(200px,70%)}
+  .app .sim-zona .ctrl .btn{min-height:40px}
+}
+/* móvil tumbado: el dibujo a la izquierda y los datos con el reto a la derecha */
+@media (max-width:960px) and (max-height:480px) and (orientation:landscape){
+  .app .sim,.app .sim.exito{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px}
+  .app .sim-lado{justify-content:center}.app .sim .sim-reto{padding:7px 9px;gap:7px}.app .sim-info{padding:5px 10px;gap:3px}
+  .app .sim-info input[type=range]{height:38px}.app .mini-sim svg{width:78px}.app .datos{font-size:12px;gap:0 10px}.app .sim-reto .rt{font-size:15px;line-height:1.28}.app .sim-reto .boca{padding:7px 11px}
+  .app .sim.quiz{grid-template-columns:1fr;align-content:center}.app .sim.quiz .sim-ops{grid-template-columns:1fr 1fr}.app .sim.quiz.exito .op:not(.ok){display:none}
+}
 @media (max-width:860px) and (max-height:700px){.datos{font-size:12px}.sim-info{gap:4px;padding:6px 10px}.sim-reto{padding:8px 10px}}

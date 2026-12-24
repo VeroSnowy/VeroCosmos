@@ -51,6 +51,8 @@
       /* tamaño: el reparto de filas y columnas que deja las tarjetas (cuadradas) más grandes en el hueco */
       const tam = () => {
         if (!mesa.isConnected) return
+        if (VJ.movil()) { VJ.rejilla(mesa, '.cara'); return }
+        mesa.style.minHeight = ''
         const n = orden.length, W = mesa.clientWidth, H = mesa.clientHeight, gp = W < 500 ? 8 : 12
         /* lo que ocupa el texto bajo la imagen: el de la tarjeta con más texto (al comprobar, unas tienen más líneas que otras) */
         const pie = Math.max(40, ...[...mesa.children].map(c => c.offsetHeight - c.querySelector('.cara').offsetHeight))
@@ -61,7 +63,7 @@
         /* si el texto de alguna tarjeta ocupa más líneas de lo previsto, se encogen un poco hasta que quepan todas */
         for (let k = 0; k < 25 && l > 56 && mesa.scrollHeight > mesa.clientHeight + 1; k++) { l -= 6; mesa.style.gridTemplateColumns = `repeat(${mejor.c}, ${l}px)` }
       }
-      tam(); requestAnimationFrame(tam); tamActual = tam
+      tam(); requestAnimationFrame(tam); tamActual = VJ.alCaber = tam
       if (window.ResizeObserver) new ResizeObserver(() => tam()).observe(mesa)
       const desde = fijo ? 1 : 0
       /* arrastrar: la tarjeta sigue al dedo o al ratón y, al pasar por otro hueco, las demás se apartan */
@@ -100,7 +102,7 @@
       $('#comp').onclick = () => {
         st.hecho = true
         let bien = 0; const malos = []
-        orden.forEach((id, i) => { const c = carta(id), r = bueno.indexOf(id), ok = i === r; c.classList.add(ok ? 'bien' : 'mal'); c.removeAttribute('tabindex'); if (ok) bien++; else malos.push(id), c.insertAdjacentHTML('beforeend', `<span class="era">${T('Era el {0}.º', r + 1)}</span>`) })
+        orden.forEach((id, i) => { const c = carta(id), r = bueno.indexOf(id), ok = i === r; c.classList.add(ok ? 'bien' : 'mal'); c.removeAttribute('tabindex'); if (ok) bien++; else malos.push(id), c.insertAdjacentHTML('beforeend', `<span class="era">${T('Era el {0}.º', r + 1).replace(/ (\S+)$/, '\u00a0$1')}</span>`) })
         mesa.classList.add('hecho'); requestAnimationFrame(tam)
         const todo = bien === orden.length
         if (todo) { st.ok++; VJ.fiesta($('#comp')) } else { const malas = [...mesa.querySelectorAll('.mal')]; VJ.falla(malas.length ? malas : $('#comp')) }
@@ -109,7 +111,7 @@
         $('#comp').parentNode.remove()
         const puestas = fijo ? orden.length - 1 : orden.length, bienSin = fijo ? bien - 1 : bien
         $('#expl').innerHTML = `<div class="expl">${vero(todo ? 'a-feliz' : 'a-triste', `<b class="t">${todo ? T('¡Perfecto! 🎉') : bienSin > 0 ? T('Has colocado bien {0} de {1}', bienSin, puestas) : T('¡Uy! Esta vez no')}</b>
-          <p>${T('El orden era: {0}.', R.items.map(o => `<b>${esc(o.nombre)}</b>`).join(' → '))}</p>${R.explica ? R.explica(todo, bienSin, malos) : ''}`)}
+          <p>${T('El orden era: {0}.', R.items.map(o => `<b>${esc(o.nombre)}</b>${o.breve ? `<span class="solo-movil"> (${esc(String(o.breve))})</span>` : ''}`).join(' → '))}</p>${R.explica ? R.explica(todo, bienSin, malos) : ''}`)}
           <div class="sigue"><button class="btn pri" id="sig">${T(st.i + 1 < N ? 'Siguiente' : 'Ver el resultado')}</button></div></div>`
         $('#sig').onclick = () => { st.i++; st.hecho = false; st.i < N ? ronda() : fin() }
         try { $('#sig').focus({ preventScroll: true }) } catch (e) { }

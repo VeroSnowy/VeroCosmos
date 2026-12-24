@@ -9,16 +9,16 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
 <style>
-.hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,2vh,20px) 22px 0;overflow:hidden}
-.hero>img{grid-row:1/span 2;height:clamp(96px,22vh,230px);width:auto;margin-bottom:-2px;filter:drop-shadow(0 10px 22px #000a)}
-.hero .boca{margin-bottom:clamp(10px,2.4vh,22px)}
-.hero h2{font-size:clamp(22px,3.8vh,30px);color:#fff;line-height:1.15;align-self:end}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(8px,1.4vh,12px);align-content:start}
-.clase{display:flex;gap:14px;align-items:center;padding-top:clamp(8px,1.4vh,14px);padding-bottom:clamp(8px,1.4vh,14px)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end;padding:clamp(10px,calc(2*var(--V)),20px) 22px 0;overflow:hidden}
+.hero>img{grid-row:1/span 2;height:clamp(96px,calc(22*var(--V)),230px);width:auto;margin-bottom:-2px;filter:drop-shadow(0 10px 22px #000a)}
+.hero .boca{margin-bottom:clamp(10px,calc(2.4*var(--V)),22px)}
+.hero h2{font-size:clamp(22px,calc(3.8*var(--V)),30px);color:#fff;line-height:1.15;align-self:end}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(8px,calc(1.4*var(--V)),12px);align-content:start}
+.clase{display:flex;gap:14px;align-items:center;padding-top:clamp(8px,calc(1.4*var(--V)),14px);padding-bottom:clamp(8px,calc(1.4*var(--V)),14px)}
 .clase .ic{width:46px;height:46px}
-.clase h3{font-size:clamp(16px,2.5vh,19px);color:#fff}
+.clase h3{font-size:clamp(16px,calc(2.5*var(--V)),19px);color:#fff}
 .clase p{margin:2px 0 0;color:var(--mut);font-size:14px;line-height:1.4}
 @media (min-width:1100px){.lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .corto,.h-corto{display:none}
@@ -26,21 +26,30 @@
 .ap1 .lista .tj p{display:none}.ap1 .largo{display:none}.ap1 .corto{display:inline}
 .ap2 .h-largo{display:none}.ap2 .h-corto{display:inline}.ap2 .aviso{display:none}
 .ap3 .lista .tj .tags span:not(.m){display:none}.ap3 .clase p{display:none}
-/* con trece juegos, en pantallas pequeñas: sin el recuadro de profes y Vero más pequeña; y si aún no cabe, tarjetas compactas en tres columnas */
-.ap4 .clase{display:none}.ap4 .hero>img{height:clamp(72px,12vh,120px)}.ap4 .hero h2{font-size:clamp(18px,3vh,24px)}
+/* con trece juegos, en pantallas pequeñas: el recuadro de profes pasa a ser una tarjeta en el hueco de la última fila y Vero más pequeña; y si aún no cabe, tarjetas compactas en tres columnas */
+.ap4 .clase{display:none}.ap4 .hero>img{height:clamp(72px,calc(12*var(--V)),120px)}.ap4 .hero h2{font-size:clamp(18px,calc(3*var(--V)),24px)}
+.lista .tj.profes{display:none}.ap4 .lista .tj.profes{display:flex}.ap4 .lista .tj.profes.ancha{align-items:center}
+.lista .tj.profes .sb{display:none;font-size:13px;line-height:1.3;color:var(--mut)}.lista .tj.profes.ancha .sb{display:block;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.lista .tj.profes{animation-delay:1.6s}}
 .ap5 .lista{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
 .ap5 .lista .tj{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:9px 6px}
 .ap5 .lista .tj .tags{display:none}.ap5 .lista .tj h2{font-size:13.5px!important;line-height:1.2}
 .ap5 .lista .tj .ic{width:32px;height:32px}.ap5 .lista .tj .ic svg{width:19px;height:19px}.ap5 .lista .tj .deco{display:none}
+.ap5 .lista .tj.profes.ancha{flex-direction:row;justify-content:center;text-align:left;gap:12px;padding:9px 12px}
 .ap5 .hero .boca{display:none}.ap5 .hero{grid-template-columns:auto 1fr;align-items:center}
 .ap6 .hero{display:none}
+/* móviles bajos: tarjetas más bajas; y en apaisado, cinco columnas */
+.ap7 .lista{gap:7px 6px}.ap7 .lista .tj{padding:5px 4px;gap:3px}.ap7 .lista .tj h2{font-size:12.5px!important;line-height:1.15}
+.ap7 .lista .tj .ic{width:24px;height:24px;border-radius:9px!important}.ap7 .lista .tj .ic svg{width:15px;height:15px}
+.ap7 .lista .tj.profes.ancha{padding:5px 10px;gap:10px}.ap7 .lista .tj.profes .sb{font-size:12px;line-height:1.2}
+@media (min-width:600px){.ap7 .lista{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media (max-width:640px) and (max-height:760px){.h-largo{display:none}.h-corto{display:inline}.aviso{display:none}}
 /* en pantallas bajas se quitan las descripciones para que todo quepa sin desplazar */
 @media (max-height:860px){.lista .tj p{display:none}.largo{display:none}.corto{display:inline}}
 @media (max-height:640px){.hero .boca{font-size:13.5px}}
 @media (max-width:640px){
   .hero{grid-template-columns:auto 1fr;padding:10px 12px 0;gap:2px 12px}
-  .hero>img{height:clamp(96px,17vh,150px)}
+  .hero>img{height:clamp(96px,calc(17*var(--V)),150px)}
   .hero h2{font-size:20px}
   .hero .boca{font-size:13px;padding:8px 12px;line-height:1.4}
   .lista{grid-template-columns:1fr 1fr}
@@ -68,7 +77,7 @@
   </section>
 </div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script>
 VJ.cielo(); VJ.tema('portada')
 VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
@@ -76,11 +85,18 @@ VJ.barra(VJ.T('Aprende el cielo jugando'), VJ.T('Juegos interestelares'), '')
 VJ.$$('#app [data-tr]').forEach(e => { e.textContent = VJ.T(e.textContent) })
 VJ.$('#guiaprofes').href = VJ.juegoUrl('profes')
 VJ.$('#lista').innerHTML = VJ.JUEGOS.map(j => VJ.tarjeta(j)).join('')
+/* «Para profes»: cuando el recuadro de abajo no cabe, ocupa el hueco que dejan los juegos en la última fila */
+const PROF = { es: ['Para profes', 'Guía y ficha para imprimir'], en: ['For teachers', 'Guide and printable worksheet'], fr: ['Pour les profs', 'Guide et fiche à imprimer'] }[window.vcI18n ? vcI18n.lang : 'es'] || ['Para profes', 'Guía y ficha para imprimir']
+VJ.$('#lista').insertAdjacentHTML('beforeend', '<a class="tj profes" href="' + VJ.juegoUrl('profes') + '" style="--a:#b9c9ff;--b:#8ab4ff"><span class="ic">' + VJ.$('.clase .ic').innerHTML + '</span><span><h2>' + PROF[0] + '</h2><span class="sb">' + PROF[1] + '</span></span></a>')
+function hueco() {
+  const t = VJ.$('.tj.profes'), col = getComputedStyle(VJ.$('#lista')).gridTemplateColumns.split(' ').length, n = VJ.JUEGOS.length % col
+  t.style.gridColumn = (n + 1) + ' / -1'; t.classList.toggle('ancha', col - n > 1)
+}
 /* que todo quepa sin desplazar: si la ventana se queda corta, se quitan textos de apoyo por pasos */
 function cabe() {
   const A = VJ.$('#app'), H = document.documentElement
-  H.classList.remove('ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6')
-  for (const c of ['ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6']) { if (A.scrollHeight <= A.clientHeight) break; H.classList.add(c) }
+  H.classList.remove('ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6', 'ap7')
+  for (const c of ['ap1', 'ap2', 'ap3', 'ap4', 'ap5', 'ap6', 'ap7']) { if (A.scrollHeight <= A.clientHeight) break; H.classList.add(c); hueco() }
 }
 cabe(); addEventListener('resize', cabe); addEventListener('load', cabe)
 </script>

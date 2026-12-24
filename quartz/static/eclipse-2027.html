@@ -11,7 +11,7 @@
 <script src="/static/vc-i18n.js?v=83"></script>
 <link rel="preload" as="image" href="/static/eclipse/corona.webp">
 <link rel="preload" as="image" href="/static/eclipse/luna.webp">
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
 <style>
 /* página de lectura: aquí sí se desplaza (en vertical) y la cabecera se queda fija arriba */
 html{scroll-behavior:smooth;height:auto;overflow-x:hidden;overflow-y:auto;scroll-padding-top:72px}
@@ -21,7 +21,7 @@ body{display:block;height:auto;min-height:100%;overflow:visible;padding-top:58px
 #cab .tt{left:62px;right:176px!important}
 #atras{display:none!important}
 @media (min-width:521px){#cab .tt{right:216px!important}}
-@media (max-width:520px){#sonido{top:66px;right:12px}}
+@media (max-width:520px){#sonido{top:66px;right:12px}#ec h2[data-t=h]{padding:0 54px}}
 #menu-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body>.vc-lang{position:fixed}
 @media (max-width:420px){#cab .tt{right:164px!important}#cab h1{font-size:18px}}
@@ -478,7 +478,7 @@ details p{margin:8px 0;color:#dfe6ff;font-size:15px}
 <script src="/static/juegos/i18n.js?v=6"></script>
 <!-- aquí no suena la música de los juegos: comun.js la encuentra ya silenciada (sin tocar lo que haya guardado la persona). La entrada tiene su propio sonido: eclipse/sonido.js -->
 <script>var ecLee=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==='vj-sonido'?'0':ecLee.call(this,k)}</script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script>Storage.prototype.getItem=ecLee</script>
 <script src="/static/eclipse-2027.js?v=5"></script>
 <script>vcI18n.mount(document.body)</script>

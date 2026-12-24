@@ -5,7 +5,7 @@
 .oc:hover,.oc:focus-visible{border-color:var(--a);outline:none}
 .oc .cara{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;flex:none;background:radial-gradient(circle at 50% 45%,#121a3e,#03040b);pointer-events:none}
 .oc .cara svg,.oc .cara img{width:86%;height:86%;object-fit:contain;display:block}
-.oc .nm{flex:none;padding:6px 8px 7px;font:400 clamp(13px,2vh,16px)/1.2 var(--serif);color:#f5f7ff;text-align:center}
+.oc .nm{flex:none;padding:6px 8px 7px;font:400 clamp(13px,calc(2*var(--V)),16px)/1.2 var(--serif);color:#f5f7ff;text-align:center}
 .oc .num{position:absolute;top:7px;left:7px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#14152b;font:700 15px system-ui;box-shadow:0 4px 12px #000a}
 .oc .asa{position:absolute;top:9px;right:10px;color:#ffffffaa;font-size:15px;letter-spacing:-2px;text-shadow:0 1px 4px #000}
 .oc.fijo{cursor:default;border-style:dashed}
@@ -18,7 +18,28 @@
 .regla{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
 .regla i{flex:1;height:2px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--b) 0%,transparent))}
 @media (max-width:720px){.oc .nm{font-size:13px;padding:4px 6px 5px}.oc .dato{font-size:11.5px;padding:0 6px 5px}.regla{display:none}.oc .num{width:24px;height:24px;font-size:13px}}
-@media (max-width:720px) and (max-height:760px){.hecho .oc .nm{display:none}}
+/* móvil, al corregir: imagen, posición y corrección siempre a la vista; «Era el 3.º» va en su propia línea, debajo de la imagen y no encima */
+@media (max-width:760px),(max-height:480px){
+  .mesa-o{grid-auto-rows:max-content}   /* sin esto, las filas se encogían y cortaban las tarjetas */
+  .oc .nm{font-size:14px;line-height:1.2}.oc .nm small{font-size:12px}
+  .hecho .oc .nm{font-size:12px;line-height:1.15;padding:4px 4px 1px}.hecho .oc .nm small{display:none}
+  .hecho .oc .dato{padding:1px 4px 2px;font-size:12px;line-height:1.2}
+  .hecho .oc .era,.hecho .oc.bien::after{position:static;display:block;order:9;margin-top:auto;padding:2px 2px 4px;border-radius:0;background:none;font:800 12.5px/1.25 var(--game);text-align:center;color:var(--ko)}
+  .hecho .oc.bien::after{content:"✓";color:var(--ok);font-size:14px;line-height:1.1}
+  [data-juego="linea-tiempo"] .hecho .oc .nm,.cp2 .hecho .oc .nm,.cp1 .mesa-o.hecho .oc .nm{display:none}
+  .cp2 .hist~.hist,.cp4 .hist,.cp3 .mesa-o~#expl .boca p:nth-of-type(n+4),.cp4 .mesa-o~#expl .boca p:nth-of-type(n+3),.cp5 .mesa-o~#expl .boca p:nth-of-type(n+2){display:none}
+  .oc .nm small{font-size:12px!important}.oc .nm{overflow-wrap:break-word;hyphens:auto}.chica .oc .nm{font-size:12px;padding:3px 1px 5px}.chica .oc .nm small{font-size:11px!important}
+  .echada .oc{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;align-items:center;min-height:52px}
+  .echada .oc .cara{grid-column:1;grid-row:1/-1;height:100%;aspect-ratio:auto}.echada .oc .num{top:3px;left:3px;width:20px;height:20px;font-size:12px}
+  .echada .oc .nm{display:none!important}.echada .oc .dato{grid-column:2;grid-row:2;padding:0 2px;line-height:1.15}.hecho.echada .oc .era,.hecho.echada .oc.bien::after{grid-column:2;grid-row:3;margin:0;padding:1px 0;font-size:12px}
+}
+/* tumbado: las tarjetas a la izquierda y la explicación a la derecha */
+@media (max-width:960px) and (max-height:480px) and (orientation:landscape){
+  .app:has(>.mesa-o.hecho)>.regla{display:none}
+  .app:has(>.mesa-o.hecho){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto minmax(min-content,1fr);gap:8px 14px}
+  .app:has(>.mesa-o.hecho)>.bar,.app:has(>.mesa-o.hecho)>.preg{grid-column:1/-1}
+  .app:has(>.mesa-o.hecho)>.mesa-o{grid-column:1;grid-row:3}.app:has(>.mesa-o.hecho)>#expl{grid-column:2;grid-row:3;align-self:center}
+}
 /* portadas de los juegos de ordenar */
 .ord-portada{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:18px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
 .ord-fila{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%}

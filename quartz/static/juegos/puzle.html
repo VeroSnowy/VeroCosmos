@@ -8,7 +8,7 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
 <style>
 .pfotos{display:flex;flex-direction:column;min-height:0;overflow:hidden}   /* ocupa el hueco que queda (no lo que pidan las fotos) */
 .fotos{display:grid;grid-template-columns:repeat(var(--fc,4),var(--tf,96px));justify-content:center;gap:8px;align-content:start;grid-auto-rows:max-content;min-height:0}
@@ -34,12 +34,19 @@
 .tab.mira .ver{opacity:1}
 .zona-p .lado{flex:0 0 clamp(260px,30vw,340px);justify-content:center}
 @media (max-width:820px){.zona-p{flex-direction:column}.zona-p .lado{flex:none}.zona-p .lado .pista{display:none}.zona-p .lado .modos{justify-content:center}}
+/* móvil tumbado: al terminar, la foto a la izquierda y la explicación a la derecha; al elegir, las fotos pequeñas y todas a la vista */
+@media (max-width:960px) and (max-height:480px) and (orientation:landscape){
+  .app:has(>.pfotos){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px 14px}.app:has(>.pfotos)>*{grid-column:2}
+  .app>.pv{grid-column:1!important;grid-row:1/span 3;align-self:center;padding:10px 12px}.app>.pv .boca{font-size:13px;line-height:1.4;padding:8px 12px}.app>.pfotos{padding:8px 12px}
+  .fsel.azar{font-size:12px;padding:2px}
+  .app .zona-p{flex-direction:row}.app .zona-p .lado{flex:0 1 auto;max-width:56%}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script>
 /* «Puzle»: piezas cuadradas que se intercambian tocando dos (o arrastrando una sobre otra) */
 const { $, $$, esc, mezcla, vero, barra, volverJuegos, otros, marca, seg, T, fichaUrl } = VJ

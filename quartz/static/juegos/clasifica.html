@@ -8,17 +8,17 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
 <style>
 .cajas{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gap);min-height:0}
 .caja{display:flex;flex-direction:column;gap:8px;min-height:0;border:1.5px dashed color-mix(in srgb,var(--a) 40%,#343d63);border-radius:14px;padding:10px;background:#0b1025b3;transition:border-color .2s,background .2s,box-shadow .2s;cursor:pointer}
-.caja h3{margin:0;font:400 clamp(15px,2.3vh,19px)/1.2 var(--serif);color:#fff}
+.caja h3{margin:0;font:400 clamp(15px,calc(2.3*var(--V)),19px)/1.2 var(--serif);color:#fff}
 .caja small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
 .caja .dentro{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:40px;flex:1 1 auto;overflow:auto}
 .caja.lista{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,#0b1025)}
 .caja.sobre{border-style:solid;border-color:var(--y);box-shadow:0 0 0 3px #f8d87422}
 .bandeja{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:46px}
-.tc{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#141d3d,#0f1631);color:var(--fg);font:400 clamp(13.5px,1.9vh,15.5px)/1.25 system-ui,sans-serif;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,transform .2s,box-shadow .2s,opacity .2s}
+.tc{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#141d3d,#0f1631);color:var(--fg);font:400 clamp(13.5px,calc(1.9*var(--V)),15.5px)/1.25 system-ui,sans-serif;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,transform .2s,box-shadow .2s,opacity .2s}
 .tc img{width:32px;height:32px;flex:none;object-fit:contain;pointer-events:none}
 .tc .ic{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--a) 18%,#0b1025);color:var(--a);font:700 15px system-ui;pointer-events:none}
 .tc:hover,.tc:focus-visible{border-color:var(--a);outline:none}
@@ -36,12 +36,41 @@
 .cla-portada b{font:400 14px var(--serif);color:#fff}
 .cla-portada span{font-size:11.5px;color:var(--mut)}
 @media (max-width:720px){.caja{padding:8px}.caja small{display:none}.tc{padding:6px 10px 6px 6px;font-size:13px}.tc img,.tc .ic{width:26px;height:26px}}
+/* móvil: las cajas, una debajo de otra y a todo lo ancho (con alto de verdad), y las tarjetas de dos en dos. Lo que se quita de la bandeja lo gana la caja */
+@media (max-width:760px){
+  .app .preg .mut{white-space:nowrap}.cp1 .preg{font-size:16px}.cp2 .preg{font-size:15px}
+  .cajas{grid-template-columns:1fr;gap:8px}
+  .app>.cajas.llena{flex:1 1 auto;min-height:auto}
+  .caja{gap:5px;padding:7px 10px 9px;min-height:64px}
+  .caja h3{font-size:15.5px;line-height:1.2;display:inline}.caja small{display:block;font-size:12.5px;line-height:1.25}
+  .caja .dentro{min-height:0;overflow:visible}.caja .dentro:empty{display:none}
+  .bandeja{gap:8px;min-height:0;align-content:center}.bandeja:empty{display:none}
+  .tc{flex:1 1 auto;max-width:calc(50% - 4px);min-height:42px;gap:7px;padding:5px 9px 5px 6px;font-size:13.5px;line-height:1.2}
+  .tc>span:last-child{min-width:0;overflow-wrap:anywhere}
+  .tc img{width:24px;height:24px}.tc .ic{display:none}.tc:has(.ic){padding-left:10px}   /* el icono igual para todas no dice nada y le quitaba sitio al texto */
+  .dentro .tc:only-child,.dentro .tc:last-child:nth-child(odd),.bandeja .tc:last-child:nth-child(odd){max-width:100%}
+  .hecho .caja{min-height:40px;padding:6px 9px 8px}.hecho .caja small{display:none}.hecho .tc{min-height:32px;font-size:12.5px;padding:4px 8px}.hecho .tc .ic{display:none}
+  .hecho .tc::after{margin-left:auto}
+  .cp1 .caja small{display:none}.cp2 .expl p~p~p{display:none}.cp4 .expl p~p{display:none}
+  .cp2 .caja{min-height:52px;padding:6px 9px 7px}.cp2 .bandeja,.cp2 .cajas{gap:6px}.cp3 .caja{min-height:46px;gap:3px}.cp3 .tc{font-size:12.5px;padding:3px 8px;min-height:40px}.cp3 .hecho .tc{min-height:28px;padding:2px 7px}
+  .cp4 .caja h3{font-size:14px}.cp4 .hecho .tc{font-size:12px;line-height:1.15}
+}
+@media (max-width:960px) and (max-height:480px) and (orientation:landscape){
+  .app:has(>.cajas){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(min-content,1fr) auto;gap:6px 14px}
+  .app:has(>.bandeja:empty){grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.app:has(>.cajas.hecho){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .app .cajas{grid-template-columns:1fr;grid-auto-rows:auto;gap:6px;min-height:min-content}.app .caja{min-height:44px;padding:5px 9px 6px;gap:3px}.caja small{display:none!important}.caja .dentro{overflow:visible;min-height:0}.dentro .tc{min-height:38px;padding:3px 9px;font-size:12.5px}.cp2 .dentro .tc,.hecho .dentro .tc{min-height:32px}
+  .dentro .tc:nth-last-child(n+3),.dentro .tc:nth-last-child(n+3)~.tc{max-width:calc(33.3% - 4px)!important}
+  .cp3 .caja{min-height:40px;padding:3px 8px 4px}.cp3 .hecho .caja{min-height:40px;padding:3px 8px 4px}.cp4 .dentro .tc,.cp4 .hecho .tc{font-size:12px;line-height:1.1;padding:2px 6px;min-height:28px}.cp4 .dentro{gap:4px}.app .preg{font-size:15.5px}.ayuda{margin:0;font-size:12.5px}
+  .bandeja{gap:6px}
+  .app:has(>.cajas)>*{grid-column:1/-1}
+  .app:has(>.cajas)>.cajas{grid-column:1;grid-row:4/span 2}.app:has(>.cajas)>.bandeja{grid-column:2;grid-row:4}.app:has(>.cajas)>.sigue{grid-column:2;grid-row:5}.app:has(>.cajas)>#expl{grid-column:2;grid-row:4/span 2;align-self:center}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app" data-no-i18n></div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
 <script src="/static/juegos/dibujos.js?v=4"></script>
 <script>
 /* «¿Dónde va cada uno?»: llevar cada tarjeta a su caja. Tres retos: astros, tipos de contaminación y ¿paliar o prevenir? */

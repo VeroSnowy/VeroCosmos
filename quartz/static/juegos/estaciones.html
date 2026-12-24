@@ -8,8 +8,8 @@
 <script src="/static/ajustes.js?v=6"></script>
 <script src="/static/rutas.js?v=3"></script>
 <script src="/static/vc-i18n.js?v=83"></script>
-<link rel="stylesheet" href="/static/juegos/comun.css?v=48">
-<link rel="stylesheet" href="/static/juegos/simula.css?v=4">
+<link rel="stylesheet" href="/static/juegos/comun.css?v=51">
+<link rel="stylesheet" href="/static/juegos/simula.css?v=6">
 <style>
 .est-portada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--a) 10%,#0b1025),#03040b)}
 .est-portada svg{width:100%;height:100%}
@@ -18,8 +18,8 @@
 <body>
 <div class="app" id="app" data-no-i18n></div>
 <script src="/static/juegos/i18n.js?v=6"></script>
-<script src="/static/juegos/comun.js?v=44"></script>
-<script src="/static/juegos/simula.js?v=3"></script>
+<script src="/static/juegos/comun.js?v=47"></script>
+<script src="/static/juegos/simula.js?v=5"></script>
 <script>
 /* «Día, noche y estaciones»: la Tierra gira sobre sí misma (día y noche) y alrededor del Sol con el eje inclinado (estaciones).
    Modelo sencillo: órbita vista en perspectiva, eje inclinado 23,4° siempre hacia el mismo lado. Datos de Madrid (latitud 40,4° N). */
@@ -40,10 +40,15 @@ const distDia = (a, b) => { const x = Math.abs(a - b) % 365.25; return Math.min(
 
 /* dibujo de la órbita vista desde fuera: el Sol en el centro y la Tierra en el punto θ */
 function orbita(th, conMarcas) {
-  const marcas = [[0, '21 jun', 'Verano'], [Math.PI / 2, '23 sep', 'Otoño'], [Math.PI, '21 dic', 'Invierno'], [3 * Math.PI / 2, '20 mar', 'Primavera']]
+  const F4 = { en: ['21 Jun', '23 Sep', '21 Dec', '20 Mar'], fr: ['21 juin', '23 sept.', '21 déc.', '20 mars'] }[LANG] || ['21 jun', '23 sep', '21 dic', '20 mar']
+  const marcas = [[0, F4[0], 'Verano'], [Math.PI / 2, F4[1], 'Otoño'], [Math.PI, F4[2], 'Invierno'], [3 * Math.PI / 2, F4[3], 'Primavera']]
   let s = `<ellipse cx="0" cy="0" rx="${RX}" ry="${RY}" fill="none" stroke="color-mix(in srgb,var(--a) 55%,transparent)" stroke-width="1.2" stroke-dasharray="3 5"/>`
   s += `<image href="/static/juegos/img/modelos/sol.webp" x="-46" y="-46" width="92" height="92"/>`
-  if (conMarcas) for (const [a, f, e] of marcas) { const x = RX * Math.cos(a), y = RY * Math.sin(a), lx = x * 1.2, ly = y * 1.28 + (a === 0 || a === Math.PI ? 0 : 0)
+  /* en el móvil, las fechas van por dentro de la órbita y con letra grande (fuera no cabían) */
+  if (conMarcas && VJ.movil()) for (const [i, [a, f, e]] of marcas.entries()) { const x = RX * Math.cos(a), y = RY * Math.sin(a), lx = i === 0 ? RX - 30 : i === 2 ? 30 - RX : 0, ly = i === 1 ? RY - 27 : i === 3 ? 27 - RY : 0
+    const an = i === 0 ? 'end' : i === 2 ? 'start' : 'middle', d = i === 1 ? [-1, 0] : i === 3 ? [.8, 1.8] : [-.2, .85]
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--y)"/>` + [f, T(e)].map((t, k) => `<text x="${lx}" y="${ly}" dy="${d[k]}em" class="${k ? 'est' : 'fch f' + i}" text-anchor="${an}" fill="${k ? '#b9c9ff' : '#f8d874'}" font-family="system-ui">${esc(t)}</text>`).join('') }
+  else if (conMarcas) for (const [a, f, e] of marcas) { const x = RX * Math.cos(a), y = RY * Math.sin(a), lx = x * 1.2, ly = y * 1.28 + (a === 0 || a === Math.PI ? 0 : 0)
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--y)"/><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#f8d874" font-family="system-ui">${esc(f)}</text><text x="${lx.toFixed(1)}" y="${(ly + 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#b9c9ff" font-family="system-ui">${esc(T(e))}</text>` }
   return s + tierra(RX * Math.cos(th), RY * Math.sin(th), 25)
 }
@@ -70,7 +75,7 @@ VJ.simulador({
   portada: () => `<div class="est-portada"><svg viewBox="-215 -135 430 270">${orbita(Math.PI / 4, true)}</svg></div>`,
   montar(zona, info, avisa) {
     let th = thDe(172 + 40), hora = 12, anim = 0
-    zona.innerHTML = `<span class="arrastra-pista">${esc(T('Arrastra la Tierra por su órbita'))}</span><svg class="mundo" viewBox="-215 -135 430 270" role="img" aria-label="${esc(T('La Tierra girando alrededor del Sol'))}"></svg>
+    zona.innerHTML = `<span class="arrastra-pista">${esc(T('Arrastra la Tierra por su órbita'))}</span><svg class="mundo" viewBox="${VJ.movil() ? '-196 -146 392 276' : '-215 -135 430 270'}" role="img" aria-label="${esc(T('La Tierra girando alrededor del Sol'))}"></svg>
       <div class="ctrl"><button class="btn peq" id="mm">◀ ${esc(T('1 mes'))}</button><button class="btn peq" id="anim">▶ ${esc(T('Animar'))}</button><button class="btn peq" id="mp">${esc(T('1 mes'))} ▶</button></div>`
     const svg = zona.querySelector('svg'), $q = q => info.querySelector(q)
     /* el panel de datos se monta una vez (así el control de la hora no se rehace mientras se arrastra) */

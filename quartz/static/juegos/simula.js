@@ -27,6 +27,9 @@
       $('#salir').onclick = () => { if (confirm(T('¿Salir de la partida?'))) inicio() }
       def.montar($('#zona'), $('#info'), e => { st.est = e; st.mov = true; comprueba() })
       reto()
+      /* en el móvil, los rótulos del dibujo miden siempre lo mismo en la pantalla, sea cual sea su tamaño */
+      const mu = $('#zona svg.mundo'), mide = () => { const k = mu.getScreenCTM(); if (k && k.a) { mu.style.setProperty('--u', (1 / k.a).toFixed(3)); mu.classList.toggle('mini', k.a < .66) } }
+      if (mu && window.ResizeObserver) { new ResizeObserver(mide).observe(mu); mide() }
     }
     function reto() {
       const r = def.retos[st.i]; st.hecho = false; st.fallo = false; st.mov = false   /* hay que mover algo después de leer el reto */
