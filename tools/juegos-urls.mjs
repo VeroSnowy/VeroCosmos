@@ -106,6 +106,10 @@ ${UMAMI}`
 `)
 }
 
+/* paginas sueltas con direccion corta: /privacidad */
+const priv = path.join(OUT, 'static', 'privacidad.html')
+if (fs.existsSync(priv)) fs.copyFileSync(priv, path.join(OUT, 'privacidad.html'))
+
 /* sitemap */
 const sm = path.join(OUT, 'sitemap.xml')
 if (fs.existsSync(sm)) {
