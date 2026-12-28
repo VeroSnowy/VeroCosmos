@@ -75,7 +75,7 @@
     'Bajo un cielo realmente oscuro se pueden ver a simple vista unas 2000 o 3000 estrellas a la vez.',
     'En una ciudad con mucha contaminación lumínica, a menudo solo se ven unas decenas de estrellas.',
     'La galaxia de Andrómeda (M31) es uno de los objetos más lejanos que se pueden ver a simple vista.',
-    'La Nebulosa de Orión es una guardería de estrellas situada a unos 1340 años luz.',
+    'La Nebulosa de Orión es una guardería de estrellas situada a unos 1270 años luz.',
     'La Nebulosa del Cangrejo (M1) es lo que queda de una supernova que se vio desde la Tierra en el año 1054.',
     'El Gran Cúmulo de Hércules (M13) reúne cientos de miles de estrellas a unos 22 000 años luz.',
     'La primera imagen de un agujero negro se publicó en 2019: el de la galaxia M87.',
