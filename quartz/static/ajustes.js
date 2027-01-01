@@ -143,7 +143,7 @@
     document.body.append(o)
     var msg = o.querySelector('.aj-msg')
     /* version de la web (sirve para saber si el navegador muestra una copia antigua guardada) */
-    var ver = ''; try { var mt = /VeroCosmos_([\d.]+)\.html/.exec(location.pathname) || /VeroCosmos_([\d.]+)\.html/.exec(parent.location.pathname); if (mt) ver = mt[1] } catch (e) { }
+    var ver = ''; try { var mt = /VeroCosmos_(\d+\.\d+\.\d+)/.exec(location.pathname) || /VeroCosmos_(\d+\.\d+\.\d+)/.exec(parent.location.pathname); if (mt) ver = mt[1] } catch (e) { }
     o.querySelector('.aj-v').textContent = ver ? 'Vero Cosmos v' + ver : ''
     /* truco escondido: 5 toques seguidos en la version reinician a Vero (vuelve a brillar y a presentarse), para probarla */
     var vt = 0, vtT = 0
