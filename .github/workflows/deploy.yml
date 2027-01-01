@@ -54,3 +54,39 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Copia en Cloudflare Pages (desde el 1-1-2027, pedido por la persona). Usa la misma web ya construida.
+  # De momento es una prueba: si falla, la de GitHub no se entera. Los secretos los puso la persona en el repositorio.
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: ¿Estan los dos secretos?
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN"; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Falta el secreto CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - name: Preparar la copia
+        run: |
+          mkdir web && tar -xf artifact.tar -C web
+          rm -f web/CNAME
+          # la direccion de prueba no debe salir en los buscadores: la buena es verocosmos.com
+          printf 'https://verocosmos.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:version.verocosmos.pages.dev/*\n  X-Robots-Tag: noindex\n' > web/_headers
+      - name: Crear el proyecto la primera vez
+        run: npx --yes wrangler@4 pages project create verocosmos --production-branch=main || echo "ya existia"
+      - name: Subir la copia
+        run: npx --yes wrangler@4 pages deploy web --project-name=verocosmos --branch=main --commit-dirty=true
