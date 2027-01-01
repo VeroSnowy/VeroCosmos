@@ -33,6 +33,13 @@ for (const [id, [c, ra0, de0]] of Object.entries(RAD)) {
   const stars = k.stars.map(s => { const [x, y] = T([s[1], s[2]]); return [x, y, +Math.max(0.8, 2.6 - s[3] * 0.45).toFixed(1)] })
   const [rx, ry] = T([ra0, de0])
   out[id] = { c, d, s: stars, r: [rx, ry] }
+  /* nombres propios de las mas brillantes (hasta cuatro), cada uno en el lado donde menos estorba */
+  const pun = k.stars.map(s => T([s[1], s[2]])).concat([T([ra0, de0])]); k.segs.forEach(s => s.slice(1).forEach((p, i) => { const a = T(s[i]), b = T(p); for (let t = 0; t <= 1; t += .1) pun.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) }))
+  const cajas = []; out[id].n = []
+  for (const s of k.stars.filter(s => /^[A-Z][a-z]+$/.test(s[0]) && s[3] < 3.6).slice(0, 4)) {
+    const [x, y] = T([s[1], s[2]]), w = s[0].length * 2.9, op = [[x + 3.6, y + 1.4, 'start'], [x - 3.6, y + 1.4, 'end'], [x, y + 7.6, 'middle'], [x, y - 4, 'middle']].map(([a, b, c]) => { const x0 = c === 'start' ? a : c === 'end' ? a - w : a - w / 2, r = [x0 - 1, b - 4.8, x0 + w + 1, b + 1.6]; return { a, b, c, r, mal: pun.filter(p => p[0] > r[0] && p[0] < r[2] && p[1] > r[1] && p[1] < r[3]).length * 3 + cajas.filter(q => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]).length * 40 + (r[0] < -6 || r[2] > 126 ? 60 : 0) } }).sort((a, b) => a.mal - b.mal)[0]
+    cajas.push(op.r); out[id].n.push([+op.a.toFixed(1), +op.b.toFixed(1), op.c, s[0]])
+  }
 }
 const js = '  /* dibujos de las constelaciones de los radiantes (generados con tools/constelaciones-lluvias.mjs desde tools/data/cielo.json; caja 120x90) */\n  var CONST = ' + JSON.stringify(out) + '\n'
 const f = new URL('../quartz/static/lluvias.js', import.meta.url)

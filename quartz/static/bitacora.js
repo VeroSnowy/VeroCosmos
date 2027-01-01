@@ -87,6 +87,21 @@
     '.b-art h2{margin:6px 0 10px;font:400 clamp(30px,5vw,48px)/1.12 "Iowan Old Style",Georgia,serif!important;color:#f5f7ff}' +
     '.b-art .b-when{margin:0 0 18px;color:#b8c4e6;font:400 17px/1.5 "Iowan Old Style",Georgia,serif}' +
     '.b-art figure{margin:0 0 20px}.b-art figure img:not(.b-vas){display:block;width:100%;height:clamp(140px,42vw,520px);object-fit:cover;object-position:50% 40%;border-radius:14px;border:1px solid #343d63}' +
+    /* en las tarjetas el dibujo de la lluvia si se recorta: siempre por abajo, nunca por la cabeza */
+    '.b-mini img[src*="/lluvias/"]{object-position:50% 4%!important}' +
+    /* lluvias: una lamina de atlas celeste. El dibujo entero a la izquierda, la constelacion con sus estrellas a la derecha y los datos debajo */
+    '.b-llm{position:relative;display:block;width:100%;height:clamp(150px,42vw,520px);overflow:hidden;border:1px solid #8a7443;border-bottom:0;border-radius:14px 14px 0 0;color:var(--acc);background:radial-gradient(ellipse 48% 95% at 76% 46%,color-mix(in srgb,var(--acc) 20%,transparent),transparent),linear-gradient(#090e23 55%,#131c45)}' +
+    '.b-llm::after{content:"";position:absolute;inset:7px;border:1px solid #e8c67a40;border-radius:9px;pointer-events:none}' +
+    '.b-llm .ll-f{position:absolute;inset:0;width:100%;height:100%}.ll-d{transform-box:fill-box;transform-origin:center;animation:bDes 4.6s ease-in-out infinite}@keyframes bDes{50%{opacity:.25;transform:scale(.6)}}' +
+    '.b-art figure .b-llm img:not(.b-vas){position:absolute;top:0;left:29%;width:auto;height:100%;max-width:none;aspect-ratio:1500/740;object-fit:fill;border:0;border-radius:0;transform:translateX(-50%);mix-blend-mode:lighten;filter:drop-shadow(0 0 0 transparent) brightness(1.12);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 82%,transparent)}' +
+    '.b-llc{position:absolute;right:6%;top:45%;height:min(76%,330px);aspect-ratio:4/3;max-width:38%;transform:translateY(-50%)}.b-llc svg{display:block;width:100%;height:100%;overflow:visible}' +
+    '.b-llc .ll-r{transform-box:fill-box;transform-origin:center;animation:bRad 2.6s ease-in-out infinite}@keyframes bRad{50%{transform:scale(1.5);opacity:.45}}.b-llc .b-mt{height:1.8px}' +
+    '.b-lle{position:absolute;width:30px;height:30px}.b-lle svg{display:block;width:100%;height:100%}.b-lle:nth-of-type(1){left:4px;top:4px}.b-lle.e2{right:4px;top:4px;transform:scaleX(-1)}' +
+    '.b-lll{position:absolute;left:50%;top:13px;transform:translateX(-50%);color:#f0dcae;font:400 clamp(13px,1.7vw,19px)/1 "Iowan Old Style",Georgia,serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;text-shadow:0 0 12px #05060f}' +
+    '.b-llt{position:absolute;right:18px;bottom:13px;max-width:62%;color:#d9e0f6;font:400 12px/1.35 system-ui,sans-serif;text-align:right;text-shadow:0 0 4px #05060f,0 1px 6px #05060f}.b-llt i{display:inline-block;width:8px;height:8px;margin-right:6px;border:1.5px solid #f8d874;border-radius:50%}' +
+    '.b-lld{display:grid;grid-template-columns:.8fr .8fr .8fr 1.3fr;margin:0;padding:9px 6px 10px;border:1px solid #8a7443;border-top-color:#e8c67a66;border-radius:0 0 14px 14px;background:linear-gradient(#10183a,#0b1025);text-align:center}.b-lld div{min-width:0;padding:0 8px}.b-lld div+div{border-left:1px solid #e8c67a33}' +
+    '.b-lld dt{margin-top:2px;color:#9aa6cf;font-size:11.5px;line-height:1.3}.b-lld dd{margin:0;color:#f4dfae;font:400 clamp(16px,1.9vw,21px)/1.15 "Iowan Old Style",Georgia,serif;overflow-wrap:anywhere}.b-lld div{display:flex;flex-direction:column-reverse;justify-content:flex-end}' +
+    '@media(max-width:560px){.b-llt{max-width:42%;font-size:10.5px;line-height:1.25;right:13px;bottom:11px}.b-llc{right:6%;top:42%;height:58%}.b-art figure .b-llm img:not(.b-vas){left:28%}.b-lle{width:22px;height:22px}.b-lll{top:12px;font-size:12px}.b-llc .ll-n{font-size:8.4px}.b-llc .ll-n text:nth-child(n+3){display:none}.b-lld{grid-template-columns:1fr 1fr;gap:9px 0;padding:10px 4px}.b-lld div:nth-child(3){border-left:0}}@media(prefers-reduced-motion:reduce){.b-llc .ll-r,.ll-d{animation:none}}' +
     '.b-art figcaption{margin-top:6px;font-size:12px;color:#8f98c0}' +
     '.b-art .b-sum{margin:0 0 18px;padding:14px 16px;border-left:3px solid #f8d874;border-radius:4px 12px 12px 4px;background:#111a35b3;color:#e8edff;font:400 18px/1.55 "Iowan Old Style",Georgia,serif}' +
     '.b-body p,.b-body li{color:#d6ddf5;font-size:16px;line-height:1.7}.b-body p{margin:0 0 14px}.b-body ul{margin:0 0 14px;padding-left:22px}' +
@@ -582,10 +597,12 @@
   }
   function renderArt0(it) {
     var a = document.createElement('article'); a.className = 'b-art'
+    /* las lluvias calculadas no traen foto: se pone su dibujo, sin tocar la entrada */
+    var foto = it.img || (it.lluvia && window.vcLluvias && window.vcLluvias.lamina && window.vcLluvias.style(it.lluvia) ? 'bitacora/lluvias/' + it.lluvia + '.webp' : '')
     var st = it.tipo === 'evento' ? evState(it, Date.now()) : null
     a.innerHTML = '<button type="button" class="b-back b-in"><span aria-hidden="true">←</span><span></span></button>' +
       '<div class="b-meta b-in" style="--d:.08s"></div><h2 class="b-in" style="--d:.12s"></h2><p class="b-when b-in" style="--d:.2s"></p>' +
-      (it.img ? '<figure class="b-in" style="--d:.28s"><img alt="" src="' + esc(it.img) + '" decoding="async"><figcaption></figcaption></figure>' : '') +
+      (foto ? '<figure class="b-in" style="--d:.28s"><img alt="" src="' + esc(foto) + '" decoding="async"><figcaption></figcaption></figure>' : '') +
       '<p class="b-sum b-in" style="--d:.34s"></p><div class="b-body b-in" style="--d:.42s"></div>' +
       (it.fuente ? '<p class="b-src b-in" style="--d:.5s"><span></span>: <a target="_blank" rel="noopener noreferrer"></a></p>' : '')
     a.querySelector('.b-back span:last-child').textContent = u('back')
@@ -596,7 +613,19 @@
     a.querySelector('.b-meta').innerHTML = meta
     a.querySelector('h2').textContent = tx(it.t)
     a.querySelector('.b-when').textContent = when(it) + (it.hora ? ' · ' + tx(it.hora) : '')
-    if (it.img) { var fc = a.querySelector('figcaption'); if (it.credito) fc.textContent = tx(it.credito); else fc.remove() }
+    /* los dibujos de las lluvias son altos: recortados en una franja salian sin cabeza. Se ven enteros, en su lamina */
+    var lm = /lluvias\/([\w-]+)\.webp/.exec(foto), lz = window.vcLluvias && window.vcLluvias.lamina, ls = lm && lz ? lz(lm[1], lang(), it.inicio ? (Date.parse(it.inicio) + Date.parse(it.fin || it.inicio)) / 2 : 0) : null
+    if (ls) {
+      var li = a.querySelector('figure img'), lb = document.createElement('span'), lc = document.createElement('span'), lt = document.createElement('span'); lb.className = 'b-llm'; lb.style.setProperty('--acc', ls.color)
+      li.replaceWith(lb); lb.innerHTML = ls.fondo; lc.className = 'b-llc'; lc.setAttribute('aria-hidden', 'true'); lc.style.setProperty('--rx', ls.rx + '%'); lc.style.setProperty('--ry', ls.ry + '%')
+      lc.innerHTML = ls.mapa + '<i class="b-mt"></i><i class="b-mt"></i><i class="b-mt"></i><i class="b-mt"></i>'
+      lt.className = 'b-llt'; lt.innerHTML = '<i></i>'; lt.append(tx({ es: 'Constelación ' + ls.rad + ' · de aquí salen los meteoros', en: ls.rad + ' · the meteors come from here', fr: 'Constellation ' + ls.rad + ' · les météores partent d’ici' }))
+      var ll = document.createElement('span'); ll.className = 'b-lll'; ll.setAttribute('aria-hidden', 'true'); ll.textContent = ls.latin
+      var e1 = document.createElement('b'), e2 = document.createElement('b'); e1.className = 'b-lle'; e2.className = 'b-lle e2'; e1.innerHTML = e2.innerHTML = ls.esquina
+      lb.append(li, lc, ll, e1, e2, lt)
+      var ld = document.createElement('dl'); ld.className = 'b-lld'; ls.datos.forEach(function (d) { var v = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = d[1]; dd.textContent = d[0]; v.append(dt, dd); ld.append(v) }); lb.after(ld)
+    }
+    if (foto) { var fc = a.querySelector('figcaption'); if (it.credito) fc.textContent = tx(it.credito); else fc.remove() }
     var sum = a.querySelector('.b-sum'); if (it.d) sum.textContent = tx(it.d); else sum.remove()
     a.querySelector('.b-body').innerHTML = (it.p || []).map(function (p) { return p && p.h ? '<h3 class="b-h">' + esc(tx(p)) + '</h3>' : p && p.img ? '<figure><img alt="" src="' + esc(p.img) + '" loading="lazy" decoding="async">' + (p.cap ? '<figcaption>' + esc(tx(p.cap)) + '</figcaption>' : '') + '</figure>' : md(tx(p)) }).join('')
     if (vmode() === 'full') {
@@ -620,7 +649,7 @@
   }
   /* la foto de la entrada, apaisada: tan alta como quepa sin que la entradilla se salga de la pantalla */
   function fitArtImg() {
-    var a = main && main.querySelector('.b-art'), im = a && a.querySelector('figure > img:not(.b-vas)')
+    var a = main && main.querySelector('.b-art'), im = a && (a.querySelector('figure > .b-llm') || a.querySelector('figure > img:not(.b-vas)'))
     /* que se vean la entradilla y el primer parrafo del texto */
     var sm = a && (a.querySelector('.b-body > p') || a.querySelector('.b-sum'))
     if (!im || !sm) return
@@ -628,7 +657,7 @@
     /* con offsetTop (no le afectan las animaciones de entrada); .b-art es relative y su padre (#b-main) absolute */
     var y = sm.offsetHeight; for (var e = sm; e && e !== a; e = e.offsetParent) y += e.offsetTop
     var rest = a.offsetTop + y - h0 + 12 /* todo lo que hay hasta el final de la entradilla, menos la foto */
-    var h = Math.round(Math.max(120, Math.min(main.clientHeight - rest, w * 0.56, 620)))
+    var h = Math.round(Math.max(im.className === 'b-llm' ? Math.min(w * 0.46, 210) : 120, Math.min(main.clientHeight - rest, w * 0.56, 620)))
     im.style.height = h + 'px'
   }
   function play() { if (!view) return; view.classList.remove('play'); void view.offsetWidth; view.classList.add('play') }
